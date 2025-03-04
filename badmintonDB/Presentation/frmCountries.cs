@@ -1,0 +1,239 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using badmintonDB.Domain;
+
+namespace badmintonDB.Presentation
+{
+    public partial class frmCountries : Form
+    {
+        Country cou;
+        public frmCountries()
+        {
+            InitializeComponent();
+        }
+
+        private void frmCountries_Load(object sender, EventArgs e)
+        {
+            cou = new Country();
+            List<Country> list_cou = cou.ReadAllCountries();
+
+            foreach (Country cAux in list_cou)
+            {
+                lstCountries.Items.Add(cAux.countryName);
+            }
+
+        }
+
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            deleteCountry.Enabled = true;
+            if (lstCountries.SelectedItem == null)
+            {
+                return;
+            }
+
+            updateCountry.Enabled = true;
+
+
+            cou = new Country();
+            cou.countryName = lstCountries.SelectedItem.ToString();
+            try
+            {
+                cou.ReadCountryByName();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+            txtCouId.Text = cou.idCountry;
+            txtCouName.Text = cou.countryName;
+        }
+
+        private void deleteCountry_Click(object sender, EventArgs e)
+        {
+
+            if (lstCountries.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a country to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+
+            string selectedCountryName = lstCountries.SelectedItem.ToString();
+
+
+            cou = new Country();
+            cou.countryName = selectedCountryName;
+            try
+            {
+                cou.ReadCountryByName();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete the country: " + selectedCountryName + "?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+
+                    int rowsAffected = cou.DeleteCountry();
+                    if (rowsAffected == 1)
+                    {
+                        MessageBox.Show("Country deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
+                        lstCountries.Items.Clear();
+                        List<Country> list_cou = cou.ReadAllCountries();
+                        foreach (Country cAux in list_cou)
+                        {
+                            lstCountries.Items.Add(cAux.countryName);
+                        }
+
+
+                        txtCouId.Text = "";
+                        txtCouName.Text = "";
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to delete the country. No rows affected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void insertCountry_Click(object sender, EventArgs e)
+        {
+            cou = new Country(txtCouId.Text);
+            cou.countryName = txtCouName.Text;
+            cou.GenerateCountryCode();
+            try
+            {
+                if (cou.InsertCountry() == 1)
+                {
+                    lstCountries.Items.Add(cou.countryName);
+                    txtCouId.Text = "";
+                    txtCouName.Text = "";
+                }
+                else
+                {
+                    MessageBox.Show("An error happened while inserting a country, please check", "Eror on INSERT", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+
+        }
+
+        private void updateCountry_Click(object sender, EventArgs e)
+        {
+
+            if (lstCountries.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a country to update.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+
+            if (string.IsNullOrEmpty(txtCouId.Text) || string.IsNullOrEmpty(txtCouName.Text))
+            {
+                MessageBox.Show("Please fill in both the ID and Name fields.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+
+            cou = new Country(txtCouId.Text);
+            cou.countryName = txtCouName.Text;
+
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to update the country: " + lstCountries.SelectedItem.ToString() + "?",
+                "Confirm Update",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+
+                    int rowsAffected = cou.UpdateCountry();
+                    if (rowsAffected == 1)
+                    {
+                        MessageBox.Show("Country updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
+                        lstCountries.Items.Clear();
+                        List<Country> list_cou = cou.ReadAllCountries();
+                        foreach (Country cAux in list_cou)
+                        {
+                            lstCountries.Items.Add(cAux.countryName);
+                        }
+
+
+                        txtCouId.Text = "";
+                        txtCouName.Text = "";
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to update the country. No rows affected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void clearCountry_Click(object sender, EventArgs e)
+        {
+
+            txtCouId.Text = "";
+            txtCouName.Text = "";
+
+
+            cou = null;
+
+
+            if (lstCountries.SelectedItem != null)
+            {
+                lstCountries.ClearSelected();
+            }
+
+            updateCountry.Enabled = false;
+            deleteCountry.Enabled = false;
+        }
+
+        private void txtCouName_Click(object sender, EventArgs e)
+        {
+            deleteCountry.Enabled = false;
+        }
+    }
+}
