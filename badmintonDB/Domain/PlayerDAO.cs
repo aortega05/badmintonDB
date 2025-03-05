@@ -15,7 +15,7 @@ namespace badmintonDB.Domain
         }
 
         public List<Player> ReadAll()//sdsd
-        {
+        { //fd
             List<Player> result = new List<Player>();
             string sql = "SELECT * FROM Players ORDER BY idPlayer;";
             List<string[]> table = DBBroker.GetInstance().Read(sql);
