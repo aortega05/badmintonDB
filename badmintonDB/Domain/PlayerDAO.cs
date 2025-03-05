@@ -14,7 +14,7 @@ namespace badmintonDB.Domain
 
         }
 
-        public List<Player> ReadAll()
+        public List<Player> ReadAll()//sdsd
         {
             List<Player> result = new List<Player>();
             string sql = "SELECT * FROM Players ORDER BY idPlayer;";
