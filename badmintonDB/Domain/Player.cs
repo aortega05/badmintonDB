@@ -57,10 +57,10 @@ namespace badmintonDB.Domain
 
         }
 
-        public List<Player> ReadAllPlayers()
-        {
+       // public List<Player> ReadAllPlayers()
+       // {
 
-        }
+        //}
 
         public void ReadPlayerById(int id)
         {
@@ -72,7 +72,7 @@ namespace badmintonDB.Domain
 
         }
 
-        public int InsertPlayer()
+       /* public int InsertPlayer()
         {
 
         }
@@ -85,7 +85,7 @@ namespace badmintonDB.Domain
         public int DeletePlayer()
         {
 
-        }
+        }*/
 
 
 
