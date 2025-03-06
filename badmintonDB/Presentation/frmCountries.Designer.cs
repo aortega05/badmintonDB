@@ -43,21 +43,18 @@
             // lstCountries
             // 
             lstCountries.FormattingEnabled = true;
-            lstCountries.ItemHeight = 25;
-            lstCountries.Location = new Point(15, 55);
-            lstCountries.Margin = new Padding(4);
+            lstCountries.Location = new Point(12, 44);
             lstCountries.Name = "lstCountries";
-            lstCountries.Size = new Size(310, 454);
+            lstCountries.Size = new Size(249, 364);
             lstCountries.TabIndex = 0;
             lstCountries.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(15, 26);
-            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Location = new Point(12, 21);
             label1.Name = "label1";
-            label1.Size = new Size(140, 25);
+            label1.Size = new Size(115, 20);
             label1.TabIndex = 1;
             label1.Text = "List of Countries";
             // 
@@ -65,48 +62,43 @@
             // 
             txtCouId.Cursor = Cursors.No;
             txtCouId.Enabled = false;
-            txtCouId.Location = new Point(486, 55);
-            txtCouId.Margin = new Padding(4);
+            txtCouId.Location = new Point(389, 44);
             txtCouId.Name = "txtCouId";
-            txtCouId.Size = new Size(155, 31);
+            txtCouId.Size = new Size(125, 27);
             txtCouId.TabIndex = 2;
             // 
             // txtCouName
             // 
-            txtCouName.Location = new Point(486, 116);
-            txtCouName.Margin = new Padding(4);
+            txtCouName.Location = new Point(389, 93);
             txtCouName.Name = "txtCouName";
-            txtCouName.Size = new Size(222, 31);
+            txtCouName.Size = new Size(178, 27);
             txtCouName.TabIndex = 3;
             txtCouName.Click += txtCouName_Click;
             // 
             // Country_Id
             // 
             Country_Id.AutoSize = true;
-            Country_Id.Location = new Point(334, 59);
-            Country_Id.Margin = new Padding(4, 0, 4, 0);
+            Country_Id.Location = new Point(267, 47);
             Country_Id.Name = "Country_Id";
-            Country_Id.Size = new Size(102, 25);
+            Country_Id.Size = new Size(82, 20);
             Country_Id.TabIndex = 4;
             Country_Id.Text = "Country ID:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(334, 120);
-            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Location = new Point(267, 96);
             label2.Name = "label2";
-            label2.Size = new Size(131, 25);
+            label2.Size = new Size(107, 20);
             label2.TabIndex = 5;
             label2.Text = "Country Name:";
             // 
             // insertCountry
             // 
             insertCountry.Cursor = Cursors.Hand;
-            insertCountry.Location = new Point(381, 201);
-            insertCountry.Margin = new Padding(4);
+            insertCountry.Location = new Point(305, 161);
             insertCountry.Name = "insertCountry";
-            insertCountry.Size = new Size(118, 36);
+            insertCountry.Size = new Size(94, 29);
             insertCountry.TabIndex = 6;
             insertCountry.Text = "Insert";
             insertCountry.UseVisualStyleBackColor = true;
@@ -116,10 +108,9 @@
             // 
             updateCountry.Cursor = Cursors.Hand;
             updateCountry.Enabled = false;
-            updateCountry.Location = new Point(551, 337);
-            updateCountry.Margin = new Padding(4);
+            updateCountry.Location = new Point(668, 161);
             updateCountry.Name = "updateCountry";
-            updateCountry.Size = new Size(118, 36);
+            updateCountry.Size = new Size(94, 29);
             updateCountry.TabIndex = 7;
             updateCountry.Text = "Update";
             updateCountry.UseVisualStyleBackColor = true;
@@ -128,10 +119,9 @@
             // deleteCountry
             // 
             deleteCountry.Cursor = Cursors.Hand;
-            deleteCountry.Location = new Point(525, 201);
-            deleteCountry.Margin = new Padding(4);
+            deleteCountry.Location = new Point(420, 161);
             deleteCountry.Name = "deleteCountry";
-            deleteCountry.Size = new Size(118, 36);
+            deleteCountry.Size = new Size(94, 29);
             deleteCountry.TabIndex = 8;
             deleteCountry.Text = "Delete";
             deleteCountry.UseVisualStyleBackColor = true;
@@ -140,10 +130,9 @@
             // clearCountry
             // 
             clearCountry.Cursor = Cursors.Hand;
-            clearCountry.Location = new Point(679, 201);
-            clearCountry.Margin = new Padding(4);
+            clearCountry.Location = new Point(543, 161);
             clearCountry.Name = "clearCountry";
-            clearCountry.Size = new Size(118, 36);
+            clearCountry.Size = new Size(94, 29);
             clearCountry.TabIndex = 9;
             clearCountry.Text = "Clear";
             clearCountry.UseVisualStyleBackColor = true;
@@ -151,9 +140,9 @@
             // 
             // frmCountries
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 562);
+            ClientSize = new Size(800, 450);
             Controls.Add(clearCountry);
             Controls.Add(deleteCountry);
             Controls.Add(updateCountry);
@@ -164,7 +153,6 @@
             Controls.Add(txtCouId);
             Controls.Add(label1);
             Controls.Add(lstCountries);
-            Margin = new Padding(4);
             Name = "frmCountries";
             Text = "frmCountries";
             Load += frmCountries_Load;
