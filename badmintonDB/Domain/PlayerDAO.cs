@@ -26,8 +26,8 @@ namespace badmintonDB.Domain
                 p.PlayerBirthDate = Convert.ToDateTime(row[2]);
 
                 p.PlayerCountry = new Country(row[3]);
-                p.PlayerCountry.ReadCountryById();
-
+                p.PlayerCountry.ReadCountryById(); // In this line there is a consult but the objerct is not updated
+                //p.PlayerCountry.ReadCountryById(p.PlayerCountry);  This is the correct way to do it
                 result.Add(p);    
             }
             return result;
@@ -36,16 +36,78 @@ namespace badmintonDB.Domain
         public void ReadById(Player p)
         {
 
+           
+            string sql = "SELECT * FROM Players WHERE idPlayer = " + p.IdPlayer + ";";
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+
+            if (table.Count() > 0)
+            {
+                string[] row = table[0];
+                p.PlayerName = row[1];
+                    p.PlayerBirthDate = Convert.ToDateTime(row[2]);
+                    p.PlayerCountry = new Country(row[3]);
+                    p.PlayerCountry.ReadCountryById();// In this line there is a consult but the objerct is not updated
+                                                      //p.PlayerCountry.ReadCountryById(p.PlayerCountry);  This is the correct way to do it
+
+                   
+
+                
+            }
+            else // if the id is not found
+            {
+                // Handle the case where no results are found
+                p.PlayerName = null;
+                p.PlayerBirthDate = DateTime.MinValue;
+                p.PlayerCountry = null;
+
+            }
         }
 
         public void ReadByName(Player p)
         {
+            
+            string sql = "SELECT * FROM Players WHERE plaName = '" + p.PlayerName + "';";
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            if (table.Count() > 0)
+            {
+                    string[] row = table[0];
+                    p.IdPlayer = Convert.ToInt32(row[0]);
+                    p.PlayerBirthDate = Convert.ToDateTime(row[2]);
+                    p.PlayerCountry = new Country(row[3]);
+                    p.PlayerCountry.ReadCountryById();// In this line there is a consult but the objerct is not updated
+                 //p.PlayerCountry.ReadCountryById(p.PlayerCountry);  This is the correct way to do it
+                    
+                
+            }
+            else // if the id is not found
+            {
+                // Handle the case where no results are found
+                p.IdPlayer = 0;
+                p.PlayerName = null;
+                p.PlayerBirthDate = DateTime.MinValue;
+                p.PlayerCountry = null;
+            }
+
 
         }
 
         public int Insert(Player p)
         {
             string sql = "INSERT INTO Players(plaName, plaBirthDate, plaCountry) VALUES ('" + p.PlayerName + "', '" + p.PlayerBirthDate.ToString("yyyy-MM-dd") + "', '" +p.PlayerCountry.idCountry + "');";
+            return DBBroker.GetInstance().Change(sql);
+        }
+
+        public int Delete(Player p)
+        {
+            string sql = "DELETE FROM Players WHERE idPlayer = " + p.IdPlayer + ";";
+            return DBBroker.GetInstance().Change(sql);
+        }
+
+        public int Update(Player p)
+        {
+            string sql= "UPDATE Players SET plaName = '" + p.PlayerName + "', plaBirthDate = '" + p.PlayerBirthDate.ToString("yyyy-MM-dd") + "', plaCountry = '" + p.PlayerCountry.idCountry + "' WHERE idPlayer = " + p.IdPlayer + ";";
             return DBBroker.GetInstance().Change(sql);
         }
     }
