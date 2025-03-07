@@ -57,42 +57,35 @@ namespace badmintonDB.Domain
 
         }
 
-       // public List<Player> ReadAllPlayers()
-       // {
-
-        //}
+        public List<Player> ReadAllPlayers()
+        {
+            return this._plaDAO.ReadAll();
+        }
 
         public void ReadPlayerById(int id)
         {
-
+            this._plaDAO.ReadById(this);
         }
 
         public void ReadPlayerByName(string name)
         {
-
+            this._plaDAO.ReadByName(this);
         }
 
-       /* public int InsertPlayer()
+        public int InsertPlayer()
         {
-
+            return this._plaDAO.Insert(this);
         }
 
         public int UpdatePlayer()
         {
-
+            return this._plaDAO.Update(this);
         }
 
         public int DeletePlayer()
         {
-
-        }*/
-
-
-
-
-
-
-
+            return this._plaDAO.Delete(this);
+        }
 
     }
 }
