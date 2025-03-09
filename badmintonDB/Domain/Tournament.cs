@@ -62,12 +62,12 @@ namespace badmintonDB.Domain
             return this._touDAO.ReadAll();
         }
 
-        public void ReadTournamentById(int id)
+        public void ReadTournamentById(int id) //es necesario introducirle el id al metodo para leerlo? 
         {
             this._touDAO.ReadById(this);
         }
 
-        public void ReadTournamentByName(string name)
+        public void ReadTournamentByName(string name) //es necesario introducirle el mombre al metodo para leerlo?
         {
             this._touDAO.ReadByName(this);
         }

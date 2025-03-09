@@ -62,12 +62,12 @@ namespace badmintonDB.Domain
             return this._plaDAO.ReadAll();
         }
 
-        public void ReadPlayerById(int id)
+        public void ReadPlayerById(int id) //Es necesario pasar el id como parametro?
         {
             this._plaDAO.ReadById(this);
         }
 
-        public void ReadPlayerByName(string name)
+        public void ReadPlayerByName(string name) //Es necesario pasar el nombre como parametro? 
         {
             this._plaDAO.ReadByName(this);
         }

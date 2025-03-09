@@ -12,6 +12,8 @@ namespace badmintonDB
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             Application.Run(new Presentation.frmCountries());
+            Application.Run(new Presentation.frmTournaments());
+            Application.Run(new Presentation.frmPlayers());
         }
     }
 }

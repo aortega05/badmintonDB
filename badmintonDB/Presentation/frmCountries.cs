@@ -31,7 +31,7 @@ namespace badmintonDB.Presentation
 
         }
 
-        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void lstCountries_SelectedIndexChanged(object sender, EventArgs e)
         {
             deleteCountry.Enabled = true;
             if (lstCountries.SelectedItem == null)
@@ -234,6 +234,21 @@ namespace badmintonDB.Presentation
         private void txtCouName_Click(object sender, EventArgs e)
         {
             deleteCountry.Enabled = false;
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtCouName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtCouId_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
