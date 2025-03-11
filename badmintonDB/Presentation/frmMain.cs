@@ -1,5 +1,4 @@
-﻿using badmintonDB.Presentation;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,32 +8,36 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace badmintonBD.Presentation
+namespace badmintonDB.Presentation
 {
     public partial class frmMain : Form
     {
         public frmMain()
         {
-            Initialize();
+            InitializeComponent();
+        }
+
+        private void frmMain_Load(object sender, EventArgs e)
+        {
 
         }
 
-        private void btnManagesCountries_Click(object sender, EventArgs e)
+        private void manageCountries_Click(object sender, EventArgs e)
         {
-            frmCountries frm = new frmCountries();
-            frm.Show();
+            frmCountries frmC = new frmCountries();
+            frmC.ShowDialog();
         }
 
-        private void ManagerPlayers_Click(object sender, EventArgs e)
+        private void managePlayers_Click(object sender, EventArgs e)
         {
-            frmPlayers frm1 = new frmPlayers();
-            frm1.Show();
+            frmPlayers frmP = new frmPlayers();
+            frmP.ShowDialog();
         }
 
-
-        private void FormHome_Load(object sender, EventArgs e)
+        private void manageTournaments_Click(object sender, EventArgs e)
         {
-
+            frmTournaments frmT = new frmTournaments();
+            frmT.ShowDialog();
         }
     }
 }
