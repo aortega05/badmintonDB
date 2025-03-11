@@ -55,7 +55,7 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-            txtCouId.Text = pla.IdPlayer; 
+            txtCouId.Text = pla.IdPlayer;
             txtCouName.Text = pla.PlayerName;
         }
 
@@ -207,7 +207,7 @@ namespace badmintonDB.Presentation
             }
 
 
-          pla = new Player(txtCouId.Text);
+            pla = new Player(txtCouId.Text);
             pla.PlayerName = txtCouName.Text;
 
 
@@ -248,6 +248,27 @@ namespace badmintonDB.Presentation
                 {
                     MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+            }
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Country c = new Country();
+            List<Country> list_cou = c.ReadAllCountries();
+
+            foreach(Country cAux in list_cou)
+            {
+                comboBox1.Items.Add(cAux.countryName);
             }
         }
     }

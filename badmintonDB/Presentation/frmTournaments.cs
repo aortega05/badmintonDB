@@ -32,7 +32,7 @@ namespace badmintonDB.Presentation
             }
         }
 
-        
+
 
         private void label1_Click_1(object sender, EventArgs e)
         {
@@ -53,7 +53,7 @@ namespace badmintonDB.Presentation
         {
             tour = new Tournament(txtTourId.Text);
             tour.TournamentName = txtTourName.Text;
-            tour.IdTournament= GenerateTournamentCode(); //Introducir a mano el ID del torneo
+            tour.IdTournament = GenerateTournamentCode(); //Introducir a mano el ID del torneo
             try
             {
                 if (tour.InsertTournament() == 1)
@@ -94,7 +94,8 @@ namespace badmintonDB.Presentation
             try
             {
                 tour.ReadTournamentByName(tour.TournamentName);
-                if (tour.IdTournament == 0) {
+                if (tour.IdTournament == 0)
+                {
                     MessageBox.Show("Tournament not found.");
                     return;
                 }
@@ -273,6 +274,17 @@ namespace badmintonDB.Presentation
         private void txtTourCountry_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Country c = new Country();
+            List<Country> list_cou = c.ReadAllCountries();
+
+            foreach (Country cAux in list_cou)
+            {
+                comboBox1.Items.Add(cAux.countryName);
+            }
         }
     }
 }

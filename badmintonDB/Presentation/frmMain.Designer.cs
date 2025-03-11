@@ -1,39 +1,40 @@
-﻿namespace badmintonDB.Presentation
+﻿using badmintonDB.Presentation;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace practicaBD.Presentacion
 {
-    partial class frmMain
+    public partial class frmMain : Form
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+        public frmMain()
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
+            InitializeComponent();
+
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
+        private void btnGestionarPaises_Click(object sender, EventArgs e)
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "frmMain";
+            frmCountries frm = new frmCountries();
+            frm.Show();
         }
 
-        #endregion
+        private void gestionarJugadoras_Click(object sender, EventArgs e)
+        {
+            frmPlayers frm1 = new frmPlayers();
+            frm1.Show();
+        }
+
+
+        private void FormHome_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

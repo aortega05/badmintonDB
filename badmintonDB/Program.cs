@@ -14,6 +14,7 @@ namespace badmintonDB
             Application.Run(new Presentation.frmCountries());
             Application.Run(new Presentation.frmTournaments());
             Application.Run(new Presentation.frmPlayers());
+            Application.Run(new Presentation.frmMain());
         }
     }
 }
