@@ -177,15 +177,15 @@ namespace badmintonDB.Presentation
             }
 
 
-            if (string.IsNullOrEmpty(txtCouId.Text) || string.IsNullOrEmpty(txtCouName.Text))
+            if (string.IsNullOrEmpty(txtTourId.Text) || string.IsNullOrEmpty(txtTourName.Text))
             {
                 MessageBox.Show("Please fill in both the ID and Name fields.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
 
-            tour = new Tournament(txtCouId.Text);
-            tour.TournamentName = txtCouName.Text;
+            tour = new Tournament(txtTourId.Text);
+            tour.TournamentName = txtTourName.Text;
 
 
             DialogResult result = MessageBox.Show(
@@ -213,8 +213,8 @@ namespace badmintonDB.Presentation
                         }
 
 
-                        txtCouId.Text = "";
-                        txtCouName.Text = "";
+                        txtTourId.Text = "";
+                        txtTourName.Text = "";
                     }
                     else
                     {
