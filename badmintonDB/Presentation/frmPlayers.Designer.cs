@@ -189,5 +189,7 @@
         private Button button4;
         private MonthCalendar monthCalendar1;
         private ComboBox comboBox1;
+        private TextBox txtPlaName;
+        private TextBox txtPlaId;
     }
 }

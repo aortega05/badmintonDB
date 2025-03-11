@@ -183,6 +183,8 @@
 
         private ListBox lstTournaments;
         private TextBox textBox2;
+        private TextBox txtTourId;
+
         private TextBox textBox3;
         private Label label2;
         private Label label3;
