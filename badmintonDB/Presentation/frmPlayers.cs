@@ -41,7 +41,7 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            updateCountry.Enabled = true;
+            update.Enabled = true;
 
 
             pla = new Player();
@@ -55,8 +55,8 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-            txtCouId.Text = pla.IdPlayer;
-            txtCouName.Text = pla.PlayerName;
+            txtPlaId.Text = pla.IdPlayer;
+            txtPlaName.Text = pla.PlayerName;
         }
 
         private void txtPlayerId_TextChanged(object sender, EventArgs e)
@@ -84,16 +84,16 @@ namespace badmintonDB.Presentation
 
         private void InsertPlayer_Click(object sender, EventArgs e)
         {
-            pla = new Player(txtCouId.Text);
-            pla.PlayerName = txtCouName.Text;
+            pla = new Player(txtPlaId.Text);
+            pla.PlayerName = txtPlaName.Text;
             pla.GenerateCountryCode(); //Aqui hay que modificarlo para que lo escribamos nosotros manualmente
             try
             {
                 if (pla.InsertPlayer() == 1)
                 {
                     lstPlayers.Items.Add(pla.PlayerName);
-                    txtCouId.Text = "";
-                    txtCouName.Text = "";
+                    txtPlaId.Text = "";
+                    txtPlaName.Text = "";
                 }
                 else
                 {
@@ -158,8 +158,8 @@ namespace badmintonDB.Presentation
                         }
 
 
-                        txtCouId.Text = "";
-                        txtCouName.Text = "";
+                        txtPlaId.Text = "";
+                        txtPlaName.Text = "";
                     }
                     else
                     {
@@ -175,8 +175,8 @@ namespace badmintonDB.Presentation
 
         private void ClearPlayer_Click(object sender, EventArgs e)
         {
-            txtCouId.Text = "";
-            txtCouName.Text = "";
+            txtPlaId.Text = "";
+            txtPlaName.Text = "";
 
 
             pla = null;
@@ -200,15 +200,15 @@ namespace badmintonDB.Presentation
             }
 
 
-            if (string.IsNullOrEmpty(txtCouId.Text) || string.IsNullOrEmpty(txtCouName.Text))
+            if (string.IsNullOrEmpty(txtPlaId.Text) || string.IsNullOrEmpty(txtPlaName.Text))
             {
                 MessageBox.Show("Please fill in both the ID and Name fields.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
 
-            pla = new Player(txtCouId.Text);
-            pla.PlayerName = txtCouName.Text;
+            pla = new Player(txtPlaId.Text);
+            pla.PlayerName = txtPlaName.Text;
 
 
             DialogResult result = MessageBox.Show(
@@ -236,8 +236,8 @@ namespace badmintonDB.Presentation
                         }
 
 
-                        txtCouId.Text = "";
-                        txtCouName.Text = "";
+                        txtPlaId.Text = "";
+                        txtPlaName.Text = "";
                     }
                     else
                     {
