@@ -153,6 +153,7 @@
             cbxTourCountry.Size = new Size(252, 28);
             cbxTourCountry.TabIndex = 13;
             cbxTourCountry.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            cbxTourCountry.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
             // frmTournaments
             // 

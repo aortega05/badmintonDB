@@ -148,6 +148,7 @@
             cbxPlaCountry.Size = new Size(269, 33);
             cbxPlaCountry.TabIndex = 15;
             cbxPlaCountry.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            cbxPlaCountry.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
             // dateTimePicker1
             // 
