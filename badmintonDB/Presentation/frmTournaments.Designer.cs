@@ -112,6 +112,7 @@
             // deleteTournament
             // 
             deleteTournament.Location = new Point(555, 310);
+            deleteTournament.Enabled = false;
             deleteTournament.Margin = new Padding(3, 4, 3, 4);
             deleteTournament.Name = "deleteTournament";
             deleteTournament.Size = new Size(86, 30);
@@ -134,6 +135,7 @@
             // updateTournament
             // 
             updateTournament.Location = new Point(762, 310);
+            updateTournament.Enabled = false;
             updateTournament.Margin = new Padding(3, 4, 3, 4);
             updateTournament.Name = "updateTournament";
             updateTournament.Size = new Size(86, 30);

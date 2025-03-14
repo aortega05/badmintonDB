@@ -103,6 +103,7 @@
             // deletePlayer
             // 
             deletePlayer.Location = new Point(479, 462);
+            deletePlayer.Enabled = false;
             deletePlayer.Margin = new Padding(3, 4, 3, 4);
             deletePlayer.Name = "deletePlayer";
             deletePlayer.Size = new Size(86, 30);
@@ -125,6 +126,7 @@
             // updatePlayer
             // 
             updatePlayer.Location = new Point(700, 462);
+            updatePlayer.Enabled = false;
             updatePlayer.Margin = new Padding(3, 4, 3, 4);
             updatePlayer.Name = "updatePlayer";
             updatePlayer.Size = new Size(86, 30);

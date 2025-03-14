@@ -94,7 +94,7 @@ namespace badmintonDB.Domain
 
         public int Update(Tournament t)
         {
-            string sql = "UPDATE Tournaments SET touName = '" + t.TournamentName + "', touCity = '" + t.TournamentCity + "', idCountry = '" + t.TournamentCountry.idCountry + "' WHERE idTournament = " + t.IdTournament + ";";
+            string sql = "UPDATE Tournaments SET touName = '" + t.TournamentName + "', touCity = '" + t.TournamentCity + "', touCountry = '" + t.TournamentCountry.idCountry + "' WHERE idTournament = " + t.IdTournament + ";";
             return DBBroker.GetInstance().Change(sql);
         }
 

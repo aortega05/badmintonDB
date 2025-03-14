@@ -15,6 +15,7 @@ namespace badmintonDB.Presentation
     {
 
         Player pla;
+        Country cou;
 
         public frmPlayers()
         {
@@ -31,17 +32,33 @@ namespace badmintonDB.Presentation
                 lstPlayers.Items.Add(pAux.PlayerName);
             }
 
+            cou = new Country();
+            List<Country> list_cou = cou.ReadAllCountries();
+
+            foreach (Country cAux in list_cou)
+            {
+                cbxPlaCountry.Items.Add(cAux);
+            }
+            cbxPlaCountry.DisplayMember = "countryName";  // This will show the name of the country
+
+
+
         }
+
+        
 
         private void lstPlayers_SelectedIndexChanged(object sender, EventArgs e)
         {
             deletePlayer.Enabled = true;
+            updatePlayer.Enabled = true;
+
             if (lstPlayers.SelectedItem == null)
             {
+                
                 return;
             }
 
-            updatePlayer.Enabled = true;
+            
 
 
             pla = new Player();
@@ -57,7 +74,10 @@ namespace badmintonDB.Presentation
             }
             //txtPlaId.Text = pla.IdPlayer;
             textPlaName.Text = pla.PlayerName;
+            cbxPlaCountry.Text = pla.PlayerCountry.countryName;
+            
         }
+        
 
         private void txtPlayerId_TextChanged(object sender, EventArgs e)
         {
@@ -84,8 +104,18 @@ namespace badmintonDB.Presentation
 
         private void InsertPlayer_Click(object sender, EventArgs e)
         {
+
+            if (string.IsNullOrEmpty(textPlaName.Text) || cbxPlaCountry.SelectedItem == null)
+            {
+                MessageBox.Show("Please fill in all fields before inserting a tournament.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             pla = new Player();
+           
             pla.PlayerName = textPlaName.Text;
+            pla.PlayerCountry = (Country)cbxPlaCountry.SelectedItem;
+            
+          
             //pla.GenerateCountryCode(); //Aqui hay que modificarlo para que lo escribamos nosotros manualmente
             try
             {
@@ -94,6 +124,7 @@ namespace badmintonDB.Presentation
                     lstPlayers.Items.Add(pla.PlayerName);
                     //txtPlaId.Text = "";
                     textPlaName.Text = "";
+                    cbxPlaCountry.Text = "";
                 }
                 else
                 {
@@ -160,6 +191,7 @@ namespace badmintonDB.Presentation
 
                         //txtPlaId.Text = "";
                         textPlaName.Text = "";
+                        cbxPlaCountry.Text = "";
                     }
                     else
                     {
@@ -171,12 +203,16 @@ namespace badmintonDB.Presentation
                     MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+
+            updatePlayer.Enabled = false;
+            deletePlayer.Enabled = false;
         }
 
         private void ClearPlayer_Click(object sender, EventArgs e)
         {
-            txtPlaId.Text = "";
-            txtPlaName.Text = "";
+            
+            textPlaName.Text = "";
+            cbxPlaCountry.Text = "";
 
 
             pla = null;
@@ -193,22 +229,32 @@ namespace badmintonDB.Presentation
 
         private void UpdatePlayer_Click(object sender, EventArgs e)
         {
-            if (lstPlayers.SelectedItem == null)
+            
+
+
+            if (string.IsNullOrEmpty(textPlaName.Text))
             {
-                MessageBox.Show("Please select a country to update.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please fill Name and Coutry fields.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
 
-            if (string.IsNullOrEmpty(txtPlaId.Text) || string.IsNullOrEmpty(txtPlaName.Text))
-            {
-                MessageBox.Show("Please fill in both the ID and Name fields.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            string selectedPlayerName = lstPlayers.SelectedItem.ToString();
 
 
             pla = new Player();
-            pla.PlayerName = txtPlaName.Text;
+            pla.PlayerName = selectedPlayerName;
+
+            try
+            {
+                pla.ReadPlayerByName(pla.PlayerName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
 
 
             DialogResult result = MessageBox.Show(
@@ -219,6 +265,10 @@ namespace badmintonDB.Presentation
 
             if (result == DialogResult.Yes)
             {
+
+                pla.PlayerName = textPlaName.Text;
+                pla.PlayerCountry = (Country)cbxPlaCountry.SelectedItem;
+
                 try
                 {
 
@@ -236,8 +286,11 @@ namespace badmintonDB.Presentation
                         }
 
 
-                        txtPlaId.Text = "";
-                        txtPlaName.Text = "";
+                        
+                        textPlaName.Text = "";
+                        cbxPlaCountry.Text = "";
+                        updatePlayer.Enabled = false;
+                        deletePlayer.Enabled = false;
                     }
                     else
                     {
@@ -263,12 +316,17 @@ namespace badmintonDB.Presentation
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
+
+            if (cbxPlaCountry.Items.Count > 0)
+            {
+                return; // Evita duplicaciones innecesarias
+            }
             Country c = new Country();
             List<Country> list_cou = c.ReadAllCountries();
 
             foreach(Country cAux in list_cou)
             {
-                cbxPlaCountry.Items.Add(cAux.countryName);
+                cbxPlaCountry.Items.Add(cAux);
             }
         }
     }
