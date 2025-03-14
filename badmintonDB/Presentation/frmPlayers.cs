@@ -39,7 +39,7 @@ namespace badmintonDB.Presentation
             {
                 cbxPlaCountry.Items.Add(cAux);
             }
-            cbxPlaCountry.DisplayMember = "countryName";  // This will show the name of the country
+            cbxPlaCountry.DisplayMember = "idCountry";  // This will show the id of the country
 
 
 
@@ -72,9 +72,9 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-            //txtPlaId.Text = pla.IdPlayer;
+       
             textPlaName.Text = pla.PlayerName;
-            cbxPlaCountry.Text = pla.PlayerCountry.countryName;
+            cbxPlaCountry.Text = pla.PlayerCountry.idCountry;
             dateTimePicker1.Value = pla.PlayerBirthDate;
 
         }
@@ -106,7 +106,7 @@ namespace badmintonDB.Presentation
         private void InsertPlayer_Click(object sender, EventArgs e)
         {
 
-            if (string.IsNullOrEmpty(textPlaName.Text) || cbxPlaCountry.SelectedItem == null || dateTimePicker1.Value == DateTime.Now  )
+            if (string.IsNullOrEmpty(textPlaName.Text) || cbxPlaCountry.SelectedItem == null || dateTimePicker1.Value == DateTime.Now)
             {
                 MessageBox.Show("Please fill in all fields before inserting a tournament.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -216,7 +216,7 @@ namespace badmintonDB.Presentation
         {
 
             textPlaName.Text = "";
-            cbxPlaCountry.Text = "";
+            cbxPlaCountry.SelectedIndex = -1;
             dateTimePicker1.Value = DateTime.Now;
 
 
@@ -338,6 +338,11 @@ namespace badmintonDB.Presentation
         }
 
         private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
         {
 
         }

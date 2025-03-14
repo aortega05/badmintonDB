@@ -39,7 +39,10 @@ namespace badmintonDB.Presentation
                 cbxTourCountry.Items.Add(cAux);
             }
 
-            cbxTourCountry.DisplayMember = "countryName";
+            cbxTourCountry.DisplayMember = "idCountry";
+
+            deleteTournament.Enabled = false;
+            updateTournament.Enabled = false;
 
 
 
@@ -48,6 +51,7 @@ namespace badmintonDB.Presentation
 
         private void lstTournaments_SelectedIndexChanged(object sender, EventArgs e)
         {
+
             deleteTournament.Enabled = true;
             updateTournament.Enabled = true;
 
@@ -73,7 +77,7 @@ namespace badmintonDB.Presentation
             //txtTourId.Text = tour.IdTournament.ToString();
             txtTourName.Text = tour.TournamentName;
             txtTourCity.Text = tour.TournamentCity;
-            cbxTourCountry.Text = tour.TournamentCountry.countryName;
+            cbxTourCountry.Text = tour.TournamentCountry.idCountry;
         }
 
 
@@ -102,20 +106,20 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            
+
 
             tour = new Tournament();
             tour.TournamentName = txtTourName.Text;
             tour.TournamentCity = txtTourCity.Text;
             tour.TournamentCountry = (Country)cbxTourCountry.SelectedItem;
 
-             
+
             try
             {
                 if (tour.InsertTournament() == 1)
                 {
                     lstTournaments.Items.Add(tour.TournamentName);
-                    
+
                     txtTourName.Text = "";
                     txtTourCity.Text = "";
                     cbxTourCountry.Text = "";
@@ -137,7 +141,7 @@ namespace badmintonDB.Presentation
         private void DeleteTournament_Click(object sender, EventArgs e)
         {
 
-           
+
 
             string selectedTournamentName = lstTournaments.SelectedItem.ToString();
 
@@ -205,10 +209,10 @@ namespace badmintonDB.Presentation
         {
             {
 
-               
+
                 txtTourName.Text = "";
                 txtTourCity.Text = "";
-                cbxTourCountry.Text = "";
+                cbxTourCountry.SelectedIndex = -1;
 
 
                 tour = null;
@@ -263,7 +267,7 @@ namespace badmintonDB.Presentation
                 tour.TournamentName = txtTourName.Text;
                 tour.TournamentCity = txtTourCity.Text;
 
-                
+
                 tour.TournamentCountry = (Country)cbxTourCountry.SelectedItem;
                 try
                 {
@@ -283,7 +287,7 @@ namespace badmintonDB.Presentation
 
 
 
-                    
+
                         txtTourName.Text = "";
                         txtTourCity.Text = "";
                         cbxTourCountry.Text = "";
@@ -302,7 +306,7 @@ namespace badmintonDB.Presentation
             }
         }
 
-       
+
         private void txtTourId_TextChanged(object sender, EventArgs e)
         {
 
@@ -310,8 +314,8 @@ namespace badmintonDB.Presentation
 
         private void txtTourName_TextChanged(object sender, EventArgs e)
         {
-            deleteTournament.Enabled = false;
-         
+            
+
         }
 
         private void txtTournamentCity_TextChanged(object sender, EventArgs e)
@@ -337,6 +341,11 @@ namespace badmintonDB.Presentation
             {
                 cbxTourCountry.Items.Add(cAux);
             }
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

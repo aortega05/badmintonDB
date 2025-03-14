@@ -31,14 +31,15 @@
             lstTournaments = new ListBox();
             txtTourName = new TextBox();
             txtTourCity = new TextBox();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
+            lblTouName = new Label();
+            lblTouCity = new Label();
+            lblTouCountry = new Label();
             insertTournament = new Button();
             deleteTournament = new Button();
             clearTournament = new Button();
             updateTournament = new Button();
             cbxTourCountry = new ComboBox();
+            lblListTou = new Label();
             SuspendLayout();
             // 
             // lstTournaments
@@ -47,13 +48,13 @@
             lstTournaments.Location = new Point(30, 62);
             lstTournaments.Margin = new Padding(3, 4, 3, 4);
             lstTournaments.Name = "lstTournaments";
-            lstTournaments.Size = new Size(367, 444);
+            lstTournaments.Size = new Size(305, 404);
             lstTournaments.TabIndex = 0;
             lstTournaments.SelectedIndexChanged += lstTournaments_SelectedIndexChanged;
             // 
             // txtTourName
             // 
-            txtTourName.Location = new Point(555, 124);
+            txtTourName.Location = new Point(515, 145);
             txtTourName.Margin = new Padding(3, 4, 3, 4);
             txtTourName.Name = "txtTourName";
             txtTourName.Size = new Size(252, 27);
@@ -62,45 +63,45 @@
             // 
             // txtTourCity
             // 
-            txtTourCity.Location = new Point(555, 174);
+            txtTourCity.Location = new Point(515, 194);
             txtTourCity.Margin = new Padding(3, 4, 3, 4);
             txtTourCity.Name = "txtTourCity";
             txtTourCity.Size = new Size(252, 27);
             txtTourCity.TabIndex = 3;
             txtTourCity.TextChanged += txtTournamentCity_TextChanged;
             // 
-            // label2
+            // lblTouName
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(417, 128);
-            label2.Name = "label2";
-            label2.Size = new Size(132, 20);
-            label2.TabIndex = 6;
-            label2.Text = "Tournament Name";
-            label2.Click += label2_Click;
+            lblTouName.AutoSize = true;
+            lblTouName.Location = new Point(367, 148);
+            lblTouName.Name = "lblTouName";
+            lblTouName.Size = new Size(132, 20);
+            lblTouName.TabIndex = 6;
+            lblTouName.Text = "Tournament Name";
+            lblTouName.Click += label2_Click;
             // 
-            // label3
+            // lblTouCity
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(430, 184);
-            label3.Name = "label3";
-            label3.Size = new Size(117, 20);
-            label3.TabIndex = 7;
-            label3.Text = "Tournament City";
-            label3.Click += label3_Click;
+            lblTouCity.AutoSize = true;
+            lblTouCity.Location = new Point(367, 201);
+            lblTouCity.Name = "lblTouCity";
+            lblTouCity.Size = new Size(117, 20);
+            lblTouCity.TabIndex = 7;
+            lblTouCity.Text = "Tournament City";
+            lblTouCity.Click += label3_Click;
             // 
-            // label4
+            // lblTouCountry
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(405, 238);
-            label4.Name = "label4";
-            label4.Size = new Size(143, 20);
-            label4.TabIndex = 8;
-            label4.Text = "Tournament Country";
+            lblTouCountry.AutoSize = true;
+            lblTouCountry.Location = new Point(367, 258);
+            lblTouCountry.Name = "lblTouCountry";
+            lblTouCountry.Size = new Size(143, 20);
+            lblTouCountry.TabIndex = 8;
+            lblTouCountry.Text = "Tournament Country";
             // 
             // insertTournament
             // 
-            insertTournament.Location = new Point(442, 310);
+            insertTournament.Location = new Point(380, 330);
             insertTournament.Margin = new Padding(3, 4, 3, 4);
             insertTournament.Name = "insertTournament";
             insertTournament.Size = new Size(86, 30);
@@ -111,8 +112,8 @@
             // 
             // deleteTournament
             // 
-            deleteTournament.Location = new Point(555, 310);
             deleteTournament.Enabled = false;
+            deleteTournament.Location = new Point(493, 330);
             deleteTournament.Margin = new Padding(3, 4, 3, 4);
             deleteTournament.Name = "deleteTournament";
             deleteTournament.Size = new Size(86, 30);
@@ -123,7 +124,7 @@
             // 
             // clearTournament
             // 
-            clearTournament.Location = new Point(659, 310);
+            clearTournament.Location = new Point(597, 330);
             clearTournament.Margin = new Padding(3, 4, 3, 4);
             clearTournament.Name = "clearTournament";
             clearTournament.Size = new Size(86, 30);
@@ -134,8 +135,8 @@
             // 
             // updateTournament
             // 
-            updateTournament.Location = new Point(762, 310);
             updateTournament.Enabled = false;
+            updateTournament.Location = new Point(700, 330);
             updateTournament.Margin = new Padding(3, 4, 3, 4);
             updateTournament.Name = "updateTournament";
             updateTournament.Size = new Size(86, 30);
@@ -146,28 +147,40 @@
             // 
             // cbxTourCountry
             // 
+            cbxTourCountry.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxTourCountry.FormattingEnabled = true;
-            cbxTourCountry.Location = new Point(555, 238);
-            cbxTourCountry.Margin = new Padding(2, 2, 2, 2);
+            cbxTourCountry.Location = new Point(515, 258);
+            cbxTourCountry.Margin = new Padding(2);
             cbxTourCountry.Name = "cbxTourCountry";
             cbxTourCountry.Size = new Size(252, 28);
             cbxTourCountry.TabIndex = 13;
             cbxTourCountry.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
-            cbxTourCountry.DropDownStyle = ComboBoxStyle.DropDownList;
+            // 
+            // lblListTou
+            // 
+            lblListTou.AutoSize = true;
+            lblListTou.Font = new Font("Tahoma", 14F);
+            lblListTou.Location = new Point(72, 20);
+            lblListTou.Name = "lblListTou";
+            lblListTou.Size = new Size(230, 29);
+            lblListTou.TabIndex = 14;
+            lblListTou.Text = "List Of Tournaments";
+            lblListTou.Click += label1_Click;
             // 
             // frmTournaments
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(888, 596);
+            ClientSize = new Size(854, 542);
+            Controls.Add(lblListTou);
             Controls.Add(cbxTourCountry);
             Controls.Add(updateTournament);
             Controls.Add(clearTournament);
             Controls.Add(deleteTournament);
             Controls.Add(insertTournament);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
+            Controls.Add(lblTouCountry);
+            Controls.Add(lblTouCity);
+            Controls.Add(lblTouName);
             Controls.Add(txtTourCity);
             Controls.Add(txtTourName);
             Controls.Add(lstTournaments);
@@ -184,13 +197,14 @@
         private ListBox lstTournaments;
         private TextBox txtTourName;
         private TextBox txtTourCity;
-        private Label label2;
-        private Label label3;
-        private Label label4;
+        private Label lblTouName;
+        private Label lblTouCity;
+        private Label lblTouCountry;
         private Button insertTournament;
         private Button deleteTournament;
         private Button clearTournament;
         private Button updateTournament;
         private ComboBox cbxTourCountry;
+        private Label lblListTou;
     }
 }

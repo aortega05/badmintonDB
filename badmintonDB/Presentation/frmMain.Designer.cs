@@ -29,58 +29,59 @@
         private void InitializeComponent()
         {
             txtAction = new Label();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            manageCountries = new Button();
+            managePlayers = new Button();
+            manageTournaments = new Button();
             SuspendLayout();
             // 
             // txtAction
             // 
             txtAction.AutoSize = true;
-            txtAction.Location = new Point(139, 50);
+            txtAction.Font = new Font("Tahoma", 14F);
+            txtAction.Location = new Point(145, 46);
             txtAction.Name = "txtAction";
-            txtAction.Size = new Size(258, 20);
+            txtAction.Size = new Size(421, 29);
             txtAction.TabIndex = 0;
-            txtAction.Text = "What action do you want to perform?";
+            txtAction.Text = "Which action do you want to perform?";
             // 
-            // button1
+            // manageCountries
             // 
-            button1.Location = new Point(175, 93);
-            button1.Name = "button1";
-            button1.Size = new Size(185, 56);
-            button1.TabIndex = 1;
-            button1.Text = "Manage Countries";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += manageCountries_Click;
+            manageCountries.Location = new Point(239, 109);
+            manageCountries.Name = "manageCountries";
+            manageCountries.Size = new Size(198, 67);
+            manageCountries.TabIndex = 1;
+            manageCountries.Text = "Manage Countries";
+            manageCountries.UseVisualStyleBackColor = true;
+            manageCountries.Click += manageCountries_Click;
             // 
-            // button2
+            // managePlayers
             // 
-            button2.Location = new Point(175, 176);
-            button2.Name = "button2";
-            button2.Size = new Size(185, 54);
-            button2.TabIndex = 2;
-            button2.Text = "Manage Players";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += managePlayers_Click;
+            managePlayers.Location = new Point(239, 200);
+            managePlayers.Name = "managePlayers";
+            managePlayers.Size = new Size(198, 72);
+            managePlayers.TabIndex = 2;
+            managePlayers.Text = "Manage Players";
+            managePlayers.UseVisualStyleBackColor = true;
+            managePlayers.Click += managePlayers_Click;
             // 
-            // button3
+            // manageTournaments
             // 
-            button3.Location = new Point(175, 260);
-            button3.Name = "button3";
-            button3.Size = new Size(183, 58);
-            button3.TabIndex = 3;
-            button3.Text = "Manage Tournaments";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += manageTournaments_Click;
+            manageTournaments.Location = new Point(239, 296);
+            manageTournaments.Name = "manageTournaments";
+            manageTournaments.Size = new Size(198, 75);
+            manageTournaments.TabIndex = 3;
+            manageTournaments.Text = "Manage Tournaments";
+            manageTournaments.UseVisualStyleBackColor = true;
+            manageTournaments.Click += manageTournaments_Click;
             // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(541, 389);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            ClientSize = new Size(705, 444);
+            Controls.Add(manageTournaments);
+            Controls.Add(managePlayers);
+            Controls.Add(manageCountries);
             Controls.Add(txtAction);
             Name = "frmMain";
             Text = "frmMain";
@@ -92,8 +93,8 @@
         #endregion
 
         private Label txtAction;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Button manageCountries;
+        private Button managePlayers;
+        private Button manageTournaments;
     }
 }
