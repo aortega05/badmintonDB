@@ -45,7 +45,7 @@ namespace badmintonDB.Presentation
 
         }
 
-        
+
 
         private void lstPlayers_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -54,11 +54,11 @@ namespace badmintonDB.Presentation
 
             if (lstPlayers.SelectedItem == null)
             {
-                
+
                 return;
             }
 
-            
+
 
 
             pla = new Player();
@@ -75,9 +75,10 @@ namespace badmintonDB.Presentation
             //txtPlaId.Text = pla.IdPlayer;
             textPlaName.Text = pla.PlayerName;
             cbxPlaCountry.Text = pla.PlayerCountry.countryName;
-            
+            dateTimePicker1.Value = pla.PlayerBirthDate;
+
         }
-        
+
 
         private void txtPlayerId_TextChanged(object sender, EventArgs e)
         {
@@ -105,17 +106,18 @@ namespace badmintonDB.Presentation
         private void InsertPlayer_Click(object sender, EventArgs e)
         {
 
-            if (string.IsNullOrEmpty(textPlaName.Text) || cbxPlaCountry.SelectedItem == null)
+            if (string.IsNullOrEmpty(textPlaName.Text) || cbxPlaCountry.SelectedItem == null || dateTimePicker1.Value == DateTime.Now  )
             {
                 MessageBox.Show("Please fill in all fields before inserting a tournament.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             pla = new Player();
-           
+
             pla.PlayerName = textPlaName.Text;
             pla.PlayerCountry = (Country)cbxPlaCountry.SelectedItem;
-            
-          
+            pla.PlayerBirthDate = dateTimePicker1.Value;
+
+
             //pla.GenerateCountryCode(); //Aqui hay que modificarlo para que lo escribamos nosotros manualmente
             try
             {
@@ -125,6 +127,7 @@ namespace badmintonDB.Presentation
                     //txtPlaId.Text = "";
                     textPlaName.Text = "";
                     cbxPlaCountry.Text = "";
+                    dateTimePicker1.Value = DateTime.Now;
                 }
                 else
                 {
@@ -192,6 +195,7 @@ namespace badmintonDB.Presentation
                         //txtPlaId.Text = "";
                         textPlaName.Text = "";
                         cbxPlaCountry.Text = "";
+                        dateTimePicker1.Value = DateTime.Now;
                     }
                     else
                     {
@@ -210,9 +214,10 @@ namespace badmintonDB.Presentation
 
         private void ClearPlayer_Click(object sender, EventArgs e)
         {
-            
+
             textPlaName.Text = "";
             cbxPlaCountry.Text = "";
+            dateTimePicker1.Value = DateTime.Now;
 
 
             pla = null;
@@ -229,7 +234,7 @@ namespace badmintonDB.Presentation
 
         private void UpdatePlayer_Click(object sender, EventArgs e)
         {
-            
+
 
 
             if (string.IsNullOrEmpty(textPlaName.Text))
@@ -268,6 +273,7 @@ namespace badmintonDB.Presentation
 
                 pla.PlayerName = textPlaName.Text;
                 pla.PlayerCountry = (Country)cbxPlaCountry.SelectedItem;
+                pla.PlayerBirthDate = dateTimePicker1.Value;
 
                 try
                 {
@@ -286,9 +292,10 @@ namespace badmintonDB.Presentation
                         }
 
 
-                        
+
                         textPlaName.Text = "";
                         cbxPlaCountry.Text = "";
+                        dateTimePicker1.Value = DateTime.Now;
                         updatePlayer.Enabled = false;
                         deletePlayer.Enabled = false;
                     }
@@ -324,10 +331,15 @@ namespace badmintonDB.Presentation
             Country c = new Country();
             List<Country> list_cou = c.ReadAllCountries();
 
-            foreach(Country cAux in list_cou)
+            foreach (Country cAux in list_cou)
             {
                 cbxPlaCountry.Items.Add(cAux);
             }
+        }
+
+        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
