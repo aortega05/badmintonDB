@@ -74,21 +74,54 @@ namespace badmintonDB.Domain
             return this.couDAO.Delete(this);
         }
 
-        public void GenerateCountryCode()  
+        public void GenerateCountryCode()  // Generating an unique IdCode for the country
         {
-            string baseCode = this._countryName.Substring(0, 3).ToUpper();
-            string newCode = baseCode;
-            int suffix = 1;
-
-            while (this._couDao.ReadAll().Any(c => c.idCountry == newCode))  // If the code already exists
+            if (string.IsNullOrEmpty(_countryName) || _countryName.Length < 3)
             {
-                string prefix = baseCode.Substring(0, 2);
-                char nextLetter = this._countryName[2 + suffix];
-                newCode = prefix + nextLetter.ToString().ToUpper();
-                suffix++;
+                throw new ArgumentException("Country name has to have at least 3 characters.");
             }
-            this._idCountry = newCode;
+
+            string baseCode = _countryName.Substring(0, 3).ToUpper();
+            string newCode = baseCode;
+
+            List<Country> allCountries = _couDao.ReadAll();
+
+            if (allCountries.Any(c => c.idCountry == newCode))
+            {
+                bool codeFound = false;
+                for (int i = 0; i < _countryName.Length && !codeFound; i++)
+                {
+                    for (int j = 0; j < _countryName.Length && !codeFound; j++)
+                    {
+                        for (int k = 0; k < _countryName.Length && !codeFound; k++)
+                        {
+                            if (i != j && j != k && i != k)
+                            {
+                                newCode = ("" + _countryName[i] + _countryName[j] + _countryName[k]).ToUpper();
+
+                                if (!allCountries.Any(c => c.idCountry == newCode))
+                                {
+                                    codeFound = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (!codeFound)
+                {
+                    throw new InvalidOperationException("Not possible to generate a country code for your country.");
+                }
+            }
+
+            // Assing new code to the country
+            _idCountry = newCode;
         }
+
+
+
+
     }
 }
 

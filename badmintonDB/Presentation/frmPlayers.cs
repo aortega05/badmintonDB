@@ -35,13 +35,13 @@ namespace badmintonDB.Presentation
 
         private void lstPlayers_SelectedIndexChanged(object sender, EventArgs e)
         {
-            deleteCountry.Enabled = true;
+            deletePlayer.Enabled = true;
             if (lstPlayers.SelectedItem == null)
             {
                 return;
             }
 
-            update.Enabled = true;
+            updatePlayer.Enabled = true;
 
 
             pla = new Player();
@@ -55,8 +55,8 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-            txtPlaId.Text = pla.IdPlayer;
-            txtPlaName.Text = pla.PlayerName;
+            //txtPlaId.Text = pla.IdPlayer;
+            textPlaName.Text = pla.PlayerName;
         }
 
         private void txtPlayerId_TextChanged(object sender, EventArgs e)
@@ -85,15 +85,15 @@ namespace badmintonDB.Presentation
         private void InsertPlayer_Click(object sender, EventArgs e)
         {
             pla = new Player();
-            pla.PlayerName = txtPlaName.Text;
-            pla.GenerateCountryCode(); //Aqui hay que modificarlo para que lo escribamos nosotros manualmente
+            pla.PlayerName = textPlaName.Text;
+            //pla.GenerateCountryCode(); //Aqui hay que modificarlo para que lo escribamos nosotros manualmente
             try
             {
                 if (pla.InsertPlayer() == 1)
                 {
                     lstPlayers.Items.Add(pla.PlayerName);
-                    txtPlaId.Text = "";
-                    txtPlaName.Text = "";
+                    //txtPlaId.Text = "";
+                    textPlaName.Text = "";
                 }
                 else
                 {
@@ -158,8 +158,8 @@ namespace badmintonDB.Presentation
                         }
 
 
-                        txtPlaId.Text = "";
-                        txtPlaName.Text = "";
+                        //txtPlaId.Text = "";
+                        textPlaName.Text = "";
                     }
                     else
                     {
@@ -187,8 +187,8 @@ namespace badmintonDB.Presentation
                 lstPlayers.ClearSelected();
             }
 
-            UpdatePlayer.Enabled = false;
-            DeletePlayer.Enabled = false;
+            updatePlayer.Enabled = false;
+            deletePlayer.Enabled = false;
         }
 
         private void UpdatePlayer_Click(object sender, EventArgs e)
@@ -268,7 +268,7 @@ namespace badmintonDB.Presentation
 
             foreach(Country cAux in list_cou)
             {
-                comboBox1.Items.Add(cAux.countryName);
+                cbxPlaCountry.Items.Add(cAux.countryName);
             }
         }
     }

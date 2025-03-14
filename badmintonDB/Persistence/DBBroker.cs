@@ -17,7 +17,7 @@ namespace badmintonDB.Persistence
 
         private DBBroker()
         {
-            DBBroker._connectionString = "server=localhost;database=badminton;uid=root;pwd=1+martin+1;charset=utf8;";
+            DBBroker._connectionString = "server=localhost;database=badminton;uid=root;pwd=Escarabajo1.;charset=utf8;";
             DBBroker._connection = new MySqlConnection(DBBroker._connectionString);
         }
         public static DBBroker GetInstance()
