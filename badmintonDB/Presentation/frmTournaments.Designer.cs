@@ -186,6 +186,8 @@
         private TextBox txtTourId;
         private TextBox txtTourName;
         private TextBox txtTournamentCity;
+        private TextBox txtTourID;
+        private TextBox txtTourCountry;
         //private TextBox txtTourCountry;
         private TextBox textBox3;
         private Label label2;

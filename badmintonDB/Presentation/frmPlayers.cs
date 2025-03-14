@@ -84,7 +84,7 @@ namespace badmintonDB.Presentation
 
         private void InsertPlayer_Click(object sender, EventArgs e)
         {
-            pla = new Player(txtPlaId.Text);
+            pla = new Player();
             pla.PlayerName = txtPlaName.Text;
             pla.GenerateCountryCode(); //Aqui hay que modificarlo para que lo escribamos nosotros manualmente
             try
@@ -207,7 +207,7 @@ namespace badmintonDB.Presentation
             }
 
 
-            pla = new Player(txtPlaId.Text);
+            pla = new Player();
             pla.PlayerName = txtPlaName.Text;
 
 

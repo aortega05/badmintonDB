@@ -51,7 +51,7 @@ namespace badmintonDB.Presentation
 
         private void InsertTournament_Click(object sender, EventArgs e)
         {
-            tour = new Tournament(txtTourId.Text);
+            tour = new Tournament();
             tour.TournamentName = txtTourName.Text;
             tour.IdTournament = GenerateTournamentCode(); //Introducir a mano el ID del torneo
             try
@@ -184,7 +184,7 @@ namespace badmintonDB.Presentation
             }
 
 
-            tour = new Tournament(txtTourId.Text);
+            tour = new Tournament();
             tour.TournamentName = txtTourName.Text;
 
 
