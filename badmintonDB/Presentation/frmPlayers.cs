@@ -108,7 +108,7 @@ namespace badmintonDB.Presentation
 
             if (string.IsNullOrEmpty(textPlaName.Text) || cbxPlaCountry.SelectedItem == null || dateTimePicker1.Value == DateTime.Now)
             {
-                MessageBox.Show("Please fill in all fields before inserting a tournament.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please fill in all fields before inserting a player.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             pla = new Player();
@@ -117,14 +117,11 @@ namespace badmintonDB.Presentation
             pla.PlayerCountry = (Country)cbxPlaCountry.SelectedItem;
             pla.PlayerBirthDate = dateTimePicker1.Value;
 
-
-            //pla.GenerateCountryCode(); //Aqui hay que modificarlo para que lo escribamos nosotros manualmente
             try
             {
                 if (pla.InsertPlayer() == 1)
                 {
                     lstPlayers.Items.Add(pla.PlayerName);
-                    //txtPlaId.Text = "";
                     textPlaName.Text = "";
                     cbxPlaCountry.Text = "";
                     dateTimePicker1.Value = DateTime.Now;
@@ -191,8 +188,6 @@ namespace badmintonDB.Presentation
                             lstPlayers.Items.Add(pAux.PlayerName);
                         }
 
-
-                        //txtPlaId.Text = "";
                         textPlaName.Text = "";
                         cbxPlaCountry.Text = "";
                         dateTimePicker1.Value = DateTime.Now;

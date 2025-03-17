@@ -45,7 +45,7 @@
             // lstTournaments
             // 
             lstTournaments.FormattingEnabled = true;
-            lstTournaments.Location = new Point(30, 62);
+            lstTournaments.Location = new Point(32, 82);
             lstTournaments.Margin = new Padding(3, 4, 3, 4);
             lstTournaments.Name = "lstTournaments";
             lstTournaments.Size = new Size(305, 404);
@@ -160,7 +160,7 @@
             // 
             lblListTou.AutoSize = true;
             lblListTou.Font = new Font("Tahoma", 14F);
-            lblListTou.Location = new Point(72, 20);
+            lblListTou.Location = new Point(64, 40);
             lblListTou.Name = "lblListTou";
             lblListTou.Size = new Size(230, 29);
             lblListTou.TabIndex = 14;

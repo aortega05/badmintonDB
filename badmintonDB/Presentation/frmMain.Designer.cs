@@ -37,18 +37,20 @@
             // txtAction
             // 
             txtAction.AutoSize = true;
-            txtAction.Font = new Font("Tahoma", 14F);
-            txtAction.Location = new Point(145, 46);
+            txtAction.Font = new Font("Tahoma", 18F);
+            txtAction.Location = new Point(98, 33);
             txtAction.Name = "txtAction";
-            txtAction.Size = new Size(421, 29);
+            txtAction.Size = new Size(523, 36);
             txtAction.TabIndex = 0;
             txtAction.Text = "Which action do you want to perform?";
+            txtAction.Click += txtAction_Click;
             // 
             // manageCountries
             // 
-            manageCountries.Location = new Point(239, 109);
+            manageCountries.Font = new Font("Tahoma", 12F);
+            manageCountries.Location = new Point(217, 91);
             manageCountries.Name = "manageCountries";
-            manageCountries.Size = new Size(198, 67);
+            manageCountries.Size = new Size(260, 109);
             manageCountries.TabIndex = 1;
             manageCountries.Text = "Manage Countries";
             manageCountries.UseVisualStyleBackColor = true;
@@ -56,9 +58,10 @@
             // 
             // managePlayers
             // 
-            managePlayers.Location = new Point(239, 200);
+            managePlayers.Font = new Font("Tahoma", 12F);
+            managePlayers.Location = new Point(217, 215);
             managePlayers.Name = "managePlayers";
-            managePlayers.Size = new Size(198, 72);
+            managePlayers.Size = new Size(260, 109);
             managePlayers.TabIndex = 2;
             managePlayers.Text = "Manage Players";
             managePlayers.UseVisualStyleBackColor = true;
@@ -66,9 +69,10 @@
             // 
             // manageTournaments
             // 
-            manageTournaments.Location = new Point(239, 296);
+            manageTournaments.Font = new Font("Tahoma", 12F);
+            manageTournaments.Location = new Point(217, 339);
             manageTournaments.Name = "manageTournaments";
-            manageTournaments.Size = new Size(198, 75);
+            manageTournaments.Size = new Size(260, 114);
             manageTournaments.TabIndex = 3;
             manageTournaments.Text = "Manage Tournaments";
             manageTournaments.UseVisualStyleBackColor = true;
@@ -78,7 +82,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(705, 444);
+            ClientSize = new Size(710, 482);
             Controls.Add(manageTournaments);
             Controls.Add(managePlayers);
             Controls.Add(manageCountries);

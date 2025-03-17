@@ -73,8 +73,7 @@ namespace badmintonDB.Domain
         {
             return this.couDAO.Delete(this);
         }
-
-        public void GenerateCountryCode()  // Generating an unique IdCode for the country
+        public void GenerateCountryCode()
         {
             if (string.IsNullOrEmpty(_countryName) || _countryName.Length < 3)
             {
@@ -86,7 +85,19 @@ namespace badmintonDB.Domain
 
             List<Country> allCountries = _couDao.ReadAll();
 
-            if (allCountries.Any(c => c.idCountry == newCode))
+            // Verifies if the code already exists
+            bool exists = false;
+            foreach (var country in allCountries)
+            {
+                if (country.idCountry == newCode)
+                {
+                    exists = true;
+                    break;
+                }
+            }
+
+            // if it exists, it generated a new one
+            if (exists)
             {
                 bool codeFound = false;
                 for (int i = 0; i < _countryName.Length && !codeFound; i++)
@@ -99,7 +110,18 @@ namespace badmintonDB.Domain
                             {
                                 newCode = ("" + _countryName[i] + _countryName[j] + _countryName[k]).ToUpper();
 
-                                if (!allCountries.Any(c => c.idCountry == newCode))
+                                // Verify if the new one is in the list
+                                exists = false;
+                                foreach (var country in allCountries)
+                                {
+                                    if (country.idCountry == newCode)
+                                    {
+                                        exists = true;
+                                        break;
+                                    }
+                                }
+
+                                if (!exists)
                                 {
                                     codeFound = true;
                                     break;
@@ -115,9 +137,10 @@ namespace badmintonDB.Domain
                 }
             }
 
-            // Assing new code to the country
+            // Assing the new code to the country
             _idCountry = newCode;
         }
+
 
 
 

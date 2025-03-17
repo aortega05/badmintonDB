@@ -39,5 +39,10 @@ namespace badmintonDB.Presentation
             frmTournaments frmT = new frmTournaments();
             frmT.ShowDialog();
         }
+
+        private void txtAction_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

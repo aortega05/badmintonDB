@@ -47,7 +47,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 14F);
-            label1.Location = new Point(67, 9);
+            label1.Location = new Point(104, 35);
             label1.Name = "label1";
             label1.Size = new Size(166, 29);
             label1.TabIndex = 17;
@@ -57,16 +57,16 @@
             // lstPlayers
             // 
             lstPlayers.FormattingEnabled = true;
-            lstPlayers.Location = new Point(12, 59);
+            lstPlayers.Location = new Point(32, 78);
             lstPlayers.Margin = new Padding(3, 4, 3, 4);
             lstPlayers.Name = "lstPlayers";
-            lstPlayers.Size = new Size(292, 404);
+            lstPlayers.Size = new Size(310, 404);
             lstPlayers.TabIndex = 0;
             lstPlayers.SelectedIndexChanged += lstPlayers_SelectedIndexChanged;
             // 
             // textPlaName
             // 
-            textPlaName.Location = new Point(458, 129);
+            textPlaName.Location = new Point(502, 158);
             textPlaName.Margin = new Padding(3, 4, 3, 4);
             textPlaName.Name = "textPlaName";
             textPlaName.Size = new Size(294, 27);
@@ -76,7 +76,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(342, 134);
+            label2.Location = new Point(386, 163);
             label2.Name = "label2";
             label2.Size = new Size(93, 20);
             label2.TabIndex = 6;
@@ -86,7 +86,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(340, 188);
+            label3.Location = new Point(384, 217);
             label3.Name = "label3";
             label3.Size = new Size(117, 20);
             label3.TabIndex = 7;
@@ -96,7 +96,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(340, 248);
+            label4.Location = new Point(384, 277);
             label4.Name = "label4";
             label4.Size = new Size(107, 20);
             label4.TabIndex = 8;
@@ -104,7 +104,7 @@
             // 
             // insertPlayer
             // 
-            insertPlayer.Location = new Point(337, 323);
+            insertPlayer.Location = new Point(381, 352);
             insertPlayer.Margin = new Padding(3, 4, 3, 4);
             insertPlayer.Name = "insertPlayer";
             insertPlayer.Size = new Size(86, 30);
@@ -116,7 +116,7 @@
             // deletePlayer
             // 
             deletePlayer.Enabled = false;
-            deletePlayer.Location = new Point(457, 323);
+            deletePlayer.Location = new Point(501, 352);
             deletePlayer.Margin = new Padding(3, 4, 3, 4);
             deletePlayer.Name = "deletePlayer";
             deletePlayer.Size = new Size(86, 30);
@@ -127,7 +127,7 @@
             // 
             // clearplayer
             // 
-            clearplayer.Location = new Point(564, 323);
+            clearplayer.Location = new Point(608, 352);
             clearplayer.Margin = new Padding(3, 4, 3, 4);
             clearplayer.Name = "clearplayer";
             clearplayer.Size = new Size(86, 30);
@@ -139,7 +139,7 @@
             // updatePlayer
             // 
             updatePlayer.Enabled = false;
-            updatePlayer.Location = new Point(678, 323);
+            updatePlayer.Location = new Point(722, 352);
             updatePlayer.Margin = new Padding(3, 4, 3, 4);
             updatePlayer.Name = "updatePlayer";
             updatePlayer.Size = new Size(86, 30);
@@ -152,7 +152,7 @@
             // 
             cbxPlaCountry.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxPlaCountry.FormattingEnabled = true;
-            cbxPlaCountry.Location = new Point(458, 244);
+            cbxPlaCountry.Location = new Point(502, 273);
             cbxPlaCountry.Margin = new Padding(2);
             cbxPlaCountry.Name = "cbxPlaCountry";
             cbxPlaCountry.Size = new Size(294, 28);
@@ -161,7 +161,7 @@
             // 
             // dateTimePicker1
             // 
-            dateTimePicker1.Location = new Point(458, 188);
+            dateTimePicker1.Location = new Point(502, 217);
             dateTimePicker1.Margin = new Padding(2);
             dateTimePicker1.Name = "dateTimePicker1";
             dateTimePicker1.Size = new Size(294, 27);
@@ -172,7 +172,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(832, 488);
+            ClientSize = new Size(890, 532);
             Controls.Add(label1);
             Controls.Add(dateTimePicker1);
             Controls.Add(cbxPlaCountry);
