@@ -39,7 +39,7 @@ namespace badmintonDB.Presentation
                 cbxTourCountry.Items.Add(cAux);
             }
 
-            cbxTourCountry.DisplayMember = "idCountry";
+            cbxTourCountry.DisplayMember = "countryName";
 
             deleteTournament.Enabled = false;
             updateTournament.Enabled = false;
@@ -77,7 +77,7 @@ namespace badmintonDB.Presentation
             //txtTourId.Text = tour.IdTournament.ToString();
             txtTourName.Text = tour.TournamentName;
             txtTourCity.Text = tour.TournamentCity;
-            cbxTourCountry.Text = tour.TournamentCountry.idCountry;
+            cbxTourCountry.Text = tour.TournamentCountry.countryName;
         }
 
 

@@ -39,7 +39,7 @@ namespace badmintonDB.Presentation
             {
                 cbxPlaCountry.Items.Add(cAux);
             }
-            cbxPlaCountry.DisplayMember = "idCountry";  // This will show the id of the country
+            cbxPlaCountry.DisplayMember = "countryName";  // This will show the id of the country
 
 
 
@@ -74,7 +74,7 @@ namespace badmintonDB.Presentation
             }
        
             textPlaName.Text = pla.PlayerName;
-            cbxPlaCountry.Text = pla.PlayerCountry.idCountry;
+            cbxPlaCountry.Text = pla.PlayerCountry.countryName;
             dateTimePicker1.Value = pla.PlayerBirthDate;
 
         }
