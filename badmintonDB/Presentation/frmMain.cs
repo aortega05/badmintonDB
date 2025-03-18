@@ -44,5 +44,11 @@ namespace badmintonDB.Presentation
         {
 
         }
+
+        private void manageSeasons_Click(object sender, EventArgs e)
+        {
+            frmSeasons frmS = new frmSeasons();
+            frmS.ShowDialog();
+        }
     }
 }

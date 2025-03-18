@@ -32,13 +32,14 @@
             manageCountries = new Button();
             managePlayers = new Button();
             manageTournaments = new Button();
+            manageSeasons = new Button();
             SuspendLayout();
             // 
             // txtAction
             // 
             txtAction.AutoSize = true;
             txtAction.Font = new Font("Tahoma", 18F);
-            txtAction.Location = new Point(98, 33);
+            txtAction.Location = new Point(125, 60);
             txtAction.Name = "txtAction";
             txtAction.Size = new Size(523, 36);
             txtAction.TabIndex = 0;
@@ -48,7 +49,7 @@
             // manageCountries
             // 
             manageCountries.Font = new Font("Tahoma", 12F);
-            manageCountries.Location = new Point(217, 91);
+            manageCountries.Location = new Point(96, 132);
             manageCountries.Name = "manageCountries";
             manageCountries.Size = new Size(260, 109);
             manageCountries.TabIndex = 1;
@@ -59,7 +60,7 @@
             // managePlayers
             // 
             managePlayers.Font = new Font("Tahoma", 12F);
-            managePlayers.Location = new Point(217, 215);
+            managePlayers.Location = new Point(406, 132);
             managePlayers.Name = "managePlayers";
             managePlayers.Size = new Size(260, 109);
             managePlayers.TabIndex = 2;
@@ -70,7 +71,7 @@
             // manageTournaments
             // 
             manageTournaments.Font = new Font("Tahoma", 12F);
-            manageTournaments.Location = new Point(217, 339);
+            manageTournaments.Location = new Point(96, 290);
             manageTournaments.Name = "manageTournaments";
             manageTournaments.Size = new Size(260, 114);
             manageTournaments.TabIndex = 3;
@@ -78,11 +79,23 @@
             manageTournaments.UseVisualStyleBackColor = true;
             manageTournaments.Click += manageTournaments_Click;
             // 
+            // manageSeasons
+            // 
+            manageSeasons.Font = new Font("Tahoma", 12F);
+            manageSeasons.Location = new Point(406, 290);
+            manageSeasons.Name = "manageSeasons";
+            manageSeasons.Size = new Size(260, 114);
+            manageSeasons.TabIndex = 4;
+            manageSeasons.Text = "Manage Seasons";
+            manageSeasons.UseVisualStyleBackColor = true;
+            manageSeasons.Click += manageSeasons_Click;
+            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(710, 482);
+            ClientSize = new Size(782, 474);
+            Controls.Add(manageSeasons);
             Controls.Add(manageTournaments);
             Controls.Add(managePlayers);
             Controls.Add(manageCountries);
@@ -100,5 +113,6 @@
         private Button manageCountries;
         private Button managePlayers;
         private Button manageTournaments;
+        private Button manageSeasons;
     }
 }
