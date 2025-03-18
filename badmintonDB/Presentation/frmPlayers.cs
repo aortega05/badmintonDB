@@ -123,7 +123,7 @@ namespace badmintonDB.Presentation
                 {
                     lstPlayers.Items.Add(pla.PlayerName);
                     textPlaName.Text = "";
-                    cbxPlaCountry.Text = "";
+                    cbxPlaCountry.SelectedIndex=-1;
                     dateTimePicker1.Value = DateTime.Now;
                 }
                 else
@@ -189,7 +189,7 @@ namespace badmintonDB.Presentation
                         }
 
                         textPlaName.Text = "";
-                        cbxPlaCountry.Text = "";
+                        cbxPlaCountry.SelectedIndex = -1;
                         dateTimePicker1.Value = DateTime.Now;
                     }
                     else
@@ -289,7 +289,7 @@ namespace badmintonDB.Presentation
 
 
                         textPlaName.Text = "";
-                        cbxPlaCountry.Text = "";
+                        cbxPlaCountry.SelectedItem =null;
                         dateTimePicker1.Value = DateTime.Now;
                         updatePlayer.Enabled = false;
                         deletePlayer.Enabled = false;

@@ -122,7 +122,7 @@ namespace badmintonDB.Presentation
 
                     txtTourName.Text = "";
                     txtTourCity.Text = "";
-                    cbxTourCountry.Text = "";
+                    cbxTourCountry.SelectedItem = null;
                 }
                 else
                 {
@@ -191,7 +191,7 @@ namespace badmintonDB.Presentation
 
                         txtTourName.Text = "";
                         txtTourCity.Text = "";
-                        cbxTourCountry.Text = "";
+                        cbxTourCountry.SelectedItem = null;
                     }
                     else
                     {
@@ -266,9 +266,8 @@ namespace badmintonDB.Presentation
 
                 tour.TournamentName = txtTourName.Text;
                 tour.TournamentCity = txtTourCity.Text;
-
-
                 tour.TournamentCountry = (Country)cbxTourCountry.SelectedItem;
+
                 try
                 {
 
@@ -290,7 +289,7 @@ namespace badmintonDB.Presentation
 
                         txtTourName.Text = "";
                         txtTourCity.Text = "";
-                        cbxTourCountry.Text = "";
+                        cbxTourCountry.SelectedItem = null;
                         updateTournament.Enabled = false;
                         deleteTournament.Enabled = false;
                     }
