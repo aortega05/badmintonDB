@@ -50,7 +50,7 @@
             lstTournaments.Margin = new Padding(4, 5, 4, 5);
             lstTournaments.Name = "lstTournaments";
             lstTournaments.Size = new Size(380, 504);
-            lstTournaments.TabIndex = 0;
+            lstTournaments.TabIndex = 8;
             lstTournaments.SelectedIndexChanged += lstTournaments_SelectedIndexChanged;
             // 
             // txtTourName

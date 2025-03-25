@@ -251,7 +251,7 @@
             Margin = new Padding(2);
             Name = "frmSeason";
             Text = "8";
-            Load += frmSeason_Load;
+            Load += frmSeasons_Load;
             ((System.ComponentModel.ISupportInitialize)upDownYear).EndInit();
             ((System.ComponentModel.ISupportInitialize)upDownNumTournaments).EndInit();
             ResumeLayout(false);

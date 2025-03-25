@@ -11,6 +11,9 @@ namespace badmintonDB.Domain
     {
 
         public SeasonDAO() { }
+
+
+     
         public List<Match> ReadAllMatches()
         {
             List<Match> result = new List<Match>();
