@@ -84,6 +84,13 @@ namespace badmintonDB.Domain
             // Implementar lógica para eliminar una temporada
             return 1; // Retornar 1 si la eliminación fue exitosa
         }
+
+        public Season(int id)
+        {
+            this._idSeason = id;
+            this._seasonName = "";
+           this._editions= new List<Edition>();
+        }
     }
 }
 

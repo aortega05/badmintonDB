@@ -60,7 +60,16 @@ namespace badmintonDB.Domain
             this._round = round;
         }
 
+        public Match(int id)
+        {
+            this._idMatch = id;
+            this._seasonMatch = new Season();
+            this._tournamentMatch = new Tournament();
+            this._winner = new Player();
+            this._round = '\0';
+        }
+
     }
 
-    
+
 }

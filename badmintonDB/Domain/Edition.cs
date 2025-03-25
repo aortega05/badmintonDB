@@ -40,6 +40,13 @@ namespace badmintonDB.Domain
             this._tournamentEdition = tournament;
             this._orderInSeason = order;
         }
+
+        public Edition(int order)
+        {
+            this._tournamentEdition = new Tournament();
+            this._seasonEdition = new Season();
+            this._orderInSeason = order;
+        }
     }
 }
 

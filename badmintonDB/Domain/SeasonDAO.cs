@@ -1,4 +1,5 @@
-﻿using System;
+﻿using badmintonDB.Persistence;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,132 @@ using System.Threading.Tasks;
 
 namespace badmintonDB.Domain
 {
-    internal class SeasonDAO
+    public class SeasonDAO
     {
+
+        public SeasonDAO() { }
+        public List<Match> ReadAllMatches()
+        {
+            List<Match> result = new List<Match>();
+            string sql = "SELECT * FROM Matches ORDER BY idMatch;";
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+            foreach (string[] row in table)
+            {
+                Match m = new Match(Convert.ToInt32(row[0]));
+
+                m.seasonMatch = new Season(Convert.ToInt32(row[1]));
+                m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
+                m.winner = new Player(Convert.ToInt32(row[3]));
+                m.round = Convert.ToChar(row[4]);
+
+                result.Add(m);
+
+
+            }
+            return result;
+
+        }
+
+
+
+        public void ReadMatchById(Match m)
+        {
+
+
+
+            string sql = "SELECT * FROM Matches WHERE idMatch = " + m.idMatch + ";";
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            if (table.Count > 0)
+            {
+                string[] row = table[0];
+                m.seasonMatch = new Season(Convert.ToInt32(row[1]));
+                m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
+                m.winner = new Player(Convert.ToInt32(row[3]));
+                m.round = Convert.ToChar(row[4]);
+
+            }
+            else
+            {
+                m.seasonMatch = null;
+                m.tournamentMatch = null;
+                m.winner = null;
+                m.round = '\0';
+            }
+
+        }
+
+
+        public List<Edition> ReadAllEdition()
+        {
+
+
+            List<Edition> result = new List<Edition>();
+            string sql = "SELECT * FROM Editions ORDER BY idEdition;";
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+            foreach (string[] row in table)
+            {
+                Edition e = new Edition(Convert.ToInt32(row[0]));
+                e.SeasonEdition = new Season(Convert.ToInt32(row[1]));
+                e.TournamentEdition = new Tournament(Convert.ToInt32(row[2]));
+                e.OrderInSeason = Convert.ToInt32(row[3]);
+                result.Add(e);
+            }
+            return result;
+        }
+
+
+
+
+        public int InsertMatch(Match m)
+        {
+            string sql = "INSERT INTO Matches(season, tournament, winner, round) VALUES ('" + m.seasonMatch + "', '" + m.tournamentMatch + "', '" + m.winner + "', '" + m.round + "');";
+            return DBBroker.GetInstance().Change(sql);
+        }
+
+        public int UpdateMatch(Match m)
+        {
+            string sql = "UPDATE Matches SET season = '" + m.seasonMatch + "', tournament = '" + m.tournamentMatch + "', winner = '" + m.winner + "', round = '" + m.round + "' WHERE idMatch = " + m.idMatch + ";";
+            return DBBroker.GetInstance().Change(sql);
+        }
+
+        public int DeleteMatch(Match m)
+        {
+            string sql = "DELETE FROM Matches WHERE idMatch = " + m.idMatch + ";";
+            return DBBroker.GetInstance().Change(sql);
+        }
+
+        public int InsertEdition(Edition e)
+        {
+            string sql = "INSERT INTO Editions(season, tournament, orderInSeason) VALUES ('" + e.SeasonEdition + "', '" + e.TournamentEdition + "', '" + e.OrderInSeason + "');";
+            return DBBroker.GetInstance().Change(sql);
+
+        }
+
+
+        public int UpdateEdition(Edition e)
+        {
+            string sql = "UPDATE Editions SET season = '" + e.SeasonEdition + "', tournament = '" + e.TournamentEdition + "', orderInSeason = '" + e.OrderInSeason + "' WHERE idEdition = " + e.SeasonEdition + ";";
+            return DBBroker.GetInstance().Change(sql);
+
+        }
+
+        public int DeleteEdition(Edition e)
+        {
+            string sql = "DELETE FROM Editions WHERE idEdition = " + e.SeasonEdition + ";";
+            return DBBroker.GetInstance().Change(sql);
+        }
     }
 }
+
+
+
+    
+
+     
+    
+
+
+    
+    
+    
