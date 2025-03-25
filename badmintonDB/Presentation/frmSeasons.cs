@@ -1,4 +1,5 @@
-﻿using System;
+﻿using badmintonDB.Domain;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,13 +11,28 @@ using System.Windows.Forms;
 
 namespace badmintonDB.Presentation
 {
-    public partial class frmSeason : Form
+    public partial class frmSeasons : Form
     {
-        public frmSeason()
+
+        Tournament tour;
+        public frmSeasons()
         {
             InitializeComponent();
         }
 
+    
+
+        private void frmSeasons_Load(object sender, EventArgs e)
+        {
+            tour = new Tournament();
+
+           List<Tournament> list_tou=tour.ReadAllTournaments();
+            foreach (Tournament t in list_tou)
+            {
+                listAllTournaments.Items.Add(t.TournamentName);
+            }
+
+        }
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -58,6 +74,11 @@ namespace badmintonDB.Presentation
         }
 
         private void listBox1_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void frmSeason_Load(object sender, EventArgs e)
         {
 
         }
