@@ -31,6 +31,8 @@
             lstSeasons = new ListBox();
             generateSeason = new Button();
             upDownYear = new NumericUpDown();
+            upDownYear.Minimum = 0;
+            upDownYear.Maximum = 9999;
             label1 = new Label();
             upDownNumTournaments = new NumericUpDown();
             label2 = new Label();
@@ -75,9 +77,12 @@
             // 
             upDownYear.Location = new Point(514, 85);
             upDownYear.Margin = new Padding(2);
+            upDownYear.Maximum = new decimal(new int[] { 2100, 0, 0, 0 });
+            upDownYear.Minimum = new decimal(new int[] { 2000, 0, 0, 0 });
             upDownYear.Name = "upDownYear";
             upDownYear.Size = new Size(138, 31);
             upDownYear.TabIndex = 4;
+            upDownYear.Value = new decimal(new int[] { 2000, 0, 0, 0 });
             upDownYear.ValueChanged += numericUpDown1_ValueChanged;
             // 
             // label1
@@ -139,6 +144,7 @@
             button4.TabIndex = 11;
             button4.Text = "Add";
             button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
             // 
             // button5
             // 
@@ -149,6 +155,7 @@
             button5.TabIndex = 12;
             button5.Text = "Clear";
             button5.UseVisualStyleBackColor = true;
+            button5.Click += button5_Click;
             // 
             // button7
             // 
@@ -169,6 +176,7 @@
             button8.TabIndex = 15;
             button8.Text = "Remove Season";
             button8.UseVisualStyleBackColor = true;
+            button8.Click += button8_Click;
             // 
             // label3
             // 
@@ -185,17 +193,18 @@
             // 
             checkBoxRandom.AutoSize = true;
             checkBoxRandom.Location = new Point(768, 138);
-            checkBoxRandom.Margin = new Padding(4, 4, 4, 4);
+            checkBoxRandom.Margin = new Padding(4);
             checkBoxRandom.Name = "checkBoxRandom";
             checkBoxRandom.Size = new Size(194, 29);
             checkBoxRandom.TabIndex = 17;
             checkBoxRandom.Text = "Generate Randomly";
             checkBoxRandom.UseVisualStyleBackColor = true;
+            checkBoxRandom.CheckedChanged += checkBoxRandom_CheckedChanged;
             // 
             // btnClearInfo
             // 
             btnClearInfo.Location = new Point(1008, 115);
-            btnClearInfo.Margin = new Padding(4, 4, 4, 4);
+            btnClearInfo.Margin = new Padding(4);
             btnClearInfo.Name = "btnClearInfo";
             btnClearInfo.Size = new Size(160, 36);
             btnClearInfo.TabIndex = 18;
@@ -218,7 +227,7 @@
             // 
             checkBoxChooseRandom.AutoSize = true;
             checkBoxChooseRandom.Location = new Point(642, 479);
-            checkBoxChooseRandom.Margin = new Padding(4, 4, 4, 4);
+            checkBoxChooseRandom.Margin = new Padding(4);
             checkBoxChooseRandom.Name = "checkBoxChooseRandom";
             checkBoxChooseRandom.Size = new Size(184, 29);
             checkBoxChooseRandom.TabIndex = 20;
@@ -226,7 +235,7 @@
             checkBoxChooseRandom.UseVisualStyleBackColor = true;
             checkBoxChooseRandom.CheckedChanged += checkBox1_CheckedChanged;
             // 
-            // frmSeason
+            // frmSeasons
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -249,7 +258,7 @@
             Controls.Add(generateSeason);
             Controls.Add(lstSeasons);
             Margin = new Padding(2);
-            Name = "frmSeason";
+            Name = "frmSeasons";
             Text = "8";
             Load += frmSeasons_Load;
             ((System.ComponentModel.ISupportInitialize)upDownYear).EndInit();

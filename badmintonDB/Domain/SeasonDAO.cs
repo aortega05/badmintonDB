@@ -68,21 +68,26 @@ namespace badmintonDB.Domain
 
         public List<Edition> ReadAllEdition()
         {
-
-
             List<Edition> result = new List<Edition>();
-            string sql = "SELECT * FROM Editions ORDER BY idEdition;";
+            string sql = "SELECT * FROM Editions ORDER BY season, orderInSeason;";
             List<string[]> table = DBBroker.GetInstance().Read(sql);
+
             foreach (string[] row in table)
             {
-                Edition e = new Edition(Convert.ToInt32(row[0]));
-                e.SeasonEdition = new Season(Convert.ToInt32(row[1]));
-                e.TournamentEdition = new Tournament(Convert.ToInt32(row[2]));
-                e.OrderInSeason = Convert.ToInt32(row[3]);
+                Edition e = new Edition();
+                e.SeasonEdition = new Season(Convert.ToInt32(row[0]));
+
+                Tournament t = new Tournament(Convert.ToInt32(row[1]));
+                t.ReadTournamentById(t.IdTournament); 
+                e.TournamentEdition = t;
+
+                e.OrderInSeason = Convert.ToInt32(row[2]);
                 result.Add(e);
             }
+
             return result;
         }
+
 
 
 
@@ -107,7 +112,7 @@ namespace badmintonDB.Domain
 
         public int InsertEdition(Edition e)
         {
-            string sql = "INSERT INTO Editions(season, tournament, orderInSeason) VALUES ('" + e.SeasonEdition + "', '" + e.TournamentEdition + "', '" + e.OrderInSeason + "');";
+            string sql = "INSERT INTO Editions(season, tournament, orderInSeason) VALUES ('" + e.SeasonEdition.IdSeason + "', '" + e.TournamentEdition.IdTournament + "', '" + e.OrderInSeason + "');";
             return DBBroker.GetInstance().Change(sql);
 
         }
@@ -115,16 +120,32 @@ namespace badmintonDB.Domain
 
         public int UpdateEdition(Edition e)
         {
-            string sql = "UPDATE Editions SET season = '" + e.SeasonEdition + "', tournament = '" + e.TournamentEdition + "', orderInSeason = '" + e.OrderInSeason + "' WHERE idEdition = " + e.SeasonEdition + ";";
+            string sql = "UPDATE Editions SET season = '" + e.SeasonEdition.IdSeason + "', tournament = '" + e.TournamentEdition.IdTournament + "', orderInSeason = '" + e.OrderInSeason + "' WHERE idEdition = " + e.SeasonEdition + ";";
             return DBBroker.GetInstance().Change(sql);
 
         }
 
-        public int DeleteEdition(Edition e)
+        public int DeleteEditionsBySeason(int seasonId)
         {
-            string sql = "DELETE FROM Editions WHERE idEdition = " + e.SeasonEdition + ";";
+            string sql = "DELETE FROM Editions WHERE season = " + seasonId + ";";
             return DBBroker.GetInstance().Change(sql);
         }
+
+
+        public List<int> ReadAllSeasonYears()
+        {
+            List<int> years = new List<int>();
+            string sql = "SELECT DISTINCT season FROM Editions ORDER BY season;";
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            foreach (string[] row in table)
+            {
+                years.Add(Convert.ToInt32(row[0]));
+            }
+
+            return years;
+        }
+
     }
 }
 
