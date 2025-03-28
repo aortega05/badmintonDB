@@ -1,4 +1,6 @@
-﻿namespace badmintonDB.Presentation
+﻿using System.Windows.Forms;
+
+namespace badmintonDB.Presentation
 {
     partial class frmSeasons
     {
@@ -29,23 +31,21 @@
         private void InitializeComponent()
         {
             lstSeasons = new ListBox();
-            generateSeason = new Button();
+            btnGenerateSeason = new Button();
             upDownYear = new NumericUpDown();
-            upDownYear.Minimum = 0;
-            upDownYear.Maximum = 9999;
-            label1 = new Label();
+            lblYear = new Label();
             upDownNumTournaments = new NumericUpDown();
-            label2 = new Label();
+            lblNumTournaments = new Label();
             listAllTournaments = new ListBox();
             lstSeasonTournaments = new ListBox();
-            button4 = new Button();
-            button5 = new Button();
-            button7 = new Button();
-            button8 = new Button();
-            label3 = new Label();
+            btnAddTournament = new Button();
+            btnClearTournament = new Button();
+            btnShowRanking = new Button();
+            btnRemoveSeason = new Button();
+            lblListSeasons = new Label();
             checkBoxRandom = new CheckBox();
             btnClearInfo = new Button();
-            label4 = new Label();
+            lblTournaments = new Label();
             checkBoxChooseRandom = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)upDownYear).BeginInit();
             ((System.ComponentModel.ISupportInitialize)upDownNumTournaments).BeginInit();
@@ -54,148 +54,154 @@
             // lstSeasons
             // 
             lstSeasons.FormattingEnabled = true;
-            lstSeasons.ItemHeight = 25;
-            lstSeasons.Location = new Point(28, 88);
+            lstSeasons.Location = new Point(22, 70);
             lstSeasons.Margin = new Padding(2);
             lstSeasons.Name = "lstSeasons";
-            lstSeasons.Size = new Size(389, 754);
+            lstSeasons.Size = new Size(312, 604);
             lstSeasons.TabIndex = 0;
             lstSeasons.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
-            // generateSeason
+            // btnGenerateSeason
             // 
-            generateSeason.Location = new Point(992, 42);
-            generateSeason.Margin = new Padding(2);
-            generateSeason.Name = "generateSeason";
-            generateSeason.Size = new Size(191, 45);
-            generateSeason.TabIndex = 1;
-            generateSeason.Text = "Generate Seasons";
-            generateSeason.UseVisualStyleBackColor = true;
-            generateSeason.Click += button1_Click;
+            btnGenerateSeason.Cursor = Cursors.Hand;
+            btnGenerateSeason.Location = new Point(794, 34);
+            btnGenerateSeason.Margin = new Padding(2);
+            btnGenerateSeason.Name = "btnGenerateSeason";
+            btnGenerateSeason.Size = new Size(153, 36);
+            btnGenerateSeason.TabIndex = 1;
+            btnGenerateSeason.Text = "Generate Seasons";
+            btnGenerateSeason.UseVisualStyleBackColor = true;
+            btnGenerateSeason.Click += button1_Click;
             // 
             // upDownYear
             // 
-            upDownYear.Location = new Point(514, 85);
+            upDownYear.Cursor = Cursors.Hand;
+            upDownYear.Location = new Point(411, 68);
+            upDownYear.Controls[1].Enabled = false;
             upDownYear.Margin = new Padding(2);
             upDownYear.Maximum = new decimal(new int[] { 2100, 0, 0, 0 });
             upDownYear.Minimum = new decimal(new int[] { 2000, 0, 0, 0 });
             upDownYear.Name = "upDownYear";
-            upDownYear.Size = new Size(138, 31);
+            upDownYear.Size = new Size(110, 27);
             upDownYear.TabIndex = 4;
             upDownYear.Value = new decimal(new int[] { 2000, 0, 0, 0 });
             upDownYear.ValueChanged += numericUpDown1_ValueChanged;
             // 
-            // label1
+            // lblYear
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(445, 85);
-            label1.Margin = new Padding(2, 0, 2, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(44, 25);
-            label1.TabIndex = 5;
-            label1.Text = "Year";
+            lblYear.AutoSize = true;
+            lblYear.Location = new Point(356, 68);
+            lblYear.Margin = new Padding(2, 0, 2, 0);
+            lblYear.Name = "lblYear";
+            lblYear.Size = new Size(37, 20);
+            lblYear.TabIndex = 5;
+            lblYear.Text = "Year";
             // 
             // upDownNumTournaments
             // 
-            upDownNumTournaments.Location = new Point(901, 82);
+            upDownNumTournaments.Cursor = Cursors.Hand;
+            upDownNumTournaments.Controls[1].Enabled = false;
+            upDownNumTournaments.Location = new Point(721, 66);
             upDownNumTournaments.Margin = new Padding(2);
             upDownNumTournaments.Name = "upDownNumTournaments";
-            upDownNumTournaments.Size = new Size(69, 31);
+            upDownNumTournaments.Size = new Size(55, 27);
             upDownNumTournaments.TabIndex = 6;
+            upDownNumTournaments.ValueChanged += upDownNumTournaments_ValueChanged;
             // 
-            // label2
+            // lblNumTournaments
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(684, 88);
-            label2.Margin = new Padding(2, 0, 2, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(206, 25);
-            label2.TabIndex = 7;
-            label2.Text = "Number of Tournaments";
+            lblNumTournaments.AutoSize = true;
+            lblNumTournaments.Location = new Point(547, 70);
+            lblNumTournaments.Margin = new Padding(2, 0, 2, 0);
+            lblNumTournaments.Name = "lblNumTournaments";
+            lblNumTournaments.Size = new Size(170, 20);
+            lblNumTournaments.TabIndex = 7;
+            lblNumTournaments.Text = "Number of Tournaments";
             // 
             // listAllTournaments
             // 
             listAllTournaments.FormattingEnabled = true;
-            listAllTournaments.ItemHeight = 25;
-            listAllTournaments.Location = new Point(445, 534);
+            listAllTournaments.Location = new Point(356, 427);
             listAllTournaments.Margin = new Padding(2);
             listAllTournaments.Name = "listAllTournaments";
-            listAllTournaments.Size = new Size(255, 254);
+            listAllTournaments.Size = new Size(205, 204);
             listAllTournaments.TabIndex = 8;
             listAllTournaments.SelectedIndexChanged += listBox1_SelectedIndexChanged_1;
             // 
             // lstSeasonTournaments
             // 
             lstSeasonTournaments.FormattingEnabled = true;
-            lstSeasonTournaments.ItemHeight = 25;
-            lstSeasonTournaments.Location = new Point(445, 199);
+            lstSeasonTournaments.Location = new Point(356, 159);
             lstSeasonTournaments.Margin = new Padding(2);
             lstSeasonTournaments.Name = "lstSeasonTournaments";
-            lstSeasonTournaments.Size = new Size(255, 254);
+            lstSeasonTournaments.Size = new Size(205, 204);
             lstSeasonTournaments.TabIndex = 9;
             lstSeasonTournaments.SelectedIndexChanged += listBox2_SelectedIndexChanged;
             // 
-            // button4
+            // btnAddTournament
             // 
-            button4.Location = new Point(445, 470);
-            button4.Margin = new Padding(2);
-            button4.Name = "button4";
-            button4.Size = new Size(75, 44);
-            button4.TabIndex = 11;
-            button4.Text = "Add";
-            button4.UseVisualStyleBackColor = true;
-            button4.Click += button4_Click;
+            btnAddTournament.Cursor = Cursors.Hand;
+            btnAddTournament.Location = new Point(356, 376);
+            btnAddTournament.Margin = new Padding(2);
+            btnAddTournament.Name = "btnAddTournament";
+            btnAddTournament.Size = new Size(60, 35);
+            btnAddTournament.TabIndex = 11;
+            btnAddTournament.Text = "Add";
+            btnAddTournament.UseVisualStyleBackColor = true;
+            btnAddTournament.Click += button4_Click;
             // 
-            // button5
+            // btnClearTournament
             // 
-            button5.Location = new Point(535, 471);
-            button5.Margin = new Padding(2);
-            button5.Name = "button5";
-            button5.Size = new Size(88, 44);
-            button5.TabIndex = 12;
-            button5.Text = "Clear";
-            button5.UseVisualStyleBackColor = true;
-            button5.Click += button5_Click;
+            btnClearTournament.Cursor = Cursors.Hand;
+            btnClearTournament.Location = new Point(428, 377);
+            btnClearTournament.Margin = new Padding(2);
+            btnClearTournament.Name = "btnClearTournament";
+            btnClearTournament.Size = new Size(70, 35);
+            btnClearTournament.TabIndex = 12;
+            btnClearTournament.Text = "Clear";
+            btnClearTournament.UseVisualStyleBackColor = true;
+            btnClearTournament.Click += button5_Click;
             // 
-            // button7
+            // btnShowRanking
             // 
-            button7.Location = new Point(1207, 85);
-            button7.Margin = new Padding(2);
-            button7.Name = "button7";
-            button7.Size = new Size(215, 52);
-            button7.TabIndex = 14;
-            button7.Text = "show season ranking";
-            button7.UseVisualStyleBackColor = true;
+            btnShowRanking.Cursor = Cursors.Hand;
+            btnShowRanking.Location = new Point(966, 68);
+            btnShowRanking.Margin = new Padding(2);
+            btnShowRanking.Name = "btnShowRanking";
+            btnShowRanking.Size = new Size(172, 42);
+            btnShowRanking.TabIndex = 14;
+            btnShowRanking.Text = "Show season ranking";
+            btnShowRanking.UseVisualStyleBackColor = true;
+            btnShowRanking.Click += button7_Click;
             // 
-            // button8
+            // btnRemoveSeason
             // 
-            button8.Location = new Point(114, 850);
-            button8.Margin = new Padding(2);
-            button8.Name = "button8";
-            button8.Size = new Size(191, 32);
-            button8.TabIndex = 15;
-            button8.Text = "Remove Season";
-            button8.UseVisualStyleBackColor = true;
-            button8.Click += button8_Click;
+            btnRemoveSeason.Cursor = Cursors.Hand;
+            btnRemoveSeason.Location = new Point(91, 680);
+            btnRemoveSeason.Margin = new Padding(2);
+            btnRemoveSeason.Name = "btnRemoveSeason";
+            btnRemoveSeason.Size = new Size(153, 26);
+            btnRemoveSeason.TabIndex = 15;
+            btnRemoveSeason.Text = "Remove Season";
+            btnRemoveSeason.UseVisualStyleBackColor = true;
+            btnRemoveSeason.Click += button8_Click;
             // 
-            // label3
+            // lblListSeasons
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(145, 48);
-            label3.Margin = new Padding(4, 0, 4, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(130, 25);
-            label3.TabIndex = 16;
-            label3.Text = "List of Seasons";
-            label3.Click += label3_Click;
+            lblListSeasons.AutoSize = true;
+            lblListSeasons.Location = new Point(116, 38);
+            lblListSeasons.Name = "lblListSeasons";
+            lblListSeasons.Size = new Size(106, 20);
+            lblListSeasons.TabIndex = 16;
+            lblListSeasons.Text = "List of Seasons";
+            lblListSeasons.Click += label3_Click;
             // 
             // checkBoxRandom
             // 
             checkBoxRandom.AutoSize = true;
-            checkBoxRandom.Location = new Point(768, 138);
-            checkBoxRandom.Margin = new Padding(4);
+            checkBoxRandom.Location = new Point(614, 110);
             checkBoxRandom.Name = "checkBoxRandom";
-            checkBoxRandom.Size = new Size(194, 29);
+            checkBoxRandom.Size = new Size(162, 24);
             checkBoxRandom.TabIndex = 17;
             checkBoxRandom.Text = "Generate Randomly";
             checkBoxRandom.UseVisualStyleBackColor = true;
@@ -203,33 +209,31 @@
             // 
             // btnClearInfo
             // 
-            btnClearInfo.Location = new Point(1008, 115);
-            btnClearInfo.Margin = new Padding(4);
+            btnClearInfo.Cursor = Cursors.Hand;
+            btnClearInfo.Location = new Point(806, 92);
             btnClearInfo.Name = "btnClearInfo";
-            btnClearInfo.Size = new Size(160, 36);
+            btnClearInfo.Size = new Size(128, 29);
             btnClearInfo.TabIndex = 18;
             btnClearInfo.Text = "Clear Info";
             btnClearInfo.UseVisualStyleBackColor = true;
             btnClearInfo.Click += button1_Click_1;
             // 
-            // label4
+            // lblTournaments
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(514, 159);
-            label4.Margin = new Padding(4, 0, 4, 0);
-            label4.Name = "label4";
-            label4.Size = new Size(114, 25);
-            label4.TabIndex = 19;
-            label4.Text = "Tournaments";
-            label4.Click += label4_Click;
+            lblTournaments.AutoSize = true;
+            lblTournaments.Location = new Point(380, 128);
+            lblTournaments.Name = "lblTournaments";
+            lblTournaments.Size = new Size(152, 20);
+            lblTournaments.TabIndex = 19;
+            lblTournaments.Text = "Season's tournaments";
+            lblTournaments.Click += label4_Click;
             // 
             // checkBoxChooseRandom
             // 
             checkBoxChooseRandom.AutoSize = true;
-            checkBoxChooseRandom.Location = new Point(642, 479);
-            checkBoxChooseRandom.Margin = new Padding(4);
+            checkBoxChooseRandom.Location = new Point(514, 383);
             checkBoxChooseRandom.Name = "checkBoxChooseRandom";
-            checkBoxChooseRandom.Size = new Size(184, 29);
+            checkBoxChooseRandom.Size = new Size(151, 24);
             checkBoxChooseRandom.TabIndex = 20;
             checkBoxChooseRandom.Text = "Choose Randomly";
             checkBoxChooseRandom.UseVisualStyleBackColor = true;
@@ -237,25 +241,25 @@
             // 
             // frmSeasons
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1661, 896);
+            ClientSize = new Size(1329, 717);
             Controls.Add(checkBoxChooseRandom);
-            Controls.Add(label4);
+            Controls.Add(lblTournaments);
             Controls.Add(btnClearInfo);
             Controls.Add(checkBoxRandom);
-            Controls.Add(label3);
-            Controls.Add(button8);
-            Controls.Add(button7);
-            Controls.Add(button5);
-            Controls.Add(button4);
+            Controls.Add(lblListSeasons);
+            Controls.Add(btnRemoveSeason);
+            Controls.Add(btnShowRanking);
+            Controls.Add(btnClearTournament);
+            Controls.Add(btnAddTournament);
             Controls.Add(lstSeasonTournaments);
             Controls.Add(listAllTournaments);
-            Controls.Add(label2);
+            Controls.Add(lblNumTournaments);
             Controls.Add(upDownNumTournaments);
-            Controls.Add(label1);
+            Controls.Add(lblYear);
             Controls.Add(upDownYear);
-            Controls.Add(generateSeason);
+            Controls.Add(btnGenerateSeason);
             Controls.Add(lstSeasons);
             Margin = new Padding(2);
             Name = "frmSeasons";
@@ -270,21 +274,21 @@
         #endregion
 
         private ListBox lstSeasons;
-        private Button generateSeason;
+        private Button btnGenerateSeason;
         private NumericUpDown upDownYear;
-        private Label label1;
+        private Label lblYear;
         private NumericUpDown upDownNumTournaments;
-        private Label label2;
+        private Label lblNumTournaments;
         private ListBox listAllTournaments;
         private ListBox lstSeasonTournaments;
-        private Button button4;
-        private Button button5;
-        private Button button7;
-        private Button button8;
-        private Label label3;
+        private Button btnAddTournament;
+        private Button btnClearTournament;
+        private Button btnShowRanking;
+        private Button btnRemoveSeason;
+        private Label lblListSeasons;
         private CheckBox checkBoxRandom;
         private Button btnClearInfo;
-        private Label label4;
+        private Label lblTournaments;
         private CheckBox checkBoxChooseRandom;
     }
 }

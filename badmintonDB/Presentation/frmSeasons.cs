@@ -1,6 +1,7 @@
 ﻿using badmintonDB.Domain;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace badmintonDB.Presentation
@@ -16,61 +17,70 @@ namespace badmintonDB.Presentation
 
         private void frmSeasons_Load(object sender, EventArgs e)
         {
-            upDownYear.Minimum = 0;
-            upDownYear.Maximum = 9999;
-            upDownYear.Value = DateTime.Now.Year;
-            tour = new Tournament();
-            List<Tournament> list_tou = tour.ReadAllTournaments();
-
-            foreach (Tournament t in list_tou)
+            try
             {
-                listAllTournaments.Items.Add(t.TournamentName);
+                tour = new Tournament();
+                List<Tournament> list_tou = tour.ReadAllTournaments();
+
+                foreach (Tournament t in list_tou)
+                {
+                    listAllTournaments.Items.Add(t.TournamentName);
+                }
+
+                int totalTournaments = listAllTournaments.Items.Count;
+                upDownYear.Minimum = 1950;
+                upDownYear.Maximum = 2050;
+                upDownYear.Value = DateTime.Now.Year;
+                upDownNumTournaments.Minimum = 2;
+                upDownNumTournaments.Maximum = totalTournaments;
+                upDownNumTournaments.Value = 3;
+
+                // Cargar años de seasons ya existentes
+                SeasonDAO dao = new SeasonDAO();
+                List<int> seasons = dao.ReadAllSeasonYears();
+
+                foreach (int year in seasons)
+                {
+                    lstSeasons.Items.Add(year.ToString());
+                }
             }
-
-            // 🔹 Cargar años de seasons ya existentes
-            SeasonDAO dao = new SeasonDAO();
-            List<int> seasons = dao.ReadAllSeasonYears();
-
-            foreach (int year in seasons)
+            catch (Exception ex)
             {
-                lstSeasons.Items.Add(year.ToString());
+                MessageBox.Show("Error loading seasons: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-
-            if (lstSeasons.SelectedItem == null)
-                return;
-
-            int selectedYear = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
-
-
-            upDownYear.Value = selectedYear;
-
-
-            lstSeasonTournaments.Items.Clear();
-
-
-            SeasonDAO dao = new SeasonDAO();
-            List<Edition> allEditions = dao.ReadAllEdition();
-
-
-            foreach (Edition ed in allEditions)
+            try
             {
-                if (ed.SeasonEdition.IdSeason == selectedYear)
+                if (lstSeasons.SelectedItem == null)
+                    return;
+
+                int selectedYear = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
+
+                upDownYear.Value = selectedYear;
+
+                lstSeasonTournaments.Items.Clear();
+
+                SeasonDAO dao = new SeasonDAO();
+                List<Edition> allEditions = dao.ReadAllEdition();
+
+                foreach (Edition ed in allEditions)
                 {
-                    lstSeasonTournaments.Items.Add(ed.TournamentEdition.TournamentName);
+                    if (ed.SeasonEdition.IdSeason == selectedYear)
+                    {
+                        lstSeasonTournaments.Items.Add(ed.TournamentEdition.TournamentName);
+                    }
                 }
+
+                upDownNumTournaments.Value = lstSeasonTournaments.Items.Count;
             }
-
-
-            upDownNumTournaments.Value = lstSeasonTournaments.Items.Count;
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading season details: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-
-
-
 
         private void numericUpDown1_ValueChanged(object sender, EventArgs e)
         {
@@ -83,45 +93,104 @@ namespace badmintonDB.Presentation
 
         private void button1_Click(object sender, EventArgs e)
         {
-            int year;
-            Season season;
-            SeasonDAO dao;
-
-
-            if (checkBoxRandom.Checked)
+            try
             {
+                int year;
+                Season season;
+                SeasonDAO dao;
 
-                Random rnd = new Random();
-
-
-                year = rnd.Next(2000, 2050);
-                if (lstSeasons.Items.Contains(year.ToString()))
+                if (checkBoxRandom.Checked)
                 {
-                    MessageBox.Show("The season " + year + " exists. Try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    Random rnd = new Random();
+
+                    year = rnd.Next(1950, 2050);
+                    if (lstSeasons.Items.Contains(year.ToString()))
+                    {
+                        MessageBox.Show("The season " + year + " exists. Try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    int totalTournaments = listAllTournaments.Items.Count;
+                    int numTournaments = rnd.Next(2, totalTournaments + 1);
+
+                    if (numTournaments < 2)
+                    {
+                        MessageBox.Show("A season must have at least 2 tournaments.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    List<string> allTournaments = listAllTournaments.Items.Cast<string>().ToList();
+                    List<string> selectedTournaments = new List<string>();
+
+                    while (selectedTournaments.Count < numTournaments)
+                    {
+                        int index = rnd.Next(allTournaments.Count);
+                        string selectedTournament = allTournaments[index];
+                        if (!selectedTournaments.Contains(selectedTournament))
+                        {
+                            selectedTournaments.Add(selectedTournament);
+                        }
+                    }
+
+                    season = new Season(year);
+
+                    for (int i = 0; i < selectedTournaments.Count; i++)
+                    {
+                        Tournament t = new Tournament();
+                        t.TournamentName = selectedTournaments[i];
+                        t.ReadTournamentByName(t.TournamentName);
+
+                        Edition ed = new Edition(season, t, i + 1);
+                        season.AddEdition(ed);
+                    }
+
+                    dao = new SeasonDAO();
+                    foreach (Edition ed in season.Editions)
+                    {
+                        dao.InsertEdition(ed);
+                    }
+
+                    lstSeasons.Items.Add(year.ToString());
+
+                    upDownYear.Value = DateTime.Now.Year;
+                    upDownNumTournaments.Value = 3;
+                    lstSeasonTournaments.Items.Clear();
+                    listAllTournaments.ClearSelected();
+
+                    MessageBox.Show("Season generated successfully.");
                     return;
                 }
 
+                year = (int)upDownYear.Value;
 
-                int totalTournaments = listAllTournaments.Items.Count;
-                int numTournaments = rnd.Next(2, totalTournaments + 1);
+                foreach (var item in lstSeasons.Items)
+                {
+                    if (item.ToString() == year.ToString())
+                    {
+                        MessageBox.Show("The season " + year + " already exists.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
 
-
-                var allTournaments = listAllTournaments.Items.Cast<string>().ToList();
-                var selectedTournaments = allTournaments.OrderBy(x => rnd.Next()).Take(numTournaments).ToList();
-
+                if (lstSeasonTournaments.Items.Count < 2)
+                {
+                    MessageBox.Show("Add at least 2 tournaments to the season.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 season = new Season(year);
 
-                for (int i = 0; i < selectedTournaments.Count; i++)
+                for (int i = 0; i < lstSeasonTournaments.Items.Count; i++)
                 {
+                    string tournamentName = lstSeasonTournaments.Items[i].ToString();
+
                     Tournament t = new Tournament();
-                    t.TournamentName = selectedTournaments[i];
+                    t.TournamentName = tournamentName;
                     t.ReadTournamentByName(t.TournamentName);
 
                     Edition ed = new Edition(season, t, i + 1);
                     season.AddEdition(ed);
                 }
-
 
                 dao = new SeasonDAO();
                 foreach (Edition ed in season.Editions)
@@ -129,81 +198,28 @@ namespace badmintonDB.Presentation
                     dao.InsertEdition(ed);
                 }
 
-                lstSeasons.Items.Add(year.ToString());
+                if (!lstSeasons.Items.Contains(year.ToString()))
+                {
+                    lstSeasons.Items.Add(year.ToString());
+                }
 
-                upDownYear.Value = 2000;
-                upDownNumTournaments.Value = 0;
+                MessageBox.Show("Season generated successfully.");
+
+                upDownYear.Value = DateTime.Now.Year;
+                upDownNumTournaments.Value = 3;
                 lstSeasonTournaments.Items.Clear();
                 listAllTournaments.ClearSelected();
-
-
-                MessageBox.Show("Season generated succesfully.");
-                return;
             }
-
-
-
-
-
-            year = (int)upDownYear.Value;
-
-            foreach (var item in lstSeasons.Items)
+            catch (Exception ex)
             {
-                if (item.ToString() == year.ToString())
-                {
-                    MessageBox.Show("The season " + year + "exists yet.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
+                MessageBox.Show("Error generating season: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            if (lstSeasonTournaments.Items.Count <= 3)
-            {
-                MessageBox.Show("Add at least 4 tournaments to the season.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            season = new Season(year);
-
-
-            for (int i = 0; i < lstSeasonTournaments.Items.Count; i++)
-            {
-                string tournamentName = lstSeasonTournaments.Items[i].ToString();
-
-                Tournament t = new Tournament();
-                t.TournamentName = tournamentName;
-                t.ReadTournamentByName(t.TournamentName);
-
-                Edition ed = new Edition(season, t, i + 1);
-                season.AddEdition(ed);
-            }
-
-
-            dao = new SeasonDAO();
-            foreach (Edition ed in season.Editions)
-            {
-                dao.InsertEdition(ed);
-            }
-
-
-            if (!lstSeasons.Items.Contains(year.ToString()))
-            {
-                lstSeasons.Items.Add(year.ToString());
-            }
-
-            MessageBox.Show("Sesion generated succesfully.");
-
-            upDownYear.Value = 2000;
-            upDownNumTournaments.Value = 0;
-            lstSeasonTournaments.Items.Clear();
-            listAllTournaments.ClearSelected();
-
-
         }
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            upDownYear.Value = 2000;
-            upDownNumTournaments.Value = 0;
+            upDownYear.Value = DateTime.Now.Year;
+            upDownNumTournaments.Value = 3;
             lstSeasonTournaments.Items.Clear();
             listAllTournaments.ClearSelected();
             checkBoxRandom.Checked = false;
@@ -216,40 +232,49 @@ namespace badmintonDB.Presentation
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-            if (checkBoxChooseRandom.Checked)
+            try
             {
-                lstSeasonTournaments.Items.Clear();
-
-                int numToSelect = (int)upDownNumTournaments.Value;
-                int totalAvailable = listAllTournaments.Items.Count;
-
-                if (numToSelect < 4 || numToSelect > totalAvailable)
+                if (checkBoxChooseRandom.Checked)
                 {
-                    MessageBox.Show("Select a number of tournaments between 4 and the number of tournaments available", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    lstSeasonTournaments.Items.Clear();
+
+                    int numToSelect = (int)upDownNumTournaments.Value;
+                    int totalAvailable = listAllTournaments.Items.Count;
+
+                    if (numToSelect < 2 || numToSelect > totalAvailable)
+                    {
+                        MessageBox.Show("Select a number of tournaments (between 2 and " + totalAvailable + ")", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        checkBoxChooseRandom.Checked = false;
+                        return;
+                    }
+
+                    List<string> allTournaments = listAllTournaments.Items.Cast<string>().ToList();
+                    List<string> selectedTournaments = new List<string>();
+                    Random rnd = new Random();
+
+                    while (selectedTournaments.Count < numToSelect)
+                    {
+                        int index = rnd.Next(allTournaments.Count);
+                        string selectedTournament = allTournaments[index];
+                        if (!selectedTournaments.Contains(selectedTournament))
+                        {
+                            selectedTournaments.Add(selectedTournament);
+                        }
+                    }
+
+                    foreach (var t in selectedTournaments)
+                    {
+                        lstSeasonTournaments.Items.Add(t);
+                    }
+
                     checkBoxChooseRandom.Checked = false;
-                    return;
                 }
-
-
-                List<string> allTournaments = new List<string>();
-                foreach (var item in listAllTournaments.Items)
-                {
-                    allTournaments.Add(item.ToString());
-                }
-
-
-                Random rnd = new Random();
-                var selected = allTournaments.OrderBy(x => rnd.Next()).Take(numToSelect);
-
-                foreach (var t in selected)
-                {
-                    lstSeasonTournaments.Items.Add(t);
-                }
-
-
-                checkBoxChooseRandom.Checked = false;
+                listAllTournaments.ClearSelected();
             }
-            listAllTournaments.ClearSelected();
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error selecting random tournaments: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void listBox2_SelectedIndexChanged(object sender, EventArgs e)
@@ -262,27 +287,31 @@ namespace badmintonDB.Presentation
 
         private void button4_Click(object sender, EventArgs e)
         {
-            if (listAllTournaments.SelectedItem != null)
+            try
             {
-
-                string selectedTournament = listAllTournaments.SelectedItem.ToString();
-
-                if (!lstSeasonTournaments.Items.Contains(selectedTournament))
+                if (listAllTournaments.SelectedItem != null)
                 {
-                    lstSeasonTournaments.Items.Add(selectedTournament);
+                    string selectedTournament = listAllTournaments.SelectedItem.ToString();
+
+                    if (!lstSeasonTournaments.Items.Contains(selectedTournament))
+                    {
+                        lstSeasonTournaments.Items.Add(selectedTournament);
+                    }
+                    else
+                    {
+                        MessageBox.Show("This tournament is already selected ", "Duplicated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    listAllTournaments.ClearSelected();
                 }
                 else
                 {
-                    MessageBox.Show("This tournament has been selected yet", "Duplicated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Please, select one tournament to add.", "Without selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
-                listAllTournaments.ClearSelected();
-
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Please, select one tournament to add.", "Whithout selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error adding tournament: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -293,42 +322,59 @@ namespace badmintonDB.Presentation
 
         private void checkBoxRandom_CheckedChanged(object sender, EventArgs e)
         {
-
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
-            if (lstSeasons.SelectedItem == null)
+            try
             {
-                MessageBox.Show("Select one season to remove.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (lstSeasons.SelectedItem == null)
+                {
+                    MessageBox.Show("Select one season to remove.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int seasonId = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
+
+                DialogResult result = MessageBox.Show(
+                    "Are you sure to remove this season: " + seasonId + "?",
+                    "Confirm",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (result == DialogResult.Yes)
+                {
+                    SeasonDAO dao = new SeasonDAO();
+                    int rows = dao.DeleteEditionsBySeason(seasonId);
+
+                    lstSeasons.Items.Remove(lstSeasons.SelectedItem);
+
+                    MessageBox.Show("Season removed successfully.");
+
+                    upDownYear.Value = DateTime.Now.Year;
+                    upDownNumTournaments.Value = 3;
+                    lstSeasonTournaments.Items.Clear();
+                    listAllTournaments.ClearSelected();
+                    checkBoxRandom.Checked = false;
+                    checkBoxChooseRandom.Checked = false;
+                }
             }
-
-            int seasonId = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
-
-            DialogResult result = MessageBox.Show(
-                $"Are you sure to remove this season: {seasonId}?",
-                "Confirm",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-
-            if (result == DialogResult.Yes)
+            catch (Exception ex)
             {
-                SeasonDAO dao = new SeasonDAO();
-                int rows = dao.DeleteEditionsBySeason(seasonId);
-
-                lstSeasons.Items.Remove(lstSeasons.SelectedItem);
-                
-                MessageBox.Show("Season remove succesfully.");
-
-                upDownYear.Value = 2000;
-                upDownNumTournaments.Value = 0;
-                lstSeasonTournaments.Items.Clear();
-                listAllTournaments.ClearSelected();
-                checkBoxRandom.Checked = false;
-                checkBoxChooseRandom.Checked = false;
+                MessageBox.Show("Error removing season: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void upDownNumTournaments_ValueChanged(object sender, EventArgs e)
+        {
         }
     }
 }
+
+
+
