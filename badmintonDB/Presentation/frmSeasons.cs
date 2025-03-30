@@ -19,6 +19,7 @@ namespace badmintonDB.Presentation
             upDownYear.Minimum = 0;
             upDownYear.Maximum = 9999;
             upDownYear.Value = DateTime.Now.Year;
+            // cabios en el formulario
             tour = new Tournament();
             List<Tournament> list_tou = tour.ReadAllTournaments();
 
