@@ -27,13 +27,12 @@ namespace badmintonDB.Presentation
                     listAllTournaments.Items.Add(t.TournamentName);
                 }
 
-                int totalTournaments = listAllTournaments.Items.Count;
                 upDownYear.Minimum = 1950;
                 upDownYear.Maximum = 2050;
                 upDownYear.Value = DateTime.Now.Year;
-                upDownNumTournaments.Minimum = 2;
-                upDownNumTournaments.Maximum = totalTournaments;
-                upDownNumTournaments.Value = 3;
+                upDownNumTournaments.Minimum = 4;
+                upDownNumTournaments.Maximum = 7;
+                upDownNumTournaments.Value = 4;
 
                 // Cargar años de seasons ya existentes
                 SeasonDAO dao = new SeasonDAO();
@@ -111,11 +110,11 @@ namespace badmintonDB.Presentation
                     }
 
                     int totalTournaments = listAllTournaments.Items.Count;
-                    int numTournaments = rnd.Next(2, totalTournaments + 1);
+                    int numTournaments = rnd.Next(4, 7);
 
-                    if (numTournaments < 2)
+                    if (numTournaments < 4)
                     {
-                        MessageBox.Show("A season must have at least 2 tournaments.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show("A season must have at least 4 tournaments.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
 
@@ -153,7 +152,7 @@ namespace badmintonDB.Presentation
                     lstSeasons.Items.Add(year.ToString());
 
                     upDownYear.Value = DateTime.Now.Year;
-                    upDownNumTournaments.Value = 3;
+                    upDownNumTournaments.Value = 4;
                     lstSeasonTournaments.Items.Clear();
                     listAllTournaments.ClearSelected();
 
@@ -174,7 +173,7 @@ namespace badmintonDB.Presentation
 
                 if (lstSeasonTournaments.Items.Count < 2)
                 {
-                    MessageBox.Show("Add at least 2 tournaments to the season.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Add at least 4 tournaments to the season.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -206,7 +205,7 @@ namespace badmintonDB.Presentation
                 MessageBox.Show("Season generated successfully.");
 
                 upDownYear.Value = DateTime.Now.Year;
-                upDownNumTournaments.Value = 3;
+                upDownNumTournaments.Value = 4;
                 lstSeasonTournaments.Items.Clear();
                 listAllTournaments.ClearSelected();
             }
@@ -219,7 +218,7 @@ namespace badmintonDB.Presentation
         private void button1_Click_1(object sender, EventArgs e)
         {
             upDownYear.Value = DateTime.Now.Year;
-            upDownNumTournaments.Value = 3;
+            upDownNumTournaments.Value = 4;
             lstSeasonTournaments.Items.Clear();
             listAllTournaments.ClearSelected();
             checkBoxRandom.Checked = false;
@@ -241,9 +240,9 @@ namespace badmintonDB.Presentation
                     int numToSelect = (int)upDownNumTournaments.Value;
                     int totalAvailable = listAllTournaments.Items.Count;
 
-                    if (numToSelect < 2 || numToSelect > totalAvailable)
+                    if (numToSelect < 4 || numToSelect > totalAvailable)
                     {
-                        MessageBox.Show("Select a number of tournaments (between 2 and " + totalAvailable + ")", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show("Select a number of tournaments between 4 and " +totalAvailable, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         checkBoxChooseRandom.Checked = false;
                         return;
                     }
@@ -353,7 +352,7 @@ namespace badmintonDB.Presentation
                     MessageBox.Show("Season removed successfully.");
 
                     upDownYear.Value = DateTime.Now.Year;
-                    upDownNumTournaments.Value = 3;
+                    upDownNumTournaments.Value = 4;
                     lstSeasonTournaments.Items.Clear();
                     listAllTournaments.ClearSelected();
                     checkBoxRandom.Checked = false;

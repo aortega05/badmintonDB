@@ -48,6 +48,7 @@
             // 
             // manageCountries
             // 
+            manageCountries.Cursor = Cursors.Hand;
             manageCountries.Font = new Font("Tahoma", 12F);
             manageCountries.Location = new Point(96, 132);
             manageCountries.Name = "manageCountries";
@@ -59,6 +60,7 @@
             // 
             // managePlayers
             // 
+            managePlayers.Cursor = Cursors.Hand;
             managePlayers.Font = new Font("Tahoma", 12F);
             managePlayers.Location = new Point(406, 132);
             managePlayers.Name = "managePlayers";
@@ -70,6 +72,7 @@
             // 
             // manageTournaments
             // 
+            manageTournaments.Cursor = Cursors.Hand;
             manageTournaments.Font = new Font("Tahoma", 12F);
             manageTournaments.Location = new Point(96, 290);
             manageTournaments.Name = "manageTournaments";
@@ -81,6 +84,7 @@
             // 
             // manageSeasons
             // 
+            manageSeasons.Cursor = Cursors.Hand;
             manageSeasons.Font = new Font("Tahoma", 12F);
             manageSeasons.Location = new Point(406, 290);
             manageSeasons.Name = "manageSeasons";

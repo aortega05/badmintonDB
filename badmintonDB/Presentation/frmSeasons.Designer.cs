@@ -64,10 +64,10 @@ namespace badmintonDB.Presentation
             // btnGenerateSeason
             // 
             btnGenerateSeason.Cursor = Cursors.Hand;
-            btnGenerateSeason.Location = new Point(794, 34);
+            btnGenerateSeason.Location = new Point(795, 32);
             btnGenerateSeason.Margin = new Padding(2);
             btnGenerateSeason.Name = "btnGenerateSeason";
-            btnGenerateSeason.Size = new Size(153, 36);
+            btnGenerateSeason.Size = new Size(153, 39);
             btnGenerateSeason.TabIndex = 1;
             btnGenerateSeason.Text = "Generate Seasons";
             btnGenerateSeason.UseVisualStyleBackColor = true;
@@ -76,8 +76,8 @@ namespace badmintonDB.Presentation
             // upDownYear
             // 
             upDownYear.Cursor = Cursors.Hand;
-            upDownYear.Location = new Point(411, 68);
             upDownYear.Controls[1].Enabled = false;
+            upDownYear.Location = new Point(411, 68);
             upDownYear.Margin = new Padding(2);
             upDownYear.Maximum = new decimal(new int[] { 2100, 0, 0, 0 });
             upDownYear.Minimum = new decimal(new int[] { 2000, 0, 0, 0 });
@@ -121,7 +121,7 @@ namespace badmintonDB.Presentation
             // listAllTournaments
             // 
             listAllTournaments.FormattingEnabled = true;
-            listAllTournaments.Location = new Point(356, 427);
+            listAllTournaments.Location = new Point(353, 471);
             listAllTournaments.Margin = new Padding(2);
             listAllTournaments.Name = "listAllTournaments";
             listAllTournaments.Size = new Size(205, 204);
@@ -131,7 +131,7 @@ namespace badmintonDB.Presentation
             // lstSeasonTournaments
             // 
             lstSeasonTournaments.FormattingEnabled = true;
-            lstSeasonTournaments.Location = new Point(356, 159);
+            lstSeasonTournaments.Location = new Point(353, 203);
             lstSeasonTournaments.Margin = new Padding(2);
             lstSeasonTournaments.Name = "lstSeasonTournaments";
             lstSeasonTournaments.Size = new Size(205, 204);
@@ -141,7 +141,7 @@ namespace badmintonDB.Presentation
             // btnAddTournament
             // 
             btnAddTournament.Cursor = Cursors.Hand;
-            btnAddTournament.Location = new Point(356, 376);
+            btnAddTournament.Location = new Point(353, 420);
             btnAddTournament.Margin = new Padding(2);
             btnAddTournament.Name = "btnAddTournament";
             btnAddTournament.Size = new Size(60, 35);
@@ -153,7 +153,7 @@ namespace badmintonDB.Presentation
             // btnClearTournament
             // 
             btnClearTournament.Cursor = Cursors.Hand;
-            btnClearTournament.Location = new Point(428, 377);
+            btnClearTournament.Location = new Point(425, 421);
             btnClearTournament.Margin = new Padding(2);
             btnClearTournament.Name = "btnClearTournament";
             btnClearTournament.Size = new Size(70, 35);
@@ -165,7 +165,7 @@ namespace badmintonDB.Presentation
             // btnShowRanking
             // 
             btnShowRanking.Cursor = Cursors.Hand;
-            btnShowRanking.Location = new Point(966, 68);
+            btnShowRanking.Location = new Point(964, 59);
             btnShowRanking.Margin = new Padding(2);
             btnShowRanking.Name = "btnShowRanking";
             btnShowRanking.Size = new Size(172, 42);
@@ -180,7 +180,7 @@ namespace badmintonDB.Presentation
             btnRemoveSeason.Location = new Point(91, 680);
             btnRemoveSeason.Margin = new Padding(2);
             btnRemoveSeason.Name = "btnRemoveSeason";
-            btnRemoveSeason.Size = new Size(153, 26);
+            btnRemoveSeason.Size = new Size(153, 34);
             btnRemoveSeason.TabIndex = 15;
             btnRemoveSeason.Text = "Remove Season";
             btnRemoveSeason.UseVisualStyleBackColor = true;
@@ -189,9 +189,10 @@ namespace badmintonDB.Presentation
             // lblListSeasons
             // 
             lblListSeasons.AutoSize = true;
-            lblListSeasons.Location = new Point(116, 38);
+            lblListSeasons.Font = new Font("Tahoma", 14F);
+            lblListSeasons.Location = new Point(91, 34);
             lblListSeasons.Name = "lblListSeasons";
-            lblListSeasons.Size = new Size(106, 20);
+            lblListSeasons.Size = new Size(173, 29);
             lblListSeasons.TabIndex = 16;
             lblListSeasons.Text = "List of Seasons";
             lblListSeasons.Click += label3_Click;
@@ -199,7 +200,7 @@ namespace badmintonDB.Presentation
             // checkBoxRandom
             // 
             checkBoxRandom.AutoSize = true;
-            checkBoxRandom.Location = new Point(614, 110);
+            checkBoxRandom.Location = new Point(485, 110);
             checkBoxRandom.Name = "checkBoxRandom";
             checkBoxRandom.Size = new Size(162, 24);
             checkBoxRandom.TabIndex = 17;
@@ -210,9 +211,9 @@ namespace badmintonDB.Presentation
             // btnClearInfo
             // 
             btnClearInfo.Cursor = Cursors.Hand;
-            btnClearInfo.Location = new Point(806, 92);
+            btnClearInfo.Location = new Point(795, 88);
             btnClearInfo.Name = "btnClearInfo";
-            btnClearInfo.Size = new Size(128, 29);
+            btnClearInfo.Size = new Size(153, 36);
             btnClearInfo.TabIndex = 18;
             btnClearInfo.Text = "Clear Info";
             btnClearInfo.UseVisualStyleBackColor = true;
@@ -221,9 +222,10 @@ namespace badmintonDB.Presentation
             // lblTournaments
             // 
             lblTournaments.AutoSize = true;
-            lblTournaments.Location = new Point(380, 128);
+            lblTournaments.Font = new Font("Tahoma", 12F);
+            lblTournaments.Location = new Point(356, 166);
             lblTournaments.Name = "lblTournaments";
-            lblTournaments.Size = new Size(152, 20);
+            lblTournaments.Size = new Size(206, 24);
             lblTournaments.TabIndex = 19;
             lblTournaments.Text = "Season's tournaments";
             lblTournaments.Click += label4_Click;
@@ -231,7 +233,7 @@ namespace badmintonDB.Presentation
             // checkBoxChooseRandom
             // 
             checkBoxChooseRandom.AutoSize = true;
-            checkBoxChooseRandom.Location = new Point(514, 383);
+            checkBoxChooseRandom.Location = new Point(511, 427);
             checkBoxChooseRandom.Name = "checkBoxChooseRandom";
             checkBoxChooseRandom.Size = new Size(151, 24);
             checkBoxChooseRandom.TabIndex = 20;
