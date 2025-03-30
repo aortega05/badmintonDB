@@ -69,14 +69,13 @@ namespace badmintonDB.Presentation
             btnGenerateSeason.Name = "btnGenerateSeason";
             btnGenerateSeason.Size = new Size(153, 39);
             btnGenerateSeason.TabIndex = 1;
-            btnGenerateSeason.Text = "Generate Seasons";
+            btnGenerateSeason.Text = "Generate Season";
             btnGenerateSeason.UseVisualStyleBackColor = true;
             btnGenerateSeason.Click += button1_Click;
             // 
             // upDownYear
             // 
             upDownYear.Cursor = Cursors.Hand;
-            upDownYear.Controls[1].Enabled = false;
             upDownYear.Location = new Point(411, 68);
             upDownYear.Margin = new Padding(2);
             upDownYear.Maximum = new decimal(new int[] { 2100, 0, 0, 0 });
@@ -100,7 +99,6 @@ namespace badmintonDB.Presentation
             // upDownNumTournaments
             // 
             upDownNumTournaments.Cursor = Cursors.Hand;
-            upDownNumTournaments.Controls[1].Enabled = false;
             upDownNumTournaments.Location = new Point(721, 66);
             upDownNumTournaments.Margin = new Padding(2);
             upDownNumTournaments.Name = "upDownNumTournaments";
@@ -165,12 +163,12 @@ namespace badmintonDB.Presentation
             // btnShowRanking
             // 
             btnShowRanking.Cursor = Cursors.Hand;
-            btnShowRanking.Location = new Point(964, 59);
+            btnShowRanking.Location = new Point(963, 66);
             btnShowRanking.Margin = new Padding(2);
             btnShowRanking.Name = "btnShowRanking";
-            btnShowRanking.Size = new Size(172, 42);
+            btnShowRanking.Size = new Size(172, 31);
             btnShowRanking.TabIndex = 14;
-            btnShowRanking.Text = "Show season ranking";
+            btnShowRanking.Text = "Show Season Ranking";
             btnShowRanking.UseVisualStyleBackColor = true;
             btnShowRanking.Click += button7_Click;
             // 
@@ -200,7 +198,7 @@ namespace badmintonDB.Presentation
             // checkBoxRandom
             // 
             checkBoxRandom.AutoSize = true;
-            checkBoxRandom.Location = new Point(485, 110);
+            checkBoxRandom.Location = new Point(500, 111);
             checkBoxRandom.Name = "checkBoxRandom";
             checkBoxRandom.Size = new Size(162, 24);
             checkBoxRandom.TabIndex = 17;

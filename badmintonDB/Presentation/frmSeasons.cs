@@ -110,7 +110,7 @@ namespace badmintonDB.Presentation
                     }
 
                     int totalTournaments = listAllTournaments.Items.Count;
-                    int numTournaments = rnd.Next(4, 7);
+                    int numTournaments = rnd.Next(4, totalTournaments+1);
 
                     if (numTournaments < 4)
                     {
@@ -157,6 +157,7 @@ namespace badmintonDB.Presentation
                     listAllTournaments.ClearSelected();
 
                     MessageBox.Show("Season generated successfully.");
+                    checkBoxRandom.Checked = false;
                     return;
                 }
 
@@ -171,7 +172,7 @@ namespace badmintonDB.Presentation
                     }
                 }
 
-                if (lstSeasonTournaments.Items.Count < 2)
+                if (lstSeasonTournaments.Items.Count < 4)
                 {
                     MessageBox.Show("Add at least 4 tournaments to the season.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -208,6 +209,7 @@ namespace badmintonDB.Presentation
                 upDownNumTournaments.Value = 4;
                 lstSeasonTournaments.Items.Clear();
                 listAllTournaments.ClearSelected();
+                checkBoxRandom.Checked = false;
             }
             catch (Exception ex)
             {
