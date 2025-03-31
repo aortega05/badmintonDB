@@ -290,8 +290,15 @@ namespace badmintonDB.Presentation
         {
             try
             {
+                int maxTournaments = (int)upDownNumTournaments.Value;
                 if (listAllTournaments.SelectedItem != null)
                 {
+                    if (lstSeasonTournaments.Items.Count >= maxTournaments)
+                    {
+                        MessageBox.Show("You cannot add more than " + maxTournaments + " tournaments.", "Limit Reached", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
                     string selectedTournament = listAllTournaments.SelectedItem.ToString();
 
                     if (!lstSeasonTournaments.Items.Contains(selectedTournament))
@@ -300,8 +307,9 @@ namespace badmintonDB.Presentation
                     }
                     else
                     {
-                        MessageBox.Show("This tournament is already selected ", "Duplicated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("This tournament is already selected.", "Duplicated", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
+
                     listAllTournaments.ClearSelected();
                 }
                 else
@@ -314,6 +322,7 @@ namespace badmintonDB.Presentation
                 MessageBox.Show("Error adding tournament: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
         private void button5_Click(object sender, EventArgs e)
         {
