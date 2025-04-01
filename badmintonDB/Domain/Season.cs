@@ -1,11 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using System;
-using System.Collections.Generic;
 
 namespace badmintonDB.Domain
 {
@@ -14,6 +8,7 @@ namespace badmintonDB.Domain
         private int _idSeason;
         private string _seasonName;
         private List<Edition> _editions;
+        private SeasonDAO _seDAO;
 
         public int IdSeason
         {
@@ -36,6 +31,15 @@ namespace badmintonDB.Domain
         public Season()
         {
             _editions = new List<Edition>();
+            _seDAO = new SeasonDAO();
+        }
+
+        public Season(int id)
+        {
+            _idSeason = id;
+            _seasonName = "Season " + id;
+            _editions = new List<Edition>();
+            _seDAO = new SeasonDAO();
         }
 
         public Season(int id, string name)
@@ -43,6 +47,7 @@ namespace badmintonDB.Domain
             _idSeason = id;
             _seasonName = name;
             _editions = new List<Edition>();
+            _seDAO = new SeasonDAO();
         }
 
         public void AddEdition(Edition edition)
@@ -55,42 +60,79 @@ namespace badmintonDB.Domain
             _editions.Remove(edition);
         }
 
-        // Métodos para interactuar con la capa de persistencia (asumiendo que existen)
-        public List<Season> ReadAllSeasons()
+        public List<int> ReadAllSeasonYears()
         {
-            // Implementar lógica para leer todas las temporadas
-            return new List<Season>();
+            return _seDAO.ReadAllSeasonYears();
         }
 
-        public void ReadSeasonById(int id)
+        public int DeleteSeasonData()
         {
-            // Implementar lógica para leer una temporada por ID
+            // Elimina las ediciones y partidos relacionados con una temporada
+            int deletedEditions = _seDAO.DeleteEditionsBySeason(_idSeason);
+            int deletedMatches = _seDAO.DeleteMatchesBySeason(_idSeason);
+            return deletedEditions + deletedMatches;
         }
 
-        public int InsertSeason()
+        // ✅ GENERACIÓN DE TEMPORADA (sin insertar en tabla inexistente)
+        public void GenerateSeason(int year, List<Tournament> tournaments)
         {
-            // Implementar lógica para insertar una temporada
-            return 1; // Retornar 1 si la inserción fue exitosa
+            // Cargar jugadoras desde la base de datos
+            Player p = new Player();
+            List<Player> players = p.ReadAllPlayers();
+
+            // Verificar que haya al menos dos jugadoras
+            if (players == null || players.Count < 2)
+            {
+                MessageBox.Show("At least two players are required to generate matches.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Configurar temporada
+            this._idSeason = year;
+            this._seasonName = "Season " + year;
+            this._editions.Clear();
+
+            int order = 1;
+            foreach (var tournament in tournaments)
+            {
+                Edition edition = new Edition(this, tournament, order);
+                AddEdition(edition);
+                _seDAO.InsertEdition(edition);
+                order++;
+            }
+
+            // Generar partidos para cada edición
+            Random rnd = new Random();
+            foreach (var edition in _editions)
+            {
+                int numMatches = rnd.Next(5, 11);
+
+                for (int i = 0; i < numMatches; i++)
+                {
+                    Player player1 = players[rnd.Next(players.Count)];
+                    Player player2;
+
+                    // Evitar que sean la misma jugadora
+                    do
+                    {
+                        player2 = players[rnd.Next(players.Count)];
+                    } while (player1.IdPlayer == player2.IdPlayer);
+
+                    Player winner = rnd.Next(2) == 0 ? player1 : player2;
+                    char round = (char)('A' + rnd.Next(4));
+
+                    Match match = new Match
+                    {
+                        seasonMatch = this,
+                        tournamentMatch = edition.TournamentEdition,
+                        winner = winner,
+                        round = round
+                    };
+
+                    _seDAO.InsertMatch(match);
+                }
+            }
         }
 
-        public int UpdateSeason()
-        {
-            // Implementar lógica para actualizar una temporada
-            return 1; // Retornar 1 si la actualización fue exitosa
-        }
-
-        public int DeleteSeason()
-        {
-            // Implementar lógica para eliminar una temporada
-            return 1; // Retornar 1 si la eliminación fue exitosa
-        }
-
-        public Season(int id)
-        {
-            this._idSeason = id;
-            this._seasonName = "";
-           this._editions= new List<Edition>();
-        }
     }
 }
-
