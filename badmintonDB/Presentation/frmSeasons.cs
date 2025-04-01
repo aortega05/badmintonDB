@@ -1,4 +1,5 @@
 ﻿using badmintonDB.Domain;
+using badmintonDB.Persistence;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ namespace badmintonDB.Presentation
 
                 foreach (Tournament t in list_tou)
                 {
-                    listAllTournaments.Items.Add(t); 
+                    listAllTournaments.Items.Add(t);
                 }
 
                 upDownYear.Minimum = 2000;
@@ -70,11 +71,15 @@ namespace badmintonDB.Presentation
                 SeasonDAO dao = new SeasonDAO();
                 List<Edition> allEditions = dao.ReadAllEdition();
 
+                lstSeasonTournaments.DisplayMember = "TournamentName";
+
+
                 foreach (Edition ed in allEditions)
                 {
                     if (ed.SeasonEdition.IdSeason == selectedYear)
                     {
-                        lstSeasonTournaments.Items.Add(ed.TournamentEdition.TournamentName);
+
+                        lstSeasonTournaments.Items.Add(ed.TournamentEdition);
                     }
                 }
 
@@ -170,9 +175,9 @@ namespace badmintonDB.Presentation
                     MessageBox.Show("Add at least 4 tournaments to the season.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                
+
                 // To manage the changes in the num of tournaments
-                if((int)lstSeasonTournaments.Items.Count!=(int)upDownNumTournaments.Value)
+                if ((int)lstSeasonTournaments.Items.Count != (int)upDownNumTournaments.Value)
                 {
                     MessageBox.Show("The number of tournaments do not match.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -215,6 +220,8 @@ namespace badmintonDB.Presentation
             listAllTournaments.ClearSelected();
             checkBoxRandom.Checked = false;
             checkBoxChooseRandom.Checked = false;
+            panel1.Visible = false;
+            lstSeasons.SelectedItem = null;
         }
 
         private void label4_Click(object sender, EventArgs e)
@@ -295,7 +302,7 @@ namespace badmintonDB.Presentation
 
                     if (!lstSeasonTournaments.Items.Contains(selectedTournament))
                     {
-                        lstSeasonTournaments.Items.Add(selectedTournament); 
+                        lstSeasonTournaments.Items.Add(selectedTournament);
                     }
                     else
                     {
@@ -354,7 +361,7 @@ namespace badmintonDB.Presentation
 
                     dao.DeleteEditionsBySeason(seasonId); // Delete the season's editions
 
-                    lstSeasons.Items.Remove(lstSeasons.SelectedItem); 
+                    lstSeasons.Items.Remove(lstSeasons.SelectedItem);
 
                     MessageBox.Show("Season removed successfully.");
 
@@ -375,10 +382,103 @@ namespace badmintonDB.Presentation
 
         private void button7_Click(object sender, EventArgs e)
         {
+            try
+            {
+                if (lstSeasons.SelectedItem == null || lstSeasonTournaments.SelectedItem == null)
+                {
+                    MessageBox.Show("Select a season and a tournament.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                panel1.Visible = true;
+                Q.Items.Clear();
+                S.Items.Clear();
+                F.Items.Clear();
+                label5.Text = "";
+
+                int selectedSeasonYear = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
+                Tournament selectedTournament = (Tournament)lstSeasonTournaments.SelectedItem;
+
+                SeasonDAO dao = new SeasonDAO();
+                List<Match> allMatches = dao.ReadAllMatches();
+
+                foreach (var match in allMatches)
+                {
+                    if (match.seasonMatch.IdSeason == selectedSeasonYear &&
+                        match.tournamentMatch.IdTournament == selectedTournament.IdTournament)
+                    {
+                        List<string[]> plays = DBBroker.GetInstance().Read("SELECT * FROM Plays WHERE idMatch = " + match.idMatch + ";");
+
+                        if (plays.Count < 2) continue;
+
+                        Player p1 = new Player(Convert.ToInt32(plays[0][0]));
+                        Player p2 = new Player(Convert.ToInt32(plays[1][0]));
+                        p1.ReadPlayerById(p1.IdPlayer);
+                        p2.ReadPlayerById(p2.IdPlayer);
+
+                        string set1 = $"{plays[0][2]}-{plays[1][2]}";
+                        string set2 = $"{plays[0][3]}-{plays[1][3]}";
+                        string result = $"[{p1.PlayerName} vs {p2.PlayerName}]  Sets: {set1}, {set2}";
+
+                        if (!string.IsNullOrEmpty(plays[0][4]) && !string.IsNullOrEmpty(plays[1][4]))
+                        {
+                            string set3 = $"{plays[0][4]}-{plays[1][4]}";
+                            result += $", {set3}";
+                        }
+
+                        string winnerName = (match.winner.IdPlayer == p1.IdPlayer) ? p1.PlayerName : p2.PlayerName;
+                        result += $"  | Winner: {winnerName}";
+
+                        switch (match.round)
+                        {
+                            case 'Q': Q.Items.Add(result); break;
+                            case 'S': S.Items.Add(result); break;
+                            case 'F':
+                                F.Items.Add(result);
+                                label5.Text = winnerName;
+                                break;
+                        }
+                    }
+                }
+
+                if (label5.Text != "")
+                {
+                    label5.Text = " " + label5.Text;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error displaying matches: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void upDownNumTournaments_ValueChanged(object sender, EventArgs e)
         {
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void S_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

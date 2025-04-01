@@ -1,6 +1,7 @@
 ﻿using badmintonDB.Persistence;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace badmintonDB.Domain
 {
@@ -25,6 +26,12 @@ namespace badmintonDB.Domain
                 result.Add(m);
             }
             return result;
+        }
+
+        public int GetLastInsertedMatchId()
+        {
+            List<Match> allMatches = ReadAllMatches();
+            return allMatches.Count > 0 ? allMatches.Max(m => m.idMatch) : 0;
         }
 
         public void ReadMatchById(Match m)
@@ -141,20 +148,30 @@ namespace badmintonDB.Domain
 
             return years;
         }
+
+        public int InsertPlay(Player p, int matchId, int set1, int set2, int? set3)
+        {
+            string sql;
+
+            if (set3.HasValue)
+            {
+                sql = "INSERT INTO Plays(player, idMatch, set1, set2, set3) VALUES (" +
+                      p.IdPlayer + ", " +
+                      matchId + ", " +
+                      set1 + ", " +
+                      set2 + ", " +
+                      set3.Value + ");";
+            }
+            else
+            {
+                sql = "INSERT INTO Plays(player, idMatch, set1, set2, set3) VALUES (" +
+                      p.IdPlayer + ", " +
+                      matchId + ", " +
+                      set1 + ", " +
+                      set2 + ", NULL);";
+            }
+
+            return DBBroker.GetInstance().Change(sql);
+        }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

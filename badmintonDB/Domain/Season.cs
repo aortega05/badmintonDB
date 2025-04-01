@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace badmintonDB.Domain
 {
@@ -67,7 +69,6 @@ namespace badmintonDB.Domain
 
         public int DeleteSeasonData()
         {
-            // We delete matches and editions related to that season
             int deletedEditions = _seDAO.DeleteEditionsBySeason(_idSeason);
             int deletedMatches = _seDAO.DeleteMatchesBySeason(_idSeason);
             return deletedEditions + deletedMatches;
@@ -75,13 +76,12 @@ namespace badmintonDB.Domain
 
         public void GenerateSeason(int year, List<Tournament> tournaments)
         {
-            // Load players from the database
             Player p = new Player();
             List<Player> players = p.ReadAllPlayers();
 
-            if (players == null || players.Count < 2)
+            if (players == null || players.Count < 8)
             {
-                MessageBox.Show("At least two players are required to generate matches.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("At least 8 players are required to generate a full tournament bracket.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -98,37 +98,95 @@ namespace badmintonDB.Domain
                 order++;
             }
 
-            // Create matches for each edition
             Random rnd = new Random();
+
             foreach (var edition in _editions)
             {
-                int numMatches = rnd.Next(5, 11);
+                List<Player> shuffled = new List<Player>(players);
+                shuffled.Sort((a, b) => rnd.Next(-1, 2));
+                List<Player> tournamentPlayers = shuffled.Take(8).ToList();
 
-                for (int i = 0; i < numMatches; i++)
+                List<Player> semifinalPlayers = new List<Player>();
+                for (int i = 0; i < 8; i += 2)
                 {
-                    Player player1 = players[rnd.Next(players.Count)];
-                    Player player2;
-
-                    do
-                    {
-                        player2 = players[rnd.Next(players.Count)];
-                    } while (player1.IdPlayer == player2.IdPlayer);
-
-                    Player winner = rnd.Next(2) == 0 ? player1 : player2;
-                    char round = (char)('A' + rnd.Next(4));
-
-                    Match match = new Match
-                    {
-                        seasonMatch = this,
-                        tournamentMatch = edition.TournamentEdition,
-                        winner = winner,
-                        round = round
-                    };
-
-                    _seDAO.InsertMatch(match);
+                    Player winner = SimulateMatch(tournamentPlayers[i], tournamentPlayers[i + 1], this, edition, 'Q', _seDAO);
+                    semifinalPlayers.Add(winner);
                 }
+
+                List<Player> finalPlayers = new List<Player>();
+                for (int i = 0; i < 4; i += 2)
+                {
+                    Player winner = SimulateMatch(semifinalPlayers[i], semifinalPlayers[i + 1], this, edition, 'S', _seDAO);
+                    finalPlayers.Add(winner);
+                }
+
+                SimulateMatch(finalPlayers[0], finalPlayers[1], this, edition, 'F', _seDAO);
             }
         }
 
+        private Player SimulateMatch(Player p1, Player p2, Season season, Edition edition, char round, SeasonDAO dao)
+        {
+            Random rnd = new Random();
+            int[] p1_sets = new int[3];
+            int[] p2_sets = new int[3];
+            int p1_wins = 0;
+            int p2_wins = 0;
+
+            for (int s = 0; s < 2; s++)
+            {
+                if (rnd.Next(2) == 0)
+                {
+                    p1_sets[s] = 21;
+                    p2_sets[s] = rnd.Next(0, 20);
+                    p1_wins++;
+                }
+                else
+                {
+                    p2_sets[s] = 21;
+                    p1_sets[s] = rnd.Next(0, 20);
+                    p2_wins++;
+                }
+            }
+
+            int? set3_p1 = null;
+            int? set3_p2 = null;
+
+            if (p1_wins == 1 && p2_wins == 1)
+            {
+                if (rnd.Next(2) == 0)
+                {
+                    p1_sets[2] = 21;
+                    p2_sets[2] = rnd.Next(0, 20);
+                    p1_wins++;
+                }
+                else
+                {
+                    p2_sets[2] = 21;
+                    p1_sets[2] = rnd.Next(0, 20);
+                    p2_wins++;
+                }
+
+                set3_p1 = p1_sets[2];
+                set3_p2 = p2_sets[2];
+            }
+
+            Player winner = (p1_wins > p2_wins) ? p1 : p2;
+
+            Match match = new Match
+            {
+                seasonMatch = season,
+                tournamentMatch = edition.TournamentEdition,
+                winner = winner,
+                round = round
+            };
+
+            dao.InsertMatch(match);
+            int matchId = dao.GetLastInsertedMatchId();
+
+            dao.InsertPlay(p1, matchId, p1_sets[0], p1_sets[1], set3_p1);
+            dao.InsertPlay(p2, matchId, p2_sets[0], p2_sets[1], set3_p2);
+
+            return winner;
+        }
     }
 }
