@@ -67,7 +67,7 @@ namespace badmintonDB.Presentation
             btnGenerateSeason.Location = new Point(795, 32);
             btnGenerateSeason.Margin = new Padding(2);
             btnGenerateSeason.Name = "btnGenerateSeason";
-            btnGenerateSeason.Size = new Size(153, 39);
+            btnGenerateSeason.Size = new Size(166, 51);
             btnGenerateSeason.TabIndex = 1;
             btnGenerateSeason.Text = "Generate Season";
             btnGenerateSeason.UseVisualStyleBackColor = true;
@@ -163,7 +163,7 @@ namespace badmintonDB.Presentation
             // btnShowRanking
             // 
             btnShowRanking.Cursor = Cursors.Hand;
-            btnShowRanking.Location = new Point(963, 66);
+            btnShowRanking.Location = new Point(975, 68);
             btnShowRanking.Margin = new Padding(2);
             btnShowRanking.Name = "btnShowRanking";
             btnShowRanking.Size = new Size(172, 31);
@@ -209,9 +209,9 @@ namespace badmintonDB.Presentation
             // btnClearInfo
             // 
             btnClearInfo.Cursor = Cursors.Hand;
-            btnClearInfo.Location = new Point(795, 88);
+            btnClearInfo.Location = new Point(812, 88);
             btnClearInfo.Name = "btnClearInfo";
-            btnClearInfo.Size = new Size(153, 36);
+            btnClearInfo.Size = new Size(136, 36);
             btnClearInfo.TabIndex = 18;
             btnClearInfo.Text = "Clear Info";
             btnClearInfo.UseVisualStyleBackColor = true;
@@ -243,7 +243,7 @@ namespace badmintonDB.Presentation
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1329, 717);
+            ClientSize = new Size(1158, 717);
             Controls.Add(checkBoxChooseRandom);
             Controls.Add(lblTournaments);
             Controls.Add(btnClearInfo);

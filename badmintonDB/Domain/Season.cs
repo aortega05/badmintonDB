@@ -67,27 +67,24 @@ namespace badmintonDB.Domain
 
         public int DeleteSeasonData()
         {
-            // Elimina las ediciones y partidos relacionados con una temporada
+            // We delete matches and editions related to that season
             int deletedEditions = _seDAO.DeleteEditionsBySeason(_idSeason);
             int deletedMatches = _seDAO.DeleteMatchesBySeason(_idSeason);
             return deletedEditions + deletedMatches;
         }
 
-        // ✅ GENERACIÓN DE TEMPORADA (sin insertar en tabla inexistente)
         public void GenerateSeason(int year, List<Tournament> tournaments)
         {
-            // Cargar jugadoras desde la base de datos
+            // Load players from the database
             Player p = new Player();
             List<Player> players = p.ReadAllPlayers();
 
-            // Verificar que haya al menos dos jugadoras
             if (players == null || players.Count < 2)
             {
                 MessageBox.Show("At least two players are required to generate matches.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // Configurar temporada
             this._idSeason = year;
             this._seasonName = "Season " + year;
             this._editions.Clear();
@@ -101,7 +98,7 @@ namespace badmintonDB.Domain
                 order++;
             }
 
-            // Generar partidos para cada edición
+            // Create matches for each edition
             Random rnd = new Random();
             foreach (var edition in _editions)
             {
@@ -112,7 +109,6 @@ namespace badmintonDB.Domain
                     Player player1 = players[rnd.Next(players.Count)];
                     Player player2;
 
-                    // Evitar que sean la misma jugadora
                     do
                     {
                         player2 = players[rnd.Next(players.Count)];
