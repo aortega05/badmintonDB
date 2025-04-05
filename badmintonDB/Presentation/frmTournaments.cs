@@ -43,6 +43,7 @@ namespace badmintonDB.Presentation
 
             deleteTournament.Enabled = false;
             updateTournament.Enabled = false;
+            label3.Text = "";
 
 
 
@@ -78,6 +79,21 @@ namespace badmintonDB.Presentation
             txtTourName.Text = tour.TournamentName;
             txtTourCity.Text = tour.TournamentCity;
             cbxTourCountry.Text = tour.TournamentCountry.countryName;
+
+
+            lstEditions.Items.Clear();
+            label3.Text = "";
+
+            SeasonDAO dao = new SeasonDAO();
+            List<Edition> allEditions = dao.ReadAllEdition();
+
+            foreach (Edition ed in allEditions)
+            {
+                if (ed.TournamentEdition.TournamentName == lstTournaments.SelectedItem.ToString())
+                {
+                    lstEditions.Items.Add(ed.SeasonEdition.IdSeason.ToString()); // usamos el año
+                }
+            }
         }
 
 
@@ -313,7 +329,7 @@ namespace badmintonDB.Presentation
 
         private void txtTourName_TextChanged(object sender, EventArgs e)
         {
-            
+
 
         }
 
@@ -345,6 +361,71 @@ namespace badmintonDB.Presentation
         private void label1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void Editions_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+            if (lstEditions.SelectedItem == null || lstTournaments.SelectedItem == null)
+                return;
+
+            Season selectedSeasonObj = new Season();
+            selectedSeasonObj.IdSeason = Convert.ToInt32(lstEditions.SelectedItem.ToString());
+
+            Tournament selectedTournament = new Tournament();
+            selectedTournament.TournamentName = lstTournaments.SelectedItem.ToString();
+            selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
+
+            SeasonDAO dao = new SeasonDAO();
+            List<Match> allMatches = dao.ReadAllMatches();
+
+            Player winner = null;
+
+            foreach (Match match in allMatches)
+            {
+                if (match.seasonMatch.IdSeason == selectedSeasonObj.IdSeason &&
+                    match.tournamentMatch.IdTournament == selectedTournament.IdTournament &&
+                    match.round == 'F')
+                {
+                    winner = match.winner;
+                    break;
+                }
+            }
+
+            if (winner != null)
+            {
+                winner.ReadPlayerById(winner.IdPlayer);
+                label3.Text = " " + winner.PlayerName;
+            }
+            else
+            {
+                label3.Text = "No final found.";
+            }
+        }
+
+
+
+        private void label3_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (lstTournaments.SelectedItem == null || lstEditions.SelectedItem == null)
+            {
+                MessageBox.Show("Select a tournament and an edition.");
+                return;
+            }
+
+            int selectedSeasonId = Convert.ToInt32(lstEditions.SelectedItem.ToString());
+
+            Tournament selectedTournament = new Tournament();
+            selectedTournament.TournamentName = lstTournaments.SelectedItem.ToString();
+            selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
+
+            frmEditionMatches frm = new frmEditionMatches(selectedSeasonId, selectedTournament.IdTournament);
+            frm.ShowDialog();
         }
     }
 }
