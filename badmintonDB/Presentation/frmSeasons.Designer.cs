@@ -260,9 +260,10 @@ namespace badmintonDB.Presentation
             // label1
             // 
             label1.AutoSize = true;
+            label1.Font = new Font("Tahoma", 10F);
             label1.Location = new Point(3, 19);
             label1.Name = "label1";
-            label1.Size = new Size(113, 25);
+            label1.Size = new Size(125, 24);
             label1.TabIndex = 21;
             label1.Text = "Quarterfinals";
             label1.Click += label1_Click;
@@ -270,9 +271,10 @@ namespace badmintonDB.Presentation
             // label2
             // 
             label2.AutoSize = true;
+            label2.Font = new Font("Tahoma", 10F);
             label2.Location = new Point(3, 294);
             label2.Name = "label2";
-            label2.Size = new Size(92, 25);
+            label2.Size = new Size(101, 24);
             label2.TabIndex = 22;
             label2.Text = "Semifinals";
             label2.Click += label2_Click;
@@ -280,20 +282,22 @@ namespace badmintonDB.Presentation
             // label3
             // 
             label3.AutoSize = true;
+            label3.Font = new Font("Tahoma", 10F);
             label3.Location = new Point(12, 498);
             label3.Name = "label3";
-            label3.Size = new Size(48, 25);
+            label3.Size = new Size(52, 24);
             label3.TabIndex = 23;
             label3.Text = "Final";
             // 
             // label4
             // 
             label4.AutoSize = true;
+            label4.Font = new Font("Tahoma", 10F);
             label4.Location = new Point(113, 637);
             label4.Name = "label4";
-            label4.Size = new Size(94, 25);
+            label4.Size = new Size(106, 24);
             label4.TabIndex = 24;
-            label4.Text = "Champion";
+            label4.Text = "Champion:";
             label4.Click += label4_Click_1;
             // 
             // panel1
@@ -308,14 +312,14 @@ namespace badmintonDB.Presentation
             panel1.Controls.Add(label1);
             panel1.Location = new Point(830, 189);
             panel1.Name = "panel1";
-            panel1.Size = new Size(750, 693);
+            panel1.Size = new Size(901, 693);
             panel1.TabIndex = 25;
             panel1.Visible = false;
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(262, 637);
+            label5.Location = new Point(296, 637);
             label5.Name = "label5";
             label5.Size = new Size(59, 25);
             label5.TabIndex = 28;
@@ -324,37 +328,43 @@ namespace badmintonDB.Presentation
             // 
             // F
             // 
+            F.BackColor = SystemColors.MenuBar;
+            F.BorderStyle = BorderStyle.None;
             F.FormattingEnabled = true;
             F.ItemHeight = 25;
-            F.Location = new Point(12, 539);
+            F.Location = new Point(12, 535);
             F.Name = "F";
-            F.Size = new Size(735, 29);
+            F.Size = new Size(873, 25);
             F.TabIndex = 27;
             // 
             // S
             // 
+            S.BackColor = SystemColors.MenuBar;
+            S.BorderStyle = BorderStyle.None;
             S.FormattingEnabled = true;
             S.ItemHeight = 25;
             S.Location = new Point(3, 336);
             S.Name = "S";
-            S.Size = new Size(744, 129);
+            S.Size = new Size(882, 75);
             S.TabIndex = 26;
             S.SelectedIndexChanged += S_SelectedIndexChanged;
             // 
             // Q
             // 
+            Q.BackColor = SystemColors.MenuBar;
+            Q.BorderStyle = BorderStyle.None;
             Q.FormattingEnabled = true;
             Q.ItemHeight = 25;
             Q.Location = new Point(3, 65);
             Q.Name = "Q";
-            Q.Size = new Size(744, 154);
+            Q.Size = new Size(882, 150);
             Q.TabIndex = 25;
             // 
             // frmSeasons
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1592, 896);
+            ClientSize = new Size(1743, 896);
             Controls.Add(panel1);
             Controls.Add(checkBoxChooseRandom);
             Controls.Add(lblTournaments);

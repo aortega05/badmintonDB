@@ -195,25 +195,28 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(467, 349);
+            label1.Font = new Font("Tahoma", 10F);
+            label1.Location = new Point(490, 348);
             label1.Name = "label1";
-            label1.Size = new Size(174, 25);
+            label1.Size = new Size(195, 24);
             label1.TabIndex = 16;
             label1.Text = "Tournament Editions";
+            label1.Click += label1_Click_2;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(766, 419);
+            label2.Font = new Font("Tahoma", 10F);
+            label2.Location = new Point(780, 462);
             label2.Name = "label2";
-            label2.Size = new Size(94, 25);
+            label2.Size = new Size(99, 24);
             label2.TabIndex = 17;
             label2.Text = "Champion";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(789, 491);
+            label3.Location = new Point(780, 495);
             label3.Name = "label3";
             label3.Size = new Size(59, 25);
             label3.TabIndex = 18;

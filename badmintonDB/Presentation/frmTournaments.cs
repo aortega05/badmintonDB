@@ -427,5 +427,10 @@ namespace badmintonDB.Presentation
             frmEditionMatches frm = new frmEditionMatches(selectedSeasonId, selectedTournament.IdTournament);
             frm.ShowDialog();
         }
+
+        private void label1_Click_2(object sender, EventArgs e)
+        {
+
+        }
     }
 }
