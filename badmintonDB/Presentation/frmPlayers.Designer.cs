@@ -40,6 +40,11 @@
             updatePlayer = new Button();
             cbxPlaCountry = new ComboBox();
             dateTimePicker1 = new DateTimePicker();
+            lstPlayerTournaments = new ListBox();
+            lstPlayerEditions = new ListBox();
+            btnShowResults = new Button();
+            lblPlayerTournaments = new Label();
+            lblPlayerEditions = new Label();
             label1 = new Label();
             SuspendLayout();
             // 
@@ -60,13 +65,13 @@
             lstPlayers.Location = new Point(32, 78);
             lstPlayers.Margin = new Padding(3, 4, 3, 4);
             lstPlayers.Name = "lstPlayers";
-            lstPlayers.Size = new Size(310, 404);
+            lstPlayers.Size = new Size(310, 584);
             lstPlayers.TabIndex = 0;
             lstPlayers.SelectedIndexChanged += lstPlayers_SelectedIndexChanged;
             // 
             // textPlaName
             // 
-            textPlaName.Location = new Point(502, 158);
+            textPlaName.Location = new Point(497, 83);
             textPlaName.Margin = new Padding(3, 4, 3, 4);
             textPlaName.Name = "textPlaName";
             textPlaName.Size = new Size(294, 27);
@@ -76,7 +81,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(386, 163);
+            label2.Location = new Point(381, 88);
             label2.Name = "label2";
             label2.Size = new Size(93, 20);
             label2.TabIndex = 6;
@@ -86,7 +91,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(384, 217);
+            label3.Location = new Point(379, 142);
             label3.Name = "label3";
             label3.Size = new Size(117, 20);
             label3.TabIndex = 7;
@@ -96,7 +101,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(384, 277);
+            label4.Location = new Point(379, 202);
             label4.Name = "label4";
             label4.Size = new Size(107, 20);
             label4.TabIndex = 8;
@@ -105,7 +110,7 @@
             // insertPlayer
             // 
             insertPlayer.Cursor = Cursors.Hand;
-            insertPlayer.Location = new Point(381, 352);
+            insertPlayer.Location = new Point(376, 277);
             insertPlayer.Margin = new Padding(3, 4, 3, 4);
             insertPlayer.Name = "insertPlayer";
             insertPlayer.Size = new Size(86, 30);
@@ -118,7 +123,7 @@
             // 
             deletePlayer.Cursor = Cursors.Hand;
             deletePlayer.Enabled = false;
-            deletePlayer.Location = new Point(606, 352);
+            deletePlayer.Location = new Point(601, 277);
             deletePlayer.Margin = new Padding(3, 4, 3, 4);
             deletePlayer.Name = "deletePlayer";
             deletePlayer.Size = new Size(86, 30);
@@ -130,7 +135,7 @@
             // clearplayer
             // 
             clearplayer.Cursor = Cursors.Hand;
-            clearplayer.Location = new Point(718, 352);
+            clearplayer.Location = new Point(713, 277);
             clearplayer.Margin = new Padding(3, 4, 3, 4);
             clearplayer.Name = "clearplayer";
             clearplayer.Size = new Size(86, 30);
@@ -143,7 +148,7 @@
             // 
             updatePlayer.Cursor = Cursors.Hand;
             updatePlayer.Enabled = false;
-            updatePlayer.Location = new Point(493, 352);
+            updatePlayer.Location = new Point(488, 277);
             updatePlayer.Margin = new Padding(3, 4, 3, 4);
             updatePlayer.Name = "updatePlayer";
             updatePlayer.Size = new Size(86, 30);
@@ -157,7 +162,7 @@
             cbxPlaCountry.Cursor = Cursors.Hand;
             cbxPlaCountry.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxPlaCountry.FormattingEnabled = true;
-            cbxPlaCountry.Location = new Point(502, 273);
+            cbxPlaCountry.Location = new Point(497, 198);
             cbxPlaCountry.Margin = new Padding(2);
             cbxPlaCountry.Name = "cbxPlaCountry";
             cbxPlaCountry.Size = new Size(294, 28);
@@ -170,18 +175,68 @@
             dateTimePicker1.CalendarTitleForeColor = Color.Black;
             dateTimePicker1.CalendarTrailingForeColor = Color.GreenYellow;
             dateTimePicker1.Cursor = Cursors.Hand;
-            dateTimePicker1.Location = new Point(502, 217);
+            dateTimePicker1.Location = new Point(497, 142);
             dateTimePicker1.Margin = new Padding(2);
             dateTimePicker1.Name = "dateTimePicker1";
             dateTimePicker1.Size = new Size(294, 27);
             dateTimePicker1.TabIndex = 16;
             dateTimePicker1.ValueChanged += dateTimePicker1_ValueChanged;
             // 
+            // lstPlayerTournaments
+            // 
+            lstPlayerTournaments.FormattingEnabled = true;
+            lstPlayerTournaments.Location = new Point(383, 378);
+            lstPlayerTournaments.Name = "lstPlayerTournaments";
+            lstPlayerTournaments.Size = new Size(191, 284);
+            lstPlayerTournaments.TabIndex = 18;
+            // 
+            // lstPlayerEditions
+            // 
+            lstPlayerEditions.FormattingEnabled = true;
+            lstPlayerEditions.Location = new Point(608, 378);
+            lstPlayerEditions.Name = "lstPlayerEditions";
+            lstPlayerEditions.Size = new Size(191, 284);
+            lstPlayerEditions.TabIndex = 19;
+            // 
+            // btnShowResults
+            // 
+            btnShowResults.Location = new Point(820, 633);
+            btnShowResults.Name = "btnShowResults";
+            btnShowResults.Size = new Size(121, 29);
+            btnShowResults.TabIndex = 20;
+            btnShowResults.Text = "Show Results";
+            btnShowResults.UseVisualStyleBackColor = true;
+            // 
+            // lblPlayerTournaments
+            // 
+            lblPlayerTournaments.AutoSize = true;
+            lblPlayerTournaments.Font = new Font("Tahoma", 8F);
+            lblPlayerTournaments.Location = new Point(427, 355);
+            lblPlayerTournaments.Name = "lblPlayerTournaments";
+            lblPlayerTournaments.Size = new Size(94, 20);
+            lblPlayerTournaments.TabIndex = 21;
+            lblPlayerTournaments.Text = "Tournaments";
+            // 
+            // lblPlayerEditions
+            // 
+            lblPlayerEditions.AutoSize = true;
+            lblPlayerEditions.Font = new Font("Tahoma", 8F);
+            lblPlayerEditions.Location = new Point(672, 355);
+            lblPlayerEditions.Name = "lblPlayerEditions";
+            lblPlayerEditions.Size = new Size(62, 20);
+            lblPlayerEditions.TabIndex = 22;
+            lblPlayerEditions.Text = "Editions";
+            // 
             // frmPlayers
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(890, 532);
+            ClientSize = new Size(962, 728);
+            Controls.Add(lblPlayerEditions);
+            Controls.Add(lblPlayerTournaments);
+            Controls.Add(btnShowResults);
+            Controls.Add(lstPlayerEditions);
+            Controls.Add(lstPlayerTournaments);
             Controls.Add(label1);
             Controls.Add(dateTimePicker1);
             Controls.Add(cbxPlaCountry);
@@ -218,5 +273,10 @@
         private TextBox txtPlaId;
         private DateTimePicker dateTimePicker1;
         private Label label1;
+        private ListBox lstPlayerTournaments;
+        private ListBox lstPlayerEditions;
+        private Button btnShowResults;
+        private Label lblPlayerTournaments;
+        private Label lblPlayerEditions;
     }
 }

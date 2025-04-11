@@ -148,7 +148,7 @@ namespace badmintonDB.Domain
                 }
             }
 
-            int? set3_p1 = null;
+            int? set3_p1 = null; 
             int? set3_p2 = null;
 
             if (p1_wins == 1 && p2_wins == 1)
