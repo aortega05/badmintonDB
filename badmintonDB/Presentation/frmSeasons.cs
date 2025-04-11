@@ -425,12 +425,16 @@ namespace badmintonDB.Presentation
                 {
                     SeasonDAO dao = new SeasonDAO();
 
-                    dao.DeleteMatchesBySeason(seasonId); // Delete amtches related with the season
+                    //first deleting plays
+                    dao.DeletePlaysBySeason(seasonId);
 
-                    dao.DeleteEditionsBySeason(seasonId); // Delete the season's editions
+                    // then deleting matches
+                    dao.DeleteMatchesBySeason(seasonId);
+
+                    // then deleting editions
+                    dao.DeleteEditionsBySeason(seasonId);
 
                     lstSeasons.Items.Remove(lstSeasons.SelectedItem);
-
                     MessageBox.Show("Season removed successfully.");
 
                     upDownYear.Value = DateTime.Now.Year;
@@ -446,6 +450,7 @@ namespace badmintonDB.Presentation
                 MessageBox.Show("Error removing season: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
 
         private void button7_Click(object sender, EventArgs e)

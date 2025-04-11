@@ -111,29 +111,6 @@ namespace badmintonDB.Domain
             return DBBroker.GetInstance().Change(sql);
         }
 
-        public List<Edition> ReadEditionsPlayed(Player p)
-        {
-            List<Edition> result = new List<Edition>();
-
-            string sql = "SELECT * FROM Editions " +
-                         "WHERE (season, tournament) IN ( " +
-                         "SELECT season, tournament FROM Matches " +
-                         "WHERE idMatch IN ( " +
-                         "SELECT idMatch FROM Plays WHERE idPlayer = " + p.IdPlayer + "));";
-            // chooses the editions in which that player has played at least one match
-            List<string[]> table = DBBroker.GetInstance().Read(sql);
-
-            foreach (string[] row in table)
-            {
-                Edition e = new Edition();
-                e.SeasonEdition = new Season(Convert.ToInt32(row[0]));
-                e.TournamentEdition = new Tournament(Convert.ToInt32(row[1]));
-                e.OrderInSeason = Convert.ToInt32(row[2]);
-                result.Add(e);
-            }
-
-            return result;
-        }
 
         public List<Match> ReadSeasonResult(Player p, int seasonId)
         {
@@ -158,6 +135,35 @@ namespace badmintonDB.Domain
 
             return result;
         }
+
+        public List<Tournament> ReadTournamentsPlayed(Player p)
+        {
+            List<Tournament> result = new List<Tournament>();
+
+            string sql = "SELECT * FROM Tournaments " +
+              "WHERE idTournament IN ( " +
+              "SELECT m.tournament " +
+              "FROM Matches m, Plays pl " +
+              "WHERE m.idMatch = pl.idMatch " +
+              "AND pl.player = " + p.IdPlayer + ");";
+
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            foreach (string[] row in table)
+            {
+                Tournament t = new Tournament(Convert.ToInt32(row[0]));
+                t.TournamentName = row[1];           
+                t.TournamentCity = row[2];          
+                t.TournamentCountry = new Country(row[3]);
+                t.TournamentCountry.ReadCountryById();
+
+                result.Add(t);
+            }
+
+            return result;
+        }
+
+
 
 
     }

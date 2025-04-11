@@ -189,6 +189,7 @@
             lstPlayerTournaments.Name = "lstPlayerTournaments";
             lstPlayerTournaments.Size = new Size(191, 284);
             lstPlayerTournaments.TabIndex = 18;
+            lstPlayerTournaments.SelectedIndexChanged += lstPlayerTournaments_SelectedIndexChanged;
             // 
             // lstPlayerEditions
             // 
@@ -197,6 +198,7 @@
             lstPlayerEditions.Name = "lstPlayerEditions";
             lstPlayerEditions.Size = new Size(191, 284);
             lstPlayerEditions.TabIndex = 19;
+            lstPlayerEditions.SelectedIndexChanged += lstPlayerEditions_SelectedIndexChanged;
             // 
             // btnShowResults
             // 
@@ -213,7 +215,7 @@
             lblPlayerTournaments.Font = new Font("Tahoma", 8F);
             lblPlayerTournaments.Location = new Point(427, 355);
             lblPlayerTournaments.Name = "lblPlayerTournaments";
-            lblPlayerTournaments.Size = new Size(94, 20);
+            lblPlayerTournaments.Size = new Size(90, 17);
             lblPlayerTournaments.TabIndex = 21;
             lblPlayerTournaments.Text = "Tournaments";
             // 
@@ -223,7 +225,7 @@
             lblPlayerEditions.Font = new Font("Tahoma", 8F);
             lblPlayerEditions.Location = new Point(672, 355);
             lblPlayerEditions.Name = "lblPlayerEditions";
-            lblPlayerEditions.Size = new Size(62, 20);
+            lblPlayerEditions.Size = new Size(55, 17);
             lblPlayerEditions.TabIndex = 22;
             lblPlayerEditions.Text = "Editions";
             // 

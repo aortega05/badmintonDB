@@ -135,6 +135,13 @@ namespace badmintonDB.Domain
             return DBBroker.GetInstance().Change(sql);
         }
 
+        public int DeletePlaysBySeason(int seasonId)
+        {
+            string sql = "DELETE FROM Plays WHERE idMatch IN (" +
+                         "SELECT idMatch FROM Matches WHERE season = " + seasonId + ");";
+            return DBBroker.GetInstance().Change(sql);
+        }
+
         public List<int> ReadAllSeasonYears()
         {
             List<int> years = new List<int>();

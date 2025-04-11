@@ -39,7 +39,8 @@ namespace badmintonDB.Presentation
             {
                 cbxPlaCountry.Items.Add(cAux);
             }
-            cbxPlaCountry.DisplayMember = "countryName";  // This will show the id of the country
+            cbxPlaCountry.DisplayMember = "countryName";  // This will show the name of the country
+            lstPlayerTournaments.DisplayMember = "TournamentName";
 
 
 
@@ -72,10 +73,20 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-       
+
             textPlaName.Text = pla.PlayerName;
             cbxPlaCountry.Text = pla.PlayerCountry.countryName;
             dateTimePicker1.Value = pla.PlayerBirthDate;
+
+            lstPlayerTournaments.Items.Clear();
+            List<Tournament> tournamentsPlayed = pla.ReadTournamentsPlayed();
+
+            foreach (Tournament t in tournamentsPlayed)
+            {
+                lstPlayerTournaments.Items.Add(t);
+            }
+
+
 
         }
 
@@ -123,7 +134,7 @@ namespace badmintonDB.Presentation
                 {
                     lstPlayers.Items.Add(pla.PlayerName);
                     textPlaName.Text = "";
-                    cbxPlaCountry.SelectedIndex=-1;
+                    cbxPlaCountry.SelectedIndex = -1;
                     dateTimePicker1.Value = DateTime.Now;
                 }
                 else
@@ -213,6 +224,8 @@ namespace badmintonDB.Presentation
             textPlaName.Text = "";
             cbxPlaCountry.SelectedIndex = -1;
             dateTimePicker1.Value = DateTime.Now;
+            lstPlayerTournaments.Items.Clear();
+
 
 
             pla = null;
@@ -289,7 +302,7 @@ namespace badmintonDB.Presentation
 
 
                         textPlaName.Text = "";
-                        cbxPlaCountry.SelectedItem =null;
+                        cbxPlaCountry.SelectedItem = null;
                         dateTimePicker1.Value = DateTime.Now;
                         updatePlayer.Enabled = false;
                         deletePlayer.Enabled = false;
@@ -338,6 +351,16 @@ namespace badmintonDB.Presentation
         }
 
         private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lstPlayerTournaments_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lstPlayerEditions_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }

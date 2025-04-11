@@ -87,5 +87,10 @@ namespace badmintonDB.Domain
             return this._plaDAO.Delete(this);
         }
 
+        public List<Tournament> ReadTournamentsPlayed()
+        {
+            return _plaDAO.ReadTournamentsPlayed(this);
+        }
+
     }
 }
