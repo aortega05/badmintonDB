@@ -79,6 +79,8 @@ namespace badmintonDB.Presentation
             dateTimePicker1.Value = pla.PlayerBirthDate;
 
             lstPlayerTournaments.Items.Clear();
+            lstPlayerEditions.Items.Clear();
+
             List<Tournament> tournamentsPlayed = pla.ReadTournamentsPlayed();
 
             foreach (Tournament t in tournamentsPlayed)
@@ -193,6 +195,7 @@ namespace badmintonDB.Presentation
 
 
                         lstPlayers.Items.Clear();
+
                         List<Player> list_pla = pla.ReadAllPlayers();
                         foreach (Player pAux in list_pla)
                         {
@@ -225,6 +228,8 @@ namespace badmintonDB.Presentation
             cbxPlaCountry.SelectedIndex = -1;
             dateTimePicker1.Value = DateTime.Now;
             lstPlayerTournaments.Items.Clear();
+            lstPlayerEditions.Items.Clear();
+
 
 
 
@@ -357,8 +362,27 @@ namespace badmintonDB.Presentation
 
         private void lstPlayerTournaments_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (lstPlayerTournaments.SelectedItem == null || lstPlayers.SelectedItem == null)
+                return;
 
+            Tournament selectedTournament = (Tournament)lstPlayerTournaments.SelectedItem;
+
+            // Obtener la jugadora seleccionada
+            Player selectedPlayer = new Player();
+            selectedPlayer.PlayerName = lstPlayers.SelectedItem.ToString();
+            selectedPlayer.ReadPlayerByName(selectedPlayer.PlayerName);
+
+            // Obtener las ediciones jugadas por esa jugadora en ese torneo
+            List<Edition> editions = selectedTournament.ReadEditionsPlayedByPlayer(selectedPlayer);
+
+            // Mostrar las ediciones
+            lstPlayerEditions.Items.Clear();
+            foreach (Edition ed in editions)
+            {
+                lstPlayerEditions.Items.Add("Season " + ed.SeasonEdition.IdSeason + " - Order: " + ed.OrderInSeason);
+            }
         }
+
 
         private void lstPlayerEditions_SelectedIndexChanged(object sender, EventArgs e)
         {

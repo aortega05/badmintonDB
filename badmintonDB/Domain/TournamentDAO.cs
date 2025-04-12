@@ -104,7 +104,34 @@ namespace badmintonDB.Domain
             return DBBroker.GetInstance().Change(sql);
         }
 
+        public List<Edition> ReadEditionsByPlayer(Tournament tournament, Player player)
+        {
+            List<Edition> result = new List<Edition>();
 
+            string sql = "SELECT * FROM Editions " +
+                         "WHERE tournament = " + tournament.IdTournament +
+                         " AND (season, tournament) IN (" +
+                         "SELECT m.season, m.tournament " +
+                         "FROM Matches m, Plays pl " +
+                         "WHERE m.idMatch = pl.idMatch AND pl.player = " + player.IdPlayer + ");";
 
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            foreach (string[] row in table)
+            {
+                Edition e = new Edition();
+                e.SeasonEdition = new Season(Convert.ToInt32(row[0]));
+                e.TournamentEdition = tournament;
+                e.OrderInSeason = Convert.ToInt32(row[2]);
+                result.Add(e);
             }
+
+            return result;
+        }
+
+
+
     }
+
+}
+

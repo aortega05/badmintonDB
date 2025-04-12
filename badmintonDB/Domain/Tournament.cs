@@ -86,6 +86,14 @@ namespace badmintonDB.Domain
         {
             return this._touDAO.Delete(this);
         }
+
+        public List<Edition> ReadEditionsPlayedByPlayer(Player player)
+        {
+            TournamentDAO dao = new TournamentDAO();
+            return dao.ReadEditionsByPlayer(this, player);
+            //using "this" as parameter we are introducing the instance of the tournament
+        }
+
     }
 
 }
