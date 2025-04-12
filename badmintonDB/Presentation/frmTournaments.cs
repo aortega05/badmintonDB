@@ -157,8 +157,6 @@ namespace badmintonDB.Presentation
         private void DeleteTournament_Click(object sender, EventArgs e)
         {
 
-
-
             string selectedTournamentName = lstTournaments.SelectedItem.ToString();
 
 

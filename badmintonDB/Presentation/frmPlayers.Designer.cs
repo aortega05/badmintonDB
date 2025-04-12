@@ -45,6 +45,8 @@
             btnShowResults = new Button();
             lblPlayerTournaments = new Label();
             lblPlayerEditions = new Label();
+            seasonResult = new Label();
+            comboBox1 = new ComboBox();
             label1 = new Label();
             SuspendLayout();
             // 
@@ -202,7 +204,7 @@
             // 
             // btnShowResults
             // 
-            btnShowResults.Location = new Point(820, 633);
+            btnShowResults.Location = new Point(833, 522);
             btnShowResults.Name = "btnShowResults";
             btnShowResults.Size = new Size(121, 29);
             btnShowResults.TabIndex = 20;
@@ -229,11 +231,30 @@
             lblPlayerEditions.TabIndex = 22;
             lblPlayerEditions.Text = "Editions";
             // 
+            // seasonResult
+            // 
+            seasonResult.AutoSize = true;
+            seasonResult.Location = new Point(672, 683);
+            seasonResult.Name = "seasonResult";
+            seasonResult.Size = new Size(50, 20);
+            seasonResult.TabIndex = 23;
+            seasonResult.Text = "label5";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(818, 466);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(151, 28);
+            comboBox1.TabIndex = 24;
+            // 
             // frmPlayers
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(962, 728);
+            ClientSize = new Size(1040, 728);
+            Controls.Add(comboBox1);
+            Controls.Add(seasonResult);
             Controls.Add(lblPlayerEditions);
             Controls.Add(lblPlayerTournaments);
             Controls.Add(btnShowResults);
@@ -280,5 +301,7 @@
         private Button btnShowResults;
         private Label lblPlayerTournaments;
         private Label lblPlayerEditions;
+        private Label seasonResult;
+        private ComboBox comboBox1;
     }
 }
