@@ -379,7 +379,8 @@ namespace badmintonDB.Presentation
             lstPlayerEditions.Items.Clear();
             foreach (Edition ed in editions)
             {
-                lstPlayerEditions.Items.Add("Season " + ed.SeasonEdition.IdSeason + " - Order: " + ed.OrderInSeason);
+                lstPlayerEditions.Items.Add(ed.SeasonEdition.IdSeason.ToString());
+
             }
         }
 
