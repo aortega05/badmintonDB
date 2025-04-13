@@ -20,7 +20,10 @@ namespace badmintonDB.Domain
 
                 m.seasonMatch = new Season(Convert.ToInt32(row[1]));
                 m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
-                m.winner = new Player(Convert.ToInt32(row[3]));
+                Player winner = new Player(Convert.ToInt32(row[3]));
+                winner.ReadPlayerById(winner.IdPlayer);  // Ahora sí, cargamos los datos del ganador
+                m.winner = winner;
+
                 m.round = Convert.ToChar(row[4]);
 
                 result.Add(m);
@@ -180,5 +183,24 @@ namespace badmintonDB.Domain
 
             return DBBroker.GetInstance().Change(sql);
         }
+        public List<Player> ReadPlayersByMatch(int idMatch)
+        {
+            List<Player> players = new List<Player>();
+            string sql = "SELECT player FROM Plays WHERE idMatch = " + idMatch + ";";
+            List<string[]> rows = DBBroker.GetInstance().Read(sql);
+
+            foreach (string[] row in rows)
+            {
+                int idPlayer = Convert.ToInt32(row[0]);
+                Player p = new Player(idPlayer);  // esto asigna el ID internamente
+                p.ReadPlayerById(idPlayer);       // ahora sí se usa el ID correcto
+                players.Add(p);
+            }
+
+            return players;
+        }
+
+
+
     }
 }

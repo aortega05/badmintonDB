@@ -24,6 +24,8 @@ namespace badmintonDB.Presentation
 
         private void frmPlayers_Load(object sender, EventArgs e)
         {
+            seasonResult.Visible = false;
+
             pla = new Player();
             List<Player> list_pla = pla.ReadAllPlayers();
 
@@ -46,6 +48,7 @@ namespace badmintonDB.Presentation
 
         }
 
+        private List<Season> playerSeasons = new List<Season>();
 
 
         private void lstPlayers_SelectedIndexChanged(object sender, EventArgs e)
@@ -54,16 +57,11 @@ namespace badmintonDB.Presentation
             updatePlayer.Enabled = true;
 
             if (lstPlayers.SelectedItem == null)
-            {
-
                 return;
-            }
-
-
-
 
             pla = new Player();
             pla.PlayerName = lstPlayers.SelectedItem.ToString();
+
             try
             {
                 pla.ReadPlayerByName(pla.PlayerName);
@@ -80,16 +78,38 @@ namespace badmintonDB.Presentation
 
             lstPlayerTournaments.Items.Clear();
             lstPlayerEditions.Items.Clear();
+            comboBox1.Items.Clear();
+            playerSeasons.Clear();
 
             List<Tournament> tournamentsPlayed = pla.ReadTournamentsPlayed();
+
+            HashSet<int> seasonIds = new HashSet<int>();
 
             foreach (Tournament t in tournamentsPlayed)
             {
                 lstPlayerTournaments.Items.Add(t);
+
+                List<Edition> editions = t.ReadEditionsPlayedByPlayer(pla);
+
+                foreach (Edition ed in editions)
+                {
+                    int seasonId = ed.SeasonEdition.IdSeason;
+
+                    if (!seasonIds.Contains(seasonId))
+                    {
+                        seasonIds.Add(seasonId);
+                        playerSeasons.Add(ed.SeasonEdition);
+                    }
+                }
             }
 
+            // Ordenar las seasons por año
+            var orderedSeasons = playerSeasons.OrderBy(s => s.IdSeason).ToList();
 
-
+            foreach (Season s in orderedSeasons)
+            {
+                comboBox1.Items.Add(s.IdSeason); // Si preferís mostrar "Season 2023", cambiá a: "Season " + s.IdSeason
+            }
         }
 
 
@@ -387,7 +407,90 @@ namespace badmintonDB.Presentation
 
         private void lstPlayerEditions_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (lstPlayers.SelectedItem == null ||
+                lstPlayerTournaments.SelectedItem == null ||
+                lstPlayerEditions.SelectedItem == null)
+            {
+                seasonResult.Text = "";
+                return;
+            }
 
+            Player selectedPlayer = new Player();
+            selectedPlayer.PlayerName = lstPlayers.SelectedItem.ToString();
+            selectedPlayer.ReadPlayerByName(selectedPlayer.PlayerName);
+
+            Tournament selectedTournament = (Tournament)lstPlayerTournaments.SelectedItem;
+
+
+            int selectedSeasonId = int.Parse(lstPlayerEditions.SelectedItem.ToString());
+
+            SeasonDAO dao = new SeasonDAO();
+            List<Match> allMatches = dao.ReadAllMatches();
+            List<Match> matches = new List<Match>();
+
+            foreach (Match m in allMatches)
+            {
+                if (m.seasonMatch.IdSeason == selectedSeasonId &&
+                    m.tournamentMatch.IdTournament == selectedTournament.IdTournament)
+                {
+                    matches.Add(m);
+                }
+            }
+
+            foreach (Match match in matches)
+            {
+                List<Player> players = dao.ReadPlayersByMatch(match.idMatch);
+                
+
+                bool played = false;
+                foreach (Player p in players)
+                {
+                    if (p.IdPlayer == selectedPlayer.IdPlayer)
+                    {
+                        played = true;
+                        break;
+                    }
+                }
+
+                if (played)
+                {
+                    bool isWinner = match.winner.IdPlayer == selectedPlayer.IdPlayer;
+
+                    if (isWinner && match.round == 'F')
+                    {
+                        Player opponent = players.FirstOrDefault(p => p.IdPlayer != selectedPlayer.IdPlayer);
+                        seasonResult.Text = $"Won against {opponent?.PlayerName ?? "unknown"} in Final";
+                        seasonResult.Visible = true;
+                        return;
+                    }
+                    else if (!isWinner)
+                    {
+                        // En este caso el oponente es la ganadora
+                        Player winner = match.winner;
+                        string round = GetRoundName(match.round);
+                        seasonResult.Text = $"Lost against {winner.PlayerName} in {round}";
+                        seasonResult.Visible = true;
+                        return;
+                    }
+                }
+            }
+
+            seasonResult.Text = "Did not participate";
+            seasonResult.Visible = true;
         }
+
+
+        private string GetRoundName(char round)
+        {
+            return round switch
+            {
+                'Q' => "Quarterfinals",
+                'S' => "Semifinals",
+                'F' => "Final",
+                _ => "Unknown round"
+            };
+        }
+
+
     }
 }
