@@ -200,6 +200,68 @@ namespace badmintonDB.Domain
             return players;
         }
 
+        public List<Match> ReadMatchesByPlayerAndSeason(Player p, int seasonId)
+        {
+            List<Match> result = new List<Match>();
+
+            string sql = $@"
+        SELECT DISTINCT m.idMatch, m.season, m.tournament, m.winner, m.round
+        FROM Matches m, Plays pl
+        WHERE m.idMatch = pl.idMatch
+          AND pl.player = {p.IdPlayer}
+          AND m.season = {seasonId}
+        ORDER BY m.tournament,
+                 CASE m.round
+                    WHEN 'F' THEN 3
+                    WHEN 'S' THEN 2
+                    WHEN 'Q' THEN 1
+                    ELSE 0
+                 END DESC;";
+
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            foreach (string[] row in table)
+            {
+                Match m = new Match(Convert.ToInt32(row[0]));
+
+                m.seasonMatch = new Season(Convert.ToInt32(row[1]));
+                m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
+                m.tournamentMatch.ReadTournamentById(m.tournamentMatch.IdTournament);
+
+                Player winner = new Player(Convert.ToInt32(row[3]));
+                winner.ReadPlayerById(winner.IdPlayer);
+                m.winner = winner;
+
+                m.round = Convert.ToChar(row[4]);
+
+                result.Add(m);
+            }
+
+            return result;
+        }
+
+
+
+        public Player GetOpponent(int matchId, int playerId)
+        {
+            string sql = $@"
+        SELECT player
+        FROM Plays
+        WHERE idMatch = {matchId} AND player != {playerId};";
+
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            if (table.Count > 0)
+            {
+                int rivalId = Convert.ToInt32(table[0][0]);
+                Player rival = new Player(rivalId);
+                rival.ReadPlayerById(rivalId);
+                return rival;
+            }
+
+            return null; // No debería pasar si los datos están bien
+        }
+
 
 
     }

@@ -243,27 +243,31 @@ namespace badmintonDB.Presentation
 
         private void ClearPlayer_Click(object sender, EventArgs e)
         {
-
             textPlaName.Text = "";
             cbxPlaCountry.SelectedIndex = -1;
             dateTimePicker1.Value = DateTime.Now;
+
             lstPlayerTournaments.Items.Clear();
             lstPlayerEditions.Items.Clear();
+            comboBox1.Items.Clear();
+            comboBox1.SelectedIndex = -1;
+            playerSeasons.Clear();
 
-
-
+            seasonResult.Text = "";
+            seasonResult.Visible = false;
 
             pla = null;
 
-
             if (lstPlayers.SelectedItem != null)
             {
-                lstPlayers.ClearSelected();
+                lstPlayers.ClearSelected(); // Solo deselecciona, no borra
             }
 
             updatePlayer.Enabled = false;
             deletePlayer.Enabled = false;
+            
         }
+
 
         private void UpdatePlayer_Click(object sender, EventArgs e)
         {
@@ -412,6 +416,7 @@ namespace badmintonDB.Presentation
                 lstPlayerEditions.SelectedItem == null)
             {
                 seasonResult.Text = "";
+                seasonResult.Visible = false;
                 return;
             }
 
@@ -420,58 +425,37 @@ namespace badmintonDB.Presentation
             selectedPlayer.ReadPlayerByName(selectedPlayer.PlayerName);
 
             Tournament selectedTournament = (Tournament)lstPlayerTournaments.SelectedItem;
-
-
             int selectedSeasonId = int.Parse(lstPlayerEditions.SelectedItem.ToString());
 
             SeasonDAO dao = new SeasonDAO();
-            List<Match> allMatches = dao.ReadAllMatches();
-            List<Match> matches = new List<Match>();
+            List<Match> seasonMatches = dao.ReadMatchesByPlayerAndSeason(selectedPlayer, selectedSeasonId);
 
-            foreach (Match m in allMatches)
+            foreach (Match match in seasonMatches)
             {
-                if (m.seasonMatch.IdSeason == selectedSeasonId &&
-                    m.tournamentMatch.IdTournament == selectedTournament.IdTournament)
-                {
-                    matches.Add(m);
-                }
-            }
-
-            foreach (Match match in matches)
-            {
-                List<Player> players = dao.ReadPlayersByMatch(match.idMatch);
-                
-
-                bool played = false;
-                foreach (Player p in players)
-                {
-                    if (p.IdPlayer == selectedPlayer.IdPlayer)
-                    {
-                        played = true;
-                        break;
-                    }
-                }
-
-                if (played)
+                if (match.tournamentMatch.IdTournament == selectedTournament.IdTournament)
                 {
                     bool isWinner = match.winner.IdPlayer == selectedPlayer.IdPlayer;
+                    Player opponent = dao.GetOpponent(match.idMatch, selectedPlayer.IdPlayer);
 
+                    if (opponent == null)
+                    {
+                        MessageBox.Show("Opponent not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        seasonResult.Visible = false;
+                        return;
+                    }
+
+                    string round = GetRoundName(match.round);
                     if (isWinner && match.round == 'F')
                     {
-                        Player opponent = players.FirstOrDefault(p => p.IdPlayer != selectedPlayer.IdPlayer);
-                        seasonResult.Text = $"Won against {opponent?.PlayerName ?? "unknown"} in Final";
-                        seasonResult.Visible = true;
-                        return;
+                        seasonResult.Text = $"Won against {opponent.PlayerName} in Final";
                     }
                     else if (!isWinner)
                     {
-                        // En este caso el oponente es la ganadora
-                        Player winner = match.winner;
-                        string round = GetRoundName(match.round);
-                        seasonResult.Text = $"Lost against {winner.PlayerName} in {round}";
-                        seasonResult.Visible = true;
-                        return;
+                        seasonResult.Text = $"Lost against {opponent.PlayerName} in {round}";
                     }
+
+                    seasonResult.Visible = true;
+                    return;
                 }
             }
 
@@ -491,6 +475,26 @@ namespace badmintonDB.Presentation
             };
         }
 
+        private void btnShowResults_Click(object sender, EventArgs e)
+        {
+            {
+                if (lstPlayers.SelectedItem == null || comboBox1.SelectedItem == null)
+                {
+                    MessageBox.Show("Please select a player and a season.", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
+                Player selectedPlayer = new Player();
+                selectedPlayer.PlayerName = lstPlayers.SelectedItem.ToString();
+                selectedPlayer.ReadPlayerByName(selectedPlayer.PlayerName);
+
+                int selectedSeasonId = (int)comboBox1.SelectedItem;
+
+                frmResultPlayers resultForm = new frmResultPlayers(selectedPlayer, selectedSeasonId);
+                resultForm.ShowDialog();
+                comboBox1.SelectedIndex = -1;
+
+            }
+        }
     }
 }
