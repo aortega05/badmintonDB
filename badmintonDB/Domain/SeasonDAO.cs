@@ -204,19 +204,13 @@ namespace badmintonDB.Domain
         {
             List<Match> result = new List<Match>();
 
-            string sql = $@"
-        SELECT DISTINCT m.idMatch, m.season, m.tournament, m.winner, m.round
-        FROM Matches m, Plays pl
-        WHERE m.idMatch = pl.idMatch
-          AND pl.player = {p.IdPlayer}
-          AND m.season = {seasonId}
-        ORDER BY m.tournament,
-                 CASE m.round
-                    WHEN 'F' THEN 3
-                    WHEN 'S' THEN 2
-                    WHEN 'Q' THEN 1
-                    ELSE 0
-                 END DESC;";
+            string sql =
+            "SELECT DISTINCT m.idMatch, m.season, m.tournament, m.winner, m.round " +
+            "FROM Matches m, Plays pl " +
+            "WHERE m.idMatch = pl.idMatch " +
+            "AND pl.player = " + p.IdPlayer + " " +
+            "AND m.season = " + seasonId + " " +
+            "ORDER BY m.tournament;";
 
             List<string[]> table = DBBroker.GetInstance().Read(sql);
 
@@ -244,10 +238,9 @@ namespace badmintonDB.Domain
 
         public Player GetOpponent(int matchId, int playerId)
         {
-            string sql = $@"
-        SELECT player
-        FROM Plays
-        WHERE idMatch = {matchId} AND player != {playerId};";
+            string sql = "SELECT player FROM  Plays " +
+                         "WHERE idMatch = "+ matchId+ 
+                         " AND player != "+playerId+";";
 
             List<string[]> table = DBBroker.GetInstance().Read(sql);
 
@@ -261,6 +254,42 @@ namespace badmintonDB.Domain
 
             return null; // No debería pasar si los datos están bien
         }
+
+
+        public List<(Player player, int points, int finalsPlayed, int tournamentsWon)> GetRankingBySeason(int seasonId)
+        {
+            List<(Player, int, int, int)> result = new List<(Player, int, int, int)>();
+
+            string sql = "SELECT pl.idPlayer, pl.plaName, pl.plaBirthDate, pl.plaCountry, " +
+                         "SUM(p.set1 + p.set2 + IFNULL(p.set3, 0)) AS TotalPoints, " +
+                         "SUM(m.round = 'F') AS FinalsPlayed, " +
+                         "SUM(m.round = 'F' AND m.winner = pl.idPlayer) AS TournamentsWon " +
+                         "FROM plays p, matches m, players pl " +
+                         "WHERE p.player = pl.idPlayer AND p.idMatch = m.idMatch AND m.season = " + seasonId + " " +
+                         "GROUP BY pl.idPlayer, pl.plaName, pl.plaBirthDate, pl.plaCountry " +
+                         "ORDER BY TotalPoints DESC, TournamentsWon DESC, pl.plaName ASC;";
+
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            foreach (var row in table)
+            {
+                Player player = new Player(Convert.ToInt32(row[0]));
+                player.PlayerName = row[1];
+                player.PlayerBirthDate = Convert.ToDateTime(row[2]);
+                player.PlayerCountry = new Country(row[3]);
+                player.PlayerCountry.ReadCountryById();
+
+                int points = Convert.ToInt32(row[4]);
+                int finalsPlayed = Convert.ToInt32(row[5]);
+                int tournamentsWon = Convert.ToInt32(row[6]);
+
+                result.Add((player, points, finalsPlayed, tournamentsWon));
+            }
+
+            return result;
+        }
+
+
 
 
 

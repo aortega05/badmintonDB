@@ -111,6 +111,7 @@ namespace badmintonDB.Domain
             return DBBroker.GetInstance().Change(sql);
         }
 
+
         public List<Tournament> ReadTournamentsPlayed(Player p)
         {
             List<Tournament> result = new List<Tournament>();

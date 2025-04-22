@@ -53,7 +53,8 @@ namespace badmintonDB.Presentation
             {
                 return "Quarterfinal";
 
-            }else if (round == 'S') 
+            }
+            else if (round == 'S') 
             {
                 return "Semifinals";
             }

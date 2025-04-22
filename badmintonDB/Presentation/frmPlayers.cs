@@ -1,4 +1,5 @@
 ﻿using badmintonDB.Domain;
+using Org.BouncyCastle.Tls.Crypto.Impl.BC;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -447,11 +448,11 @@ namespace badmintonDB.Presentation
                     string round = GetRoundName(match.round);
                     if (isWinner && match.round == 'F')
                     {
-                        seasonResult.Text = $"Won against {opponent.PlayerName} in Final";
+                        seasonResult.Text = "Won against "+opponent.PlayerName+" in Final";
                     }
                     else if (!isWinner)
                     {
-                        seasonResult.Text = $"Lost against {opponent.PlayerName} in {round}";
+                        seasonResult.Text = "Lost against "+opponent.PlayerName +" in "+round;
                     }
 
                     seasonResult.Visible = true;
@@ -466,13 +467,18 @@ namespace badmintonDB.Presentation
 
         private string GetRoundName(char round)
         {
-            return round switch
+            switch (round)
             {
-                'Q' => "Quarterfinals",
-                'S' => "Semifinals",
-                'F' => "Final",
-                _ => "Unknown round"
-            };
+                case 'F':
+                    return "Final";
+                    break;
+                case 'S':
+                    return "Semifinals";
+                    break;
+                default:
+                    return "Quarterfinals";
+                    break;
+            }
         }
 
         private void btnShowResults_Click(object sender, EventArgs e)
