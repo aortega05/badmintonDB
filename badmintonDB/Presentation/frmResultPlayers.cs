@@ -49,13 +49,23 @@ namespace badmintonDB.Presentation
 
         private string GetRoundName(char round)
         {
-            return round switch
+            if (round == 'Q')
             {
-                'Q' => "Quarterfinals",
-                'S' => "Semifinals",
-                'F' => "Final",
-                _ => "Unknown"
-            };
+                return "Quarterfinal";
+
+            }else if (round == 'S') 
+            {
+                return "Semifinals";
+            }
+            else
+            {
+                return "Final";
+            }
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

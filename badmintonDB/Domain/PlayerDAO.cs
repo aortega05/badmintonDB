@@ -111,31 +111,6 @@ namespace badmintonDB.Domain
             return DBBroker.GetInstance().Change(sql);
         }
 
-
-        public List<Match> ReadSeasonResult(Player p, int seasonId)
-        {
-            List<Match> result = new List<Match>();
-
-            string sql = "SELECT * FROM Matches " +
-                         "WHERE season = " + seasonId +
-                         " AND idMatch IN (" +
-                         "SELECT idMatch FROM Plays WHERE idPlayer = " + p.IdPlayer + ");";
-            //returns the matches of a certain season for a specific player
-            List<string[]> table = DBBroker.GetInstance().Read(sql);
-
-            foreach (string[] row in table)
-            {
-                Match m = new Match(Convert.ToInt32(row[0]));
-                m.seasonMatch = new Season(Convert.ToInt32(row[1]));
-                m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
-                m.winner = new Player(Convert.ToInt32(row[3]));
-                m.round = Convert.ToChar(row[4]);
-                result.Add(m);
-            }
-
-            return result;
-        }
-
         public List<Tournament> ReadTournamentsPlayed(Player p)
         {
             List<Tournament> result = new List<Tournament>();
