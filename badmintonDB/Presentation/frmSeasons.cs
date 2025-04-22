@@ -455,7 +455,15 @@ namespace badmintonDB.Presentation
 
         private void button7_Click(object sender, EventArgs e)
         {
-         
+            if (lstSeasons.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a season.");
+                return;
+            }
+
+            int selectedSeasonId = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
+            frmSeasonRanking rankingForm = new frmSeasonRanking(selectedSeasonId);
+            rankingForm.ShowDialog();
         }
 
         private void upDownNumTournaments_ValueChanged(object sender, EventArgs e)

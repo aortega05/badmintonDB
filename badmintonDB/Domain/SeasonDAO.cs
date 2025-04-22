@@ -263,6 +263,49 @@ namespace badmintonDB.Domain
         }
 
 
+        public List<(Player player, int points, int finalsPlayed, int tournamentsWon)> GetDetailedRankingBySeason(int seasonId)
+        {
+            List<(Player, int, int, int)> result = new List<(Player, int, int, int)>();
+
+            string sql = $@"
+        SELECT 
+            pl.idPlayer,
+            pl.plaName,
+            SUM(p.set1 + p.set2 + IFNULL(p.set3, 0)) AS TotalPoints,
+            SUM(CASE WHEN m.round = 'F' THEN 1 ELSE 0 END) AS FinalsPlayed,
+            SUM(CASE WHEN m.round = 'F' AND m.winner = pl.idPlayer THEN 1 ELSE 0 END) AS TournamentsWon
+        FROM 
+            plays p, matches m, players pl
+        WHERE 
+            p.player = pl.idPlayer
+            AND p.idMatch = m.idMatch
+            AND m.season = {seasonId}
+        GROUP BY pl.idPlayer, pl.plaName
+        ORDER BY TotalPoints DESC, TournamentsWon DESC, pl.plaName ASC;";
+
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            foreach (var row in table)
+            {
+                int playerId = Convert.ToInt32(row[0]);
+                string name = row[1];
+                int points = Convert.ToInt32(row[2]);
+                int finalsPlayed = Convert.ToInt32(row[3]);
+                int tournamentsWon = Convert.ToInt32(row[4]);
+
+                Player p = new Player(playerId)
+                {
+                    PlayerName = name
+                };
+
+                result.Add((p, points, finalsPlayed, tournamentsWon));
+            }
+
+            return result;
+        }
+
+
+
 
     }
 }
