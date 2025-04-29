@@ -12,7 +12,6 @@ namespace badmintonDB.Domain
         private string _tournamentName;
         private string _tournamentCity;
         private Country _tournamentCountry;
-        //how can we relate the city with the country?
         private TournamentDAO _touDAO;
 
         public int IdTournament

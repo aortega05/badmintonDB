@@ -54,7 +54,7 @@ namespace badmintonDB.Presentation
                 return "Quarterfinal";
 
             }
-            else if (round == 'S') 
+            else if (round == 'S')
             {
                 return "Semifinals";
             }
@@ -65,6 +65,11 @@ namespace badmintonDB.Presentation
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {
 
         }

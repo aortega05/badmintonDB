@@ -34,9 +34,22 @@ namespace badmintonDB.Domain
         public int GetLastInsertedMatchId()
         {
             List<Match> allMatches = ReadAllMatches();
-            return allMatches.Count > 0 ? allMatches.Max(m => m.idMatch) : 0;
-        }
 
+            if (allMatches.Count == 0)
+                return 0;
+
+            int maxId = allMatches[0].idMatch;
+
+            for (int i = 1; i < allMatches.Count; i++)
+            {
+                if (allMatches[i].idMatch > maxId)
+                {
+                    maxId = allMatches[i].idMatch;
+                }
+            }
+
+            return maxId;
+        }
         public void ReadMatchById(Match m)
         {
             string sql = "SELECT * FROM Matches WHERE idMatch = " + m.idMatch + ";";
@@ -90,23 +103,6 @@ namespace badmintonDB.Domain
                 m.round + "');";
             return DBBroker.GetInstance().Change(sql);
         }
-
-        public int UpdateMatch(Match m)
-        {
-            string sql = "UPDATE Matches SET season = " + m.seasonMatch.IdSeason +
-                         ", tournament = " + m.tournamentMatch.IdTournament +
-                         ", winner = " + m.winner.IdPlayer +
-                         ", round = '" + m.round +
-                         "' WHERE idMatch = " + m.idMatch + ";";
-            return DBBroker.GetInstance().Change(sql);
-        }
-
-        public int DeleteMatch(Match m)
-        {
-            string sql = "DELETE FROM Matches WHERE idMatch = " + m.idMatch + ";";
-            return DBBroker.GetInstance().Change(sql);
-        }
-
         public int DeleteMatchesBySeason(int seasonId)
         {
             string sql = "DELETE FROM Matches WHERE season = " + seasonId + ";";
@@ -119,16 +115,6 @@ namespace badmintonDB.Domain
                 e.SeasonEdition.IdSeason + ", " +
                 e.TournamentEdition.IdTournament + ", " +
                 e.OrderInSeason + ");";
-            return DBBroker.GetInstance().Change(sql);
-        }
-
-        public int UpdateEdition(Edition e)
-        {
-            string sql = "UPDATE Editions SET season = " + e.SeasonEdition.IdSeason +
-                         ", tournament = " + e.TournamentEdition.IdTournament +
-                         ", orderInSeason = " + e.OrderInSeason +
-                         " WHERE season = " + e.SeasonEdition.IdSeason +
-                         " AND tournament = " + e.TournamentEdition.IdTournament + ";";
             return DBBroker.GetInstance().Change(sql);
         }
 
@@ -192,8 +178,8 @@ namespace badmintonDB.Domain
             foreach (string[] row in rows)
             {
                 int idPlayer = Convert.ToInt32(row[0]);
-                Player p = new Player(idPlayer);  // esto asigna el ID internamente
-                p.ReadPlayerById(idPlayer);       // ahora sí se usa el ID correcto
+                Player p = new Player(idPlayer);  
+                p.ReadPlayerById(idPlayer);       
                 players.Add(p);
             }
 
@@ -252,7 +238,7 @@ namespace badmintonDB.Domain
                 return rival;
             }
 
-            return null; // No debería pasar si los datos están bien
+            return null; 
         }
 
 

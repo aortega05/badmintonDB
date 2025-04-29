@@ -40,12 +40,12 @@
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Tournament, Result, Round, Rival });
-            dataGridView1.Location = new Point(79, 110);
-            dataGridView1.Margin = new Padding(4);
+            dataGridView1.Location = new Point(63, 88);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(621, 311);
+            dataGridView1.Size = new Size(497, 249);
             dataGridView1.TabIndex = 0;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick_1;
             // 
             // Tournament
             // 
@@ -77,11 +77,10 @@
             // 
             // frmResultPlayers
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 562);
+            ClientSize = new Size(800, 450);
             Controls.Add(dataGridView1);
-            Margin = new Padding(4);
             Name = "frmResultPlayers";
             Text = "frmResultPlayers";
             Load += frmResultPlayers_Load;
