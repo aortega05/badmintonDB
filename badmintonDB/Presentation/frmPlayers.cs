@@ -181,22 +181,27 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-
             string selectedPlayerName = lstPlayers.SelectedItem.ToString();
-
-
             pla = new Player();
             pla.PlayerName = selectedPlayerName;
+
             try
             {
                 pla.ReadPlayerByName(pla.PlayerName);
+
+                // 🚫 Nueva validación:
+                if (!pla.CanBeDeleted())
+                {
+                    MessageBox.Show("This player cannot be deleted because she has played matches.",
+                                    "Delete Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
 
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to delete the player: " + selectedPlayerName + "?",
@@ -207,16 +212,14 @@ namespace badmintonDB.Presentation
             if (result == DialogResult.Yes)
             {
                 try
-                {         
-                    int rowsAffected = pla.DeletePlayer();     
+                {
+                    int rowsAffected = pla.DeletePlayer();
 
                     if (rowsAffected == 1)
                     {
                         MessageBox.Show("Player deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
                         lstPlayers.Items.Clear();
-
                         List<Player> list_pla = pla.ReadAllPlayers();
                         foreach (Player pAux in list_pla)
                         {
@@ -241,6 +244,7 @@ namespace badmintonDB.Presentation
             updatePlayer.Enabled = false;
             deletePlayer.Enabled = false;
         }
+
 
         private void ClearPlayer_Click(object sender, EventArgs e)
         {

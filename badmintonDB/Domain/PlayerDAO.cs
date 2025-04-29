@@ -138,5 +138,13 @@ namespace badmintonDB.Domain
 
             return result;
         }
+
+        public bool HasPlayedMatches(Player p)
+        {
+            string sql = "SELECT COUNT(*) FROM Plays WHERE player = " + p.IdPlayer + ";";
+            List<string[]> result = DBBroker.GetInstance().Read(sql);
+            return Convert.ToInt32(result[0][0]) > 0;
+        }
+
     }
 }

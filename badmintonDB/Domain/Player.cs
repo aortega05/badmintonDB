@@ -92,6 +92,12 @@ namespace badmintonDB.Domain
             return _plaDAO.ReadTournamentsPlayed(this);
         }
 
+        public bool CanBeDeleted()
+        {
+            return !_plaDAO.HasPlayedMatches(this);
+        }
+
+
 
     }
 }
