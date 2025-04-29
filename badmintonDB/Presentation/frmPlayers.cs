@@ -207,11 +207,7 @@ namespace badmintonDB.Presentation
             if (result == DialogResult.Yes)
             {
                 try
-                {
-                    PlayerDAO dao = new PlayerDAO();
-                    dao.DeletePlaysByPlayer(pla);    
-                    dao.DeletePlaysFromMatchesWon(pla);       
-                    dao.DeleteMatchesWhereWinner(pla);         
+                {         
                     int rowsAffected = pla.DeletePlayer();     
 
                     if (rowsAffected == 1)
