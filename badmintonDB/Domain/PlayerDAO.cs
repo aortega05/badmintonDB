@@ -139,6 +139,21 @@ namespace badmintonDB.Domain
             return result;
         }
 
+        public void DeleteMatchesWhereWinner(Player p)
+        {
+            string sql = "DELETE FROM Matches WHERE winner = " + p.IdPlayer + ";";
+            DBBroker.GetInstance().Change(sql);
+        }
+        public int DeletePlaysByPlayer(Player p)
+        {
+            string sql = "DELETE FROM Plays WHERE player = " + p.IdPlayer + ";";
+            return DBBroker.GetInstance().Change(sql);
+        }
+        public int DeletePlaysFromMatchesWon(Player p)
+        {
+            string sql = "DELETE FROM Plays WHERE idMatch IN (SELECT idMatch FROM Matches WHERE winner = " + p.IdPlayer + ");";
+            return DBBroker.GetInstance().Change(sql);
+        }
 
 
 

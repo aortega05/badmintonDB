@@ -208,8 +208,12 @@ namespace badmintonDB.Presentation
             {
                 try
                 {
+                    PlayerDAO dao = new PlayerDAO();
+                    dao.DeletePlaysByPlayer(pla);    
+                    dao.DeletePlaysFromMatchesWon(pla);       
+                    dao.DeleteMatchesWhereWinner(pla);         
+                    int rowsAffected = pla.DeletePlayer();     
 
-                    int rowsAffected = pla.DeletePlayer();
                     if (rowsAffected == 1)
                     {
                         MessageBox.Show("Player deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
