@@ -66,12 +66,27 @@ namespace badmintonDB.Domain
         {
             return _seDAO.ReadAllSeasonYears();
         }
+        public List<Edition> ReadAllEditions()
+        {
+            return _seDAO.ReadAllEdition();
+        }
+        
+        public List<Match> ReadAllMatches()
+        {
+            return _seDAO.ReadAllMatches();
+        }
+        public List<string[]> GetRawPlaysByMatchId(int matchId)
+        {
+            return _seDAO.GetRawPlaysByMatchId(matchId);
+        }
+
 
         public int DeleteSeasonData()
         {
             int deletedEditions = _seDAO.DeleteEditionsBySeason(_idSeason);
             int deletedMatches = _seDAO.DeleteMatchesBySeason(_idSeason);
-            return deletedEditions + deletedMatches;
+            int deletedPlays = _seDAO.DeletePlaysBySeason(_idSeason);
+            return deletedEditions + deletedMatches+deletedPlays;
         }
 
         public void GenerateSeason(int year, List<Tournament> tournaments)
@@ -103,7 +118,13 @@ namespace badmintonDB.Domain
             foreach (var edition in _editions)
             {
                 List<Player> shuffled = new List<Player>(players);
-                shuffled.Sort((a, b) => rnd.Next(-1, 2));
+                for (int i = shuffled.Count - 1; i > 0; i--)
+                {
+                    int j = rnd.Next(i + 1);
+                    Player temp = shuffled[i];
+                    shuffled[i] = shuffled[j];
+                    shuffled[j] = temp;
+                }
                 List<Player> tournamentPlayers = shuffled.Take(8).ToList();
 
                 List<Player> semifinalPlayers = new List<Player>();

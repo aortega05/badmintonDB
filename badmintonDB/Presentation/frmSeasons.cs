@@ -21,6 +21,8 @@ namespace badmintonDB.Presentation
             try
             {
                 tour = new Tournament();
+                Season season = new Season();
+
                 List<Tournament> list_tou = tour.ReadAllTournaments();
 
                 listAllTournaments.DisplayMember = "TournamentName";
@@ -38,8 +40,8 @@ namespace badmintonDB.Presentation
                 upDownNumTournaments.Maximum = 7;
                 upDownNumTournaments.Value = 4;
 
-                SeasonDAO dao = new SeasonDAO();
-                List<int> seasons = dao.ReadAllSeasonYears();
+               
+                List<int> seasons = season.ReadAllSeasonYears();
 
                 foreach (int year in seasons)
                 {
@@ -69,7 +71,7 @@ namespace badmintonDB.Presentation
                 lstSeasonTournaments.Items.Clear();
 
                 Season season = new Season();
-                List<Edition> allEditions = season.ReadEditionsByTournament();
+                List<Edition> allEditions = season.ReadAllEditions();
 
                 lstSeasonTournaments.DisplayMember = "TournamentName";
 
@@ -93,7 +95,7 @@ namespace badmintonDB.Presentation
 
         private void numericUpDown1_ValueChanged(object sender, EventArgs e)
         {
-            // Lógica para cambio de año
+            
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -102,10 +104,11 @@ namespace badmintonDB.Presentation
 
         private void button1_Click(object sender, EventArgs e)
         {
+            int year;
+            Season season;
             try
             {
-                int year;
-                Season season;
+                
                 SeasonDAO dao;
 
                 if (checkBoxRandom.Checked)
@@ -142,7 +145,7 @@ namespace badmintonDB.Presentation
                         }
                     }
 
-                    List<Player> playersx = new List<Player>(); // We obtain the list of players
+                    
 
                     season = new Season(year);
                     season.GenerateSeason(year, selectedTournamentsx);
@@ -296,15 +299,15 @@ namespace badmintonDB.Presentation
                 int selectedSeasonYear = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
                 Tournament selectedTournament = (Tournament)lstSeasonTournaments.SelectedItem;
 
-                SeasonDAO dao = new SeasonDAO();
-                List<Match> allMatches = dao.ReadAllMatches();
+                Season season = new Season();
+                List<Match> allMatches = season.ReadAllMatches();
 
                 foreach (var match in allMatches)
                 {
                     if (match.seasonMatch.IdSeason == selectedSeasonYear &&
                         match.tournamentMatch.IdTournament == selectedTournament.IdTournament)
                     {
-                        List<string[]> plays = DBBroker.GetInstance().Read("SELECT * FROM Plays WHERE idMatch = " + match.idMatch + ";");
+                        List<string[]> plays = season.GetRawPlaysByMatchId(match.idMatch);
 
                         if (plays.Count < 2) continue;
 
@@ -423,16 +426,10 @@ namespace badmintonDB.Presentation
 
                 if (result == DialogResult.Yes)
                 {
-                    SeasonDAO dao = new SeasonDAO();
+                    Season season = new Season();
 
-                    //first deleting plays
-                    dao.DeletePlaysBySeason(seasonId);
+                    season.DeleteSeasonData();
 
-                    // then deleting matches
-                    dao.DeleteMatchesBySeason(seasonId);
-
-                    // then deleting editions
-                    dao.DeleteEditionsBySeason(seasonId);
 
                     lstSeasons.Items.Remove(lstSeasons.SelectedItem);
                     MessageBox.Show("Season removed successfully.");
