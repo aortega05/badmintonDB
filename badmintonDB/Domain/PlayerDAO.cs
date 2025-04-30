@@ -26,8 +26,7 @@ namespace badmintonDB.Domain
                 p.PlayerBirthDate = Convert.ToDateTime(row[2]);
 
                 p.PlayerCountry = new Country(row[3]);
-                p.PlayerCountry.ReadCountryById(); // In this line there is a consult but the objerct is not updated
-                //p.PlayerCountry.ReadCountryById(p.PlayerCountry);  This is the correct way to do it
+                p.PlayerCountry.ReadCountryById();
                 result.Add(p);    
             }
             return result;
@@ -47,8 +46,7 @@ namespace badmintonDB.Domain
                 p.PlayerName = row[1];
                     p.PlayerBirthDate = Convert.ToDateTime(row[2]);
                     p.PlayerCountry = new Country(row[3]);
-                    p.PlayerCountry.ReadCountryById();// In this line there is a consult but the objerct is not updated
-                                                      //p.PlayerCountry.ReadCountryById(p.PlayerCountry);  This is the correct way to do it
+                    p.PlayerCountry.ReadCountryById();
 
                    
 
@@ -76,8 +74,7 @@ namespace badmintonDB.Domain
                     p.IdPlayer = Convert.ToInt32(row[0]);
                     p.PlayerBirthDate = Convert.ToDateTime(row[2]);
                     p.PlayerCountry = new Country(row[3]);
-                    p.PlayerCountry.ReadCountryById();// In this line there is a consult but the objerct is not updated
-                 //p.PlayerCountry.ReadCountryById(p.PlayerCountry);  This is the correct way to do it
+                    p.PlayerCountry.ReadCountryById();
                     
                 
             }

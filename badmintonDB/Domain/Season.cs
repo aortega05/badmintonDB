@@ -188,5 +188,28 @@ namespace badmintonDB.Domain
 
             return winner;
         }
+
+        public List<Match> ReadMatchesByPlayer(Player player)
+        {
+            return this._seDAO.ReadMatchesByPlayerAndSeason(player, this._idSeason);
+        }
+
+        public Player GetOpponentInMatch(int matchId, int playerId)
+        {
+            return this._seDAO.GetOpponent(matchId, playerId);
+        }
+
+
+        public List<Edition> ReadEditionsByTournament(Tournament t)
+        {
+            return _seDAO.ReadEditionsByTournamentId(t.IdTournament);
+        }
+
+        public Player GetFinalWinnerOptimized(Tournament tournament)
+        {
+            return _seDAO.GetFinalWinner(this._idSeason, tournament.IdTournament);
+        }
+
+
     }
 }

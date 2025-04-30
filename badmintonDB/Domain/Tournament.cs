@@ -61,12 +61,12 @@ namespace badmintonDB.Domain
             return this._touDAO.ReadAll();
         }
 
-        public void ReadTournamentById(int id) //es necesario introducirle el id al metodo para leerlo? 
+        public void ReadTournamentById(int id)  
         {
             this._touDAO.ReadById(this);
         }
 
-        public void ReadTournamentByName(string name) //es necesario introducirle el mombre al metodo para leerlo?
+        public void ReadTournamentByName(string name) 
         {
             this._touDAO.ReadByName(this);
         }
@@ -88,9 +88,9 @@ namespace badmintonDB.Domain
 
         public List<Edition> ReadEditionsPlayedByPlayer(Player player)
         {
-            TournamentDAO dao = new TournamentDAO();
-            return dao.ReadEditionsByPlayer(this, player);
-            //using "this" as parameter we are introducing the instance of the tournament
+            
+            return this._touDAO.ReadEditionsByPlayer(this, player);
+            
         }
 
     }

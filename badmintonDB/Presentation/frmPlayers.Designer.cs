@@ -194,7 +194,7 @@
             lstPlayerTournaments.FormattingEnabled = true;
             lstPlayerTournaments.ItemHeight = 25;
             lstPlayerTournaments.Location = new Point(479, 472);
-            lstPlayerTournaments.Margin = new Padding(4, 4, 4, 4);
+            lstPlayerTournaments.Margin = new Padding(4);
             lstPlayerTournaments.Name = "lstPlayerTournaments";
             lstPlayerTournaments.Size = new Size(238, 354);
             lstPlayerTournaments.TabIndex = 18;
@@ -205,7 +205,7 @@
             lstPlayerEditions.FormattingEnabled = true;
             lstPlayerEditions.ItemHeight = 25;
             lstPlayerEditions.Location = new Point(760, 472);
-            lstPlayerEditions.Margin = new Padding(4, 4, 4, 4);
+            lstPlayerEditions.Margin = new Padding(4);
             lstPlayerEditions.Name = "lstPlayerEditions";
             lstPlayerEditions.Size = new Size(238, 354);
             lstPlayerEditions.TabIndex = 19;
@@ -214,7 +214,7 @@
             // btnShowResults
             // 
             btnShowResults.Location = new Point(1041, 652);
-            btnShowResults.Margin = new Padding(4, 4, 4, 4);
+            btnShowResults.Margin = new Padding(4);
             btnShowResults.Name = "btnShowResults";
             btnShowResults.Size = new Size(151, 36);
             btnShowResults.TabIndex = 20;
@@ -256,13 +256,14 @@
             // 
             // comboBox1
             // 
-            comboBox1.FormattingEnabled = true;
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox1.FormattingEnabled = true;
             comboBox1.Location = new Point(1022, 582);
-            comboBox1.Margin = new Padding(4, 4, 4, 4);
+            comboBox1.Margin = new Padding(4);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(188, 33);
             comboBox1.TabIndex = 24;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged_1;
             // 
             // frmPlayers
             // 

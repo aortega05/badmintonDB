@@ -72,10 +72,10 @@ namespace badmintonDB.Domain
             }
         }
 
-        public List<Edition> ReadAllEdition()
+        public List<Edition> ReadEditionsByTournamentId(int tournamentId)
         {
             List<Edition> result = new List<Edition>();
-            string sql = "SELECT * FROM Editions ORDER BY season, orderInSeason;";
+            string sql = "SELECT * FROM Editions WHERE tournament = " + tournamentId + " ORDER BY season;";
             List<string[]> table = DBBroker.GetInstance().Read(sql);
 
             foreach (string[] row in table)
@@ -88,11 +88,13 @@ namespace badmintonDB.Domain
                 e.TournamentEdition = t;
 
                 e.OrderInSeason = Convert.ToInt32(row[2]);
+
                 result.Add(e);
             }
 
             return result;
         }
+
 
         public int InsertMatch(Match m)
         {
@@ -209,7 +211,9 @@ namespace badmintonDB.Domain
                 m.tournamentMatch.ReadTournamentById(m.tournamentMatch.IdTournament);
 
                 Player winner = new Player(Convert.ToInt32(row[3]));
+               
                 winner.ReadPlayerById(winner.IdPlayer);
+
                 m.winner = winner;
 
                 m.round = Convert.ToChar(row[4]);
@@ -275,6 +279,27 @@ namespace badmintonDB.Domain
             return result;
         }
 
+        public Player GetFinalWinner(int seasonId, int tournamentId)
+        {
+            string sql = "SELECT m.winner " +
+                         "FROM Matches m " +
+                         "WHERE m.season = " + seasonId +
+                         " AND m.tournament = " + tournamentId +
+                         " AND m.round = 'F' " +
+                         "LIMIT 1;";
+
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            if (table.Count > 0)
+            {
+                int winnerId = Convert.ToInt32(table[0][0]);
+                Player winner = new Player(winnerId);
+                winner.ReadPlayerById(winnerId);  // cargar datos completos
+                return winner;
+            }
+
+            return null;
+        }
 
 
 

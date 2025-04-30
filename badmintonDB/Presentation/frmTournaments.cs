@@ -25,14 +25,32 @@ namespace badmintonDB.Presentation
         {
             tour = new Tournament();
             cou = new Country();
-            List<Tournament> list_tour = tour.ReadAllTournaments();
+            List<Tournament> list_tour;
+            List<Country> list_cou;
+            try {
+                list_tour = tour.ReadAllTournaments();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
 
             foreach (Tournament tAux in list_tour)
             {
                 lstTournaments.Items.Add(tAux.TournamentName);
             }
 
-            List<Country> list_cou = cou.ReadAllCountries();
+            try
+            {
+                list_cou = cou.ReadAllCountries();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
 
             foreach (Country cAux in list_cou)
             {
@@ -75,7 +93,7 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            //txtTourId.Text = tour.IdTournament.ToString();
+            
             txtTourName.Text = tour.TournamentName;
             txtTourCity.Text = tour.TournamentCity;
             cbxTourCountry.Text = tour.TournamentCountry.countryName;
@@ -84,15 +102,24 @@ namespace badmintonDB.Presentation
             lstEditions.Items.Clear();
             label3.Text = "";
 
-            SeasonDAO dao = new SeasonDAO();
-            List<Edition> allEditions = dao.ReadAllEdition();
+            Season season = new Season(); 
+            List<Edition> editions;
 
-            foreach (Edition ed in allEditions)
+            try
             {
-                if (ed.TournamentEdition.TournamentName == lstTournaments.SelectedItem.ToString())
-                {
-                    lstEditions.Items.Add(ed.SeasonEdition.IdSeason.ToString()); // usamos el año
-                }
+                editions = season.ReadEditionsByTournament(tour); 
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            foreach (Edition ed in editions)
+            {
+               
+                    lstEditions.Items.Add(ed.SeasonEdition.IdSeason.ToString()); 
+                
             }
         }
 
@@ -239,6 +266,7 @@ namespace badmintonDB.Presentation
 
                 updateTournament.Enabled = false;
                 deleteTournament.Enabled = false;
+                lstEditions.Items.Clear();
             }
         }
 
@@ -344,11 +372,21 @@ namespace badmintonDB.Presentation
         {
             if (cbxTourCountry.Items.Count > 0)
             {
-                return; // Evita duplicaciones innecesarias
+                return; 
             }
 
             Country c = new Country();
-            List<Country> list_cou = c.ReadAllCountries();
+            List<Country> list_cou;
+
+            try
+            {
+                list_cou = c.ReadAllCountries();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
 
             foreach (Country cAux in list_cou)
             {
@@ -363,36 +401,41 @@ namespace badmintonDB.Presentation
 
         private void Editions_SelectedIndexChanged(object sender, EventArgs e)
         {
-
             if (lstEditions.SelectedItem == null || lstTournaments.SelectedItem == null)
                 return;
 
+            
             Season selectedSeasonObj = new Season();
             selectedSeasonObj.IdSeason = Convert.ToInt32(lstEditions.SelectedItem.ToString());
 
             Tournament selectedTournament = new Tournament();
             selectedTournament.TournamentName = lstTournaments.SelectedItem.ToString();
-            selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
 
-            SeasonDAO dao = new SeasonDAO();
-            List<Match> allMatches = dao.ReadAllMatches();
-
-            Player winner = null;
-
-            foreach (Match match in allMatches)
+            try
             {
-                if (match.seasonMatch.IdSeason == selectedSeasonObj.IdSeason &&
-                    match.tournamentMatch.IdTournament == selectedTournament.IdTournament &&
-                    match.round == 'F')
-                {
-                    winner = match.winner;
-                    break;
-                }
+                selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
             }
 
+            
+            Player winner;
+            try
+            {
+                winner = selectedSeasonObj.GetFinalWinnerOptimized(selectedTournament);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            
             if (winner != null)
             {
-                winner.ReadPlayerById(winner.IdPlayer);
                 label3.Text = " " + winner.PlayerName;
             }
             else
@@ -420,7 +463,16 @@ namespace badmintonDB.Presentation
 
             Tournament selectedTournament = new Tournament();
             selectedTournament.TournamentName = lstTournaments.SelectedItem.ToString();
-            selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
+            try
+            {
+                selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+           
 
             frmEditionMatches frm = new frmEditionMatches(selectedSeasonId, selectedTournament.IdTournament);
             frm.ShowDialog();

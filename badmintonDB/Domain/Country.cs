@@ -87,7 +87,7 @@ namespace badmintonDB.Domain
 
             // Verifies if the code already exists
             bool exists = false;
-            foreach (var country in allCountries)
+            foreach (Country country in allCountries)
             {
                 if (country.idCountry == newCode)
                 {

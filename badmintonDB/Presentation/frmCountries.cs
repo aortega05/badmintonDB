@@ -23,7 +23,17 @@ namespace badmintonDB.Presentation
         {
             deleteCountry.Enabled = false;
             cou = new Country();
-            List<Country> list_cou = cou.ReadAllCountries();
+            List<Country> list_cou;
+            try
+            {
+                list_cou = cou.ReadAllCountries();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+              
 
             foreach (Country cAux in list_cou)
             {
@@ -35,12 +45,14 @@ namespace badmintonDB.Presentation
         private void lstCountries_SelectedIndexChanged(object sender, EventArgs e)
         {
             deleteCountry.Enabled = true;
+            updateCountry.Enabled = true;
+
             if (lstCountries.SelectedItem == null)
             {
                 return;
             }
 
-            updateCountry.Enabled = true;
+            
 
             cou = new Country();
             cou.countryName = lstCountries.SelectedItem.ToString();
@@ -53,6 +65,7 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
+
             txtCouId.Text = cou.idCountry;
             txtCouName.Text = cou.countryName;
         }

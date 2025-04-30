@@ -68,8 +68,8 @@ namespace badmintonDB.Presentation
 
                 lstSeasonTournaments.Items.Clear();
 
-                SeasonDAO dao = new SeasonDAO();
-                List<Edition> allEditions = dao.ReadAllEdition();
+                Season season = new Season();
+                List<Edition> allEditions = season.ReadEditionsByTournament();
 
                 lstSeasonTournaments.DisplayMember = "TournamentName";
 

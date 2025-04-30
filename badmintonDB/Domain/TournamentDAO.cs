@@ -28,8 +28,7 @@ namespace badmintonDB.Domain
                 t.TournamentName = row[1];
                 t.TournamentCity = row[2];
                 t.TournamentCountry = new Country(row[3]);
-                t.TournamentCountry.ReadCountryById(); // In this line there is a consult but the objerct is not updated
-                //t.TournamentCountry.ReadCountryById(t.TournamentCountry);  This is the correct way to do it
+                t.TournamentCountry.ReadCountryById(); 
                 result.Add(t);
             }
             return result;
@@ -47,8 +46,7 @@ namespace badmintonDB.Domain
                 t.TournamentName = row[1];
                 t.TournamentCity = row[2];
                 t.TournamentCountry = new Country(row[3]);
-                t.TournamentCountry.ReadCountryById();// In this line there is a consult but the objerct is not updated
-                //t.TournamentCountry.ReadCountryById(t.TournamentCountry);  This is the correct way to do it
+                t.TournamentCountry.ReadCountryById();
             }
             else // if the id is not found
             {
@@ -71,9 +69,7 @@ namespace badmintonDB.Domain
                 t.IdTournament = Convert.ToInt32(row[0]);
                 t.TournamentCity = row[2];
                 t.TournamentCountry = new Country(row[3]);
-                t.TournamentCountry.ReadCountryById(); // In this line there is a consult but the objerct is not updated
-                                                       //t.TournamentCountry.ReadCountryById(t.TournamentCountry);  This is the correct way to do it
-
+                t.TournamentCountry.ReadCountryById(); 
             }
             else
             {

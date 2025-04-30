@@ -15,6 +15,7 @@ namespace badmintonDB.Domain
         private Tournament _tournamentMatch;
         private Player _winner;
         private char _round;
+        private SeasonDAO _seDAO;
 
 
         public int idMatch
@@ -49,6 +50,7 @@ namespace badmintonDB.Domain
             this._tournamentMatch = new Tournament();
             this._winner = new Player();
             this._round = '\0';
+            this._seDAO = new SeasonDAO();
         }
 
         public Match(int id, Season season, Tournament tournament, Player winner, char round)
@@ -58,6 +60,7 @@ namespace badmintonDB.Domain
             this._tournamentMatch = new Tournament();
             this._winner = new Player();
             this._round = round;
+            this._seDAO = new SeasonDAO();
         }
 
         public Match(int id)
@@ -67,7 +70,12 @@ namespace badmintonDB.Domain
             this._tournamentMatch = new Tournament();
             this._winner = new Player();
             this._round = '\0';
+            this._seDAO = new SeasonDAO();
         }
+
+       
+
+
 
     }
 
