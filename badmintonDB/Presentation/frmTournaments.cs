@@ -93,12 +93,13 @@ namespace badmintonDB.Presentation
             lstEditions.Items.Clear();
             label3.Text = "";
 
-            Season season = new Season(); 
+            
+            Edition edi = new Edition();
             List<Edition> editions;
 
             try
             {
-                editions = season.ReadEditionsByTournament(tour); 
+                editions = edi.ReadEditionsByTournament(tour); 
             }
             catch (Exception ex)
             {

@@ -283,5 +283,27 @@ namespace badmintonDB.Domain
 
             return null;
         }
+
+        public List<Match> ReadMatchesBySeason(int seasonId)
+        {
+            List<Match> result = new List<Match>();
+            string sql = "SELECT * FROM Matches WHERE season = " + seasonId + " ORDER BY idMatch;";
+            List<string[]> table = DBBroker.GetInstance().Read(sql);
+
+            foreach (string[] row in table)
+            {
+                Match m = new Match(Convert.ToInt32(row[0]));
+
+                m.seasonMatch = new Season(Convert.ToInt32(row[1]));
+                m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
+                m.winner = new Player(Convert.ToInt32(row[3]));
+                m.round = Convert.ToChar(row[4]);
+
+                result.Add(m);
+            }
+
+            return result;
+        }
+
     }
 }

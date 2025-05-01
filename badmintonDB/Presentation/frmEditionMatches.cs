@@ -17,8 +17,9 @@ namespace badmintonDB.Presentation
 
         private void frmEditionMatches_Load(object sender, EventArgs e)
         {
-            Season season = new Season();
-            List<Match> allMatches = season.ReadAllMatches();
+           
+            Match mat = new Match();
+            List<Match> allMatches = mat.ReadAllMatches();
 
             lstQuarterfinals.Items.Clear();
             lstSemifinals.Items.Clear();
@@ -30,7 +31,7 @@ namespace badmintonDB.Presentation
                 if (match.seasonMatch.IdSeason == seasonId &&
                     match.tournamentMatch.IdTournament == tournamentId)
                 {
-                    List<string[]> plays = season.GetRawPlaysByMatchId(match.idMatch);
+                    List<string[]> plays = match.GetRawPlaysByMatchId();
 
                     if (plays.Count < 2) continue;
 

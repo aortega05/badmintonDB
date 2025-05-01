@@ -26,7 +26,8 @@ namespace badmintonDB.Presentation
             try
             {
                 Season season = new Season(selectedSeason);
-                List<Match> matches = season.ReadAllMatchesFilter();
+                Match mat = new Match();
+                List<Match> matches = season.ReadAllMatchesFilterBySeason();
                 List<Player> allPlayers = new Player().ReadAllPlayers();
 
                
@@ -66,7 +67,7 @@ namespace badmintonDB.Presentation
                         for (int i = 0; i < tournamentMatches.Count; i++)
                         {
                             Match m = tournamentMatches[i];
-                            List<Player> participants = season.GetPlayersByMatch(m.idMatch);
+                            List<Player> participants = mat.GetPlayersByMatch(m.idMatch);
                             bool participated = false;
 
                             for (int j = 0; j < participants.Count; j++)

@@ -1,4 +1,5 @@
 ﻿using badmintonDB.Domain;
+using System.Collections.Generic;
 
 namespace badmintonDB.Presentation
 {
@@ -500,8 +501,17 @@ namespace badmintonDB.Presentation
             int selectedSeasonId = int.Parse(lstPlayerEditions.SelectedItem.ToString());
 
             Season selectedSeason = new Season(selectedSeasonId);
+            Match mat = new Match();
+            List<Match> seasonMatches;
+            try {
+                seasonMatches = mat.ReadMatchesByPlayer(selectedPlayer, selectedSeasonId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
 
-            List<Match> seasonMatches = selectedSeason.ReadMatchesByPlayer(selectedPlayer);
 
             Player opponent = new Player();
 
@@ -512,7 +522,7 @@ namespace badmintonDB.Presentation
                     bool isWinner = match.winner.IdPlayer == selectedPlayer.IdPlayer;
 
                     try {
-                         opponent = selectedSeason.GetOpponentInMatch(match.idMatch, selectedPlayer.IdPlayer);
+                         opponent = mat.GetOpponentInMatch(match.idMatch, selectedPlayer.IdPlayer);
                     }
                     catch (Exception ex)
                     {

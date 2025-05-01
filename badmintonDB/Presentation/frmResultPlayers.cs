@@ -17,11 +17,12 @@ namespace badmintonDB.Presentation
         private void frmResultPlayers_Load(object sender, EventArgs e)
         {
             Season season = new Season(_seasonId);
+            Match mat = new Match();
             List<Match> playerMatches;
 
             try
             {
-                playerMatches = season.ReadMatchesByPlayer(_player);
+                playerMatches = mat.ReadMatchesByPlayer(_player,_seasonId);
             }
             catch (Exception ex)
             {
@@ -63,7 +64,7 @@ namespace badmintonDB.Presentation
                 Player rival;
                 try
                 {
-                    rival = season.GetOpponentInMatch(match.idMatch, _player.IdPlayer);
+                    rival = mat.GetOpponentInMatch(match.idMatch, _player.IdPlayer);
                 }
                 catch (Exception ex)
                 {

@@ -65,8 +65,8 @@ namespace badmintonDB.Presentation
 
                 lstSeasonTournaments.Items.Clear();
 
-                Season season = new Season();
-                List<Edition> allEditions = season.ReadAllEditions();
+                Edition edi = new Edition();
+                List<Edition> allEditions = edi.ReadAllEditions();
 
                 lstSeasonTournaments.DisplayMember = "TournamentName";
 
@@ -295,15 +295,16 @@ namespace badmintonDB.Presentation
                 int selectedSeasonYear = Convert.ToInt32(lstSeasons.SelectedItem.ToString());
                 Tournament selectedTournament = (Tournament)lstSeasonTournaments.SelectedItem;
 
-                Season season = new Season();
-                List<Match> allMatches = season.ReadAllMatches();
+                
+                Match mat = new Match();
+                List<Match> allMatches = mat.ReadAllMatches();
 
                 foreach (var match in allMatches)
                 {
                     if (match.seasonMatch.IdSeason == selectedSeasonYear &&
                         match.tournamentMatch.IdTournament == selectedTournament.IdTournament)
                     {
-                        List<string[]> plays = season.GetRawPlaysByMatchId(match.idMatch);
+                        List<string[]> plays = match.GetRawPlaysByMatchId();
 
                         if (plays.Count < 2) continue;
 
