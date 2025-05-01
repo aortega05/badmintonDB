@@ -21,7 +21,7 @@ namespace badmintonDB.Domain
                 m.seasonMatch = new Season(Convert.ToInt32(row[1]));
                 m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
                 Player winner = new Player(Convert.ToInt32(row[3]));
-                winner.ReadPlayerById(winner.IdPlayer);  // Ahora sí, cargamos los datos del ganador
+                winner.ReadPlayerById(winner.IdPlayer);  
                 m.winner = winner;
 
                 m.round = Convert.ToChar(row[4]);
@@ -276,38 +276,7 @@ namespace badmintonDB.Domain
         }
 
 
-        public List<(Player player, int points, int finalsPlayed, int tournamentsWon)> GetRankingBySeason(int seasonId)
-        {
-            List<(Player, int, int, int)> result = new List<(Player, int, int, int)>();
-
-            string sql = "SELECT pl.idPlayer, pl.plaName, pl.plaBirthDate, pl.plaCountry, " +
-                         "SUM(p.set1 + p.set2 + IFNULL(p.set3, 0)) AS TotalPoints, " +
-                         "SUM(m.round = 'F') AS FinalsPlayed, " +
-                         "SUM(m.round = 'F' AND m.winner = pl.idPlayer) AS TournamentsWon " +
-                         "FROM plays p, matches m, players pl " +
-                         "WHERE p.player = pl.idPlayer AND p.idMatch = m.idMatch AND m.season = " + seasonId + " " +
-                         "GROUP BY pl.idPlayer, pl.plaName, pl.plaBirthDate, pl.plaCountry " +
-                         "ORDER BY TotalPoints DESC, TournamentsWon DESC, pl.plaName ASC;";
-
-            List<string[]> table = DBBroker.GetInstance().Read(sql);
-
-            foreach (var row in table)
-            {
-                Player player = new Player(Convert.ToInt32(row[0]));
-                player.PlayerName = row[1];
-                player.PlayerBirthDate = Convert.ToDateTime(row[2]);
-                player.PlayerCountry = new Country(row[3]);
-                player.PlayerCountry.ReadCountryById();
-
-                int points = Convert.ToInt32(row[4]);
-                int finalsPlayed = Convert.ToInt32(row[5]);
-                int tournamentsWon = Convert.ToInt32(row[6]);
-
-                result.Add((player, points, finalsPlayed, tournamentsWon));
-            }
-
-            return result;
-        }
+        
 
         public Player GetFinalWinner(int seasonId, int tournamentId)
         {

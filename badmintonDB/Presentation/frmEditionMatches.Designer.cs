@@ -140,6 +140,7 @@
             Controls.Add(label1);
             Name = "frmEditionMatches";
             Text = "frmEditionMatches";
+            Load += frmEditionMatches_Load_1;
             ResumeLayout(false);
             PerformLayout();
         }

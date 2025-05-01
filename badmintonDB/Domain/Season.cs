@@ -232,5 +232,25 @@ namespace badmintonDB.Domain
         }
 
 
+        public List<Player> GetPlayersByMatch(int matchId)
+        {
+            return _seDAO.ReadPlayersByMatch(matchId);
+        }
+
+        public List<Match> ReadAllMatchesFilter()
+        {
+            List<Match> all = _seDAO.ReadAllMatches();
+            List<Match> result = new List<Match>();
+            foreach (Match m in all)
+            {
+                if (m.seasonMatch.IdSeason == _idSeason)
+                {
+                    result.Add(m);
+                }
+            }
+            return result;
+        }
+
+
     }
 }

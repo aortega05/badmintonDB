@@ -20,49 +20,97 @@ namespace badmintonDB.Presentation
 
         private void frmResultPlayers_Load(object sender, EventArgs e)
         {
-            SeasonDAO dao = new SeasonDAO();
+            Season season = new Season(_seasonId);
+            List<Match> playerMatches;
 
-            List<Match> playerMatches = dao.ReadMatchesByPlayerAndSeason(_player, _seasonId);
+            try
+            {
+                playerMatches = season.ReadMatchesByPlayer(_player);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading matches: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            HashSet<int> tournamentsHandled = new HashSet<int>();
+            
+            List<Match> bestMatches = new List<Match>();
 
             foreach (Match match in playerMatches)
             {
-                if (!tournamentsHandled.Contains(match.tournamentMatch.IdTournament))
+                bool exists = false;
+
+                for (int i = 0; i < bestMatches.Count; i++)
                 {
-                    tournamentsHandled.Add(match.tournamentMatch.IdTournament);
+                    Match existing = bestMatches[i];
 
-                    Player rival = dao.GetOpponent(match.idMatch, _player.IdPlayer);
+                    if (existing.tournamentMatch.IdTournament == match.tournamentMatch.IdTournament)
+                    {
+                        if (CompareRounds(match.round, existing.round) > 0)
+                        {
+                            bestMatches[i] = match; 
+                        }
+                        exists = true;
+                        break;
+                    }
+                }
 
-                    string result = (match.winner.IdPlayer == _player.IdPlayer && match.round == 'F') ? "Won" : "Lost";
-                    string round = GetRoundName(match.round);
-
-                    dataGridView1.Rows.Add(
-                        match.tournamentMatch.TournamentName,
-                        result,
-                        round,
-                        rival?.PlayerName ?? "Unknown"
-                    );
+                if (!exists)
+                {
+                    bestMatches.Add(match);
                 }
             }
+
+            
+            foreach (Match match in bestMatches)
+            {
+                Player rival;
+                try
+                {
+                    rival = season.GetOpponentInMatch(match.idMatch, _player.IdPlayer);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error loading rival: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    continue;
+                }
+
+                string result = (match.winner.IdPlayer == _player.IdPlayer && match.round == 'F') ? "Won" : "Lost";
+                string round = GetRoundName(match.round);
+
+                dataGridView1.Rows.Add(
+                    match.tournamentMatch.TournamentName,
+                    result,
+                    round,
+                    rival != null ? rival.PlayerName : "Unknown"
+                );
+            }
+        }
+
+        private int CompareRounds(char r1, char r2)
+        {
+            return GetRoundValue(r1) - GetRoundValue(r2);
+        }
+
+        private int GetRoundValue(char r)
+        {
+            if (r == 'Q') return 1;
+            if (r == 'S') return 2;
+            if (r == 'F') return 3;
+            return 0;
         }
 
         private string GetRoundName(char round)
         {
-            if (round == 'Q')
+            switch (round)
             {
-                return "Quarterfinal";
-
-            }
-            else if (round == 'S')
-            {
-                return "Semifinals";
-            }
-            else
-            {
-                return "Final";
+                case 'Q': return "Quarterfinal";
+                case 'S': return "Semifinals";
+                case 'F': return "Final";
+                default: return "Unknown";
             }
         }
+
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {

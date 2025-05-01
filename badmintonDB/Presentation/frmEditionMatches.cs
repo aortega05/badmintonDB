@@ -22,8 +22,8 @@ namespace badmintonDB.Presentation
 
         private void frmEditionMatches_Load(object sender, EventArgs e)
         {
-            SeasonDAO dao = new SeasonDAO();
-            List<Match> allMatches = dao.ReadAllMatches();
+            Season season = new Season();
+            List<Match> allMatches = season.ReadAllMatches();
 
             lstQuarterfinals.Items.Clear();
             lstSemifinals.Items.Clear();
@@ -35,15 +35,24 @@ namespace badmintonDB.Presentation
                 if (match.seasonMatch.IdSeason == seasonId &&
                     match.tournamentMatch.IdTournament == tournamentId)
                 {
-                    List<string[]> plays = DBBroker.GetInstance().Read(
-                        "SELECT * FROM Plays WHERE idMatch = " + match.idMatch + ";");
+                    List<string[]> plays = season.GetRawPlaysByMatchId(match.idMatch);
 
                     if (plays.Count < 2) continue;
 
                     Player p1 = new Player(Convert.ToInt32(plays[0][0]));
                     Player p2 = new Player(Convert.ToInt32(plays[1][0]));
-                    p1.ReadPlayerById(p1.IdPlayer);
-                    p2.ReadPlayerById(p2.IdPlayer);
+                    try
+                    {
+                        p1.ReadPlayerById(p1.IdPlayer);
+                        p2.ReadPlayerById(p2.IdPlayer);
+
+                    }
+                    catch (FormatException ex)
+                    {
+                        MessageBox.Show($"Error reading player by ID: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        continue;
+                    }
+                    
 
                     string set1 = $"{plays[0][2]}-{plays[1][2]}";
                     string set2 = $"{plays[0][3]}-{plays[1][3]}";
@@ -79,6 +88,11 @@ namespace badmintonDB.Presentation
         }
 
         private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void frmEditionMatches_Load_1(object sender, EventArgs e)
         {
 
         }
