@@ -1,7 +1,4 @@
 ﻿using badmintonDB.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace badmintonDB.Domain
 {
@@ -30,26 +27,19 @@ namespace badmintonDB.Domain
             }
             return result;
         }
-
         public int GetLastInsertedMatchId()
         {
-            List<Match> allMatches = ReadAllMatches();
+            string sql = "SELECT MAX(idMatch) FROM Matches;";
+            List<string[]> result = DBBroker.GetInstance().Read(sql);
 
-            if (allMatches.Count == 0)
-                return 0;
-
-            int maxId = allMatches[0].idMatch;
-
-            for (int i = 1; i < allMatches.Count; i++)
+            if (result.Count > 0 && result[0][0] != "")
             {
-                if (allMatches[i].idMatch > maxId)
-                {
-                    maxId = allMatches[i].idMatch;
-                }
+                return Convert.ToInt32(result[0][0]);
             }
 
-            return maxId;
+            return 0;
         }
+
         public void ReadMatchById(Match m)
         {
             string sql = "SELECT * FROM Matches WHERE idMatch = " + m.idMatch + ";";
@@ -254,8 +244,6 @@ namespace badmintonDB.Domain
             return result;
         }
 
-
-
         public Player GetOpponent(int matchId, int playerId)
         {
             string sql = "SELECT player FROM  Plays " +
@@ -274,10 +262,6 @@ namespace badmintonDB.Domain
 
             return null; 
         }
-
-
-        
-
         public Player GetFinalWinner(int seasonId, int tournamentId)
         {
             string sql = "SELECT m.winner " +
@@ -299,9 +283,5 @@ namespace badmintonDB.Domain
 
             return null;
         }
-
-
-
-
     }
 }

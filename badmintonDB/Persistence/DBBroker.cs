@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MySql.Data;
-using System.Data;
+﻿using System.Data;
 using MySql.Data.MySqlClient;
 
 namespace badmintonDB.Persistence
@@ -17,7 +11,7 @@ namespace badmintonDB.Persistence
 
         private DBBroker()
         {
-            DBBroker._connectionString = "server=localhost;database=badminton;uid=root;pwd=1+martin+1;charset=utf8;";
+            DBBroker._connectionString = "server=localhost;database=badminton;uid=root;pwd=Escarabajo1.;charset=utf8;";
             DBBroker._connection = new MySqlConnection(DBBroker._connectionString);
         }
         public static DBBroker GetInstance()
