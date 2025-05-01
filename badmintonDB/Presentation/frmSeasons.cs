@@ -105,7 +105,7 @@ namespace badmintonDB.Presentation
             try
             {
                 
-                SeasonDAO dao;
+                
 
                 if (checkBoxRandom.Checked)
                 {
@@ -422,7 +422,7 @@ namespace badmintonDB.Presentation
 
                 if (result == DialogResult.Yes)
                 {
-                    Season season = new Season();
+                    Season season = new Season(seasonId);
 
                     season.DeleteSeasonData();
 

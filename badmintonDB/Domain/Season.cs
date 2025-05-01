@@ -78,9 +78,9 @@
 
         public int DeleteSeasonData()
         {
-            int deletedEditions = _seDAO.DeleteEditionsBySeason(_idSeason);
-            int deletedMatches = _seDAO.DeleteMatchesBySeason(_idSeason);
             int deletedPlays = _seDAO.DeletePlaysBySeason(_idSeason);
+            int deletedMatches = _seDAO.DeleteMatchesBySeason(_idSeason); 
+            int deletedEditions = _seDAO.DeleteEditionsBySeason(_idSeason);
             return deletedEditions + deletedMatches+deletedPlays;
         }
 
