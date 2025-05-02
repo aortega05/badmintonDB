@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
 using badmintonDB.Domain;
 
 namespace badmintonDB.Presentation
@@ -14,6 +6,7 @@ namespace badmintonDB.Presentation
     public partial class frmCountries : Form
     {
         Country cou;
+
         public frmCountries()
         {
             InitializeComponent();
@@ -24,22 +17,21 @@ namespace badmintonDB.Presentation
             deleteCountry.Enabled = false;
             cou = new Country();
             List<Country> list_cou;
+
             try
             {
-                list_cou = cou.ReadAllCountries();
+                list_cou = cou.ReadAllCountries(); // Load all countries from DB
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-              
 
             foreach (Country cAux in list_cou)
             {
-                lstCountries.Items.Add(cAux.countryName);
+                lstCountries.Items.Add(cAux.countryName); // Populate list with country names
             }
-
         }
 
         private void lstCountries_SelectedIndexChanged(object sender, EventArgs e)
@@ -52,13 +44,11 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            
-
             cou = new Country();
-            cou.countryName = lstCountries.SelectedItem.ToString();
+            cou.countryName = lstCountries.SelectedItem.ToString(); // Load selected country by name
             try
             {
-                cou.ReadCountryByName();
+                cou.ReadCountryByName(); // Fills in ID based on name
             }
             catch (Exception ex)
             {
@@ -84,7 +74,7 @@ namespace badmintonDB.Presentation
             cou.countryName = selectedCountryName;
             try
             {
-                cou.ReadCountryByName();
+                cou.ReadCountryByName(); // Retrieve country ID from name before deletion
             }
             catch (Exception ex)
             {
@@ -102,12 +92,12 @@ namespace badmintonDB.Presentation
             {
                 try
                 {
-                    int rowsAffected = cou.DeleteCountry();
+                    int rowsAffected = cou.DeleteCountry(); // Delete from DB
                     if (rowsAffected == 1)
                     {
                         MessageBox.Show("Country deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                        lstCountries.Items.Clear();
+                        lstCountries.Items.Clear(); // Refresh list
                         List<Country> list_cou = cou.ReadAllCountries();
                         foreach (Country cAux in list_cou)
                         {
@@ -133,12 +123,13 @@ namespace badmintonDB.Presentation
         {
             cou = new Country(txtCouId.Text);
             cou.countryName = txtCouName.Text;
+
             try
             {
-                cou.GenerateCountryCode();
+                cou.GenerateCountryCode(); // Generate unique code
                 if (cou.InsertCountry() == 1)
                 {
-                    lstCountries.Items.Add(cou.countryName);
+                    lstCountries.Items.Add(cou.countryName); // Add to list if successful
                     txtCouId.Text = "";
                     txtCouName.Text = "";
                 }
@@ -173,8 +164,6 @@ namespace badmintonDB.Presentation
 
             cou = new Country(txtCouId.Text);
             cou.countryName = txtCouName.Text;
-            
-            
 
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to update the country: " + lstCountries.SelectedItem.ToString() + "?",
@@ -186,12 +175,12 @@ namespace badmintonDB.Presentation
             {
                 try
                 {
-                    int rowsAffected = cou.UpdateCountry();
+                    int rowsAffected = cou.UpdateCountry(); // Update in DB
                     if (rowsAffected == 1)
                     {
                         MessageBox.Show("Country updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                        lstCountries.Items.Clear();
+                        lstCountries.Items.Clear(); // Reload updated list
                         List<Country> list_cou = cou.ReadAllCountries();
                         foreach (Country cAux in list_cou)
                         {
@@ -222,7 +211,7 @@ namespace badmintonDB.Presentation
 
             if (lstCountries.SelectedItem != null)
             {
-                lstCountries.ClearSelected();
+                lstCountries.ClearSelected(); // Deselect any selected item
             }
 
             updateCountry.Enabled = false;
@@ -234,19 +223,14 @@ namespace badmintonDB.Presentation
             deleteCountry.Enabled = false;
         }
 
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void txtCouName_TextChanged(object sender, EventArgs e)
         {
-
+         
         }
 
         private void txtCouId_TextChanged(object sender, EventArgs e)
         {
-
+            
         }
     }
 }

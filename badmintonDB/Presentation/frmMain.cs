@@ -4,38 +4,28 @@
     {
         public frmMain()
         {
-            InitializeComponent();
+            InitializeComponent(); // For constructing the form
         }
 
-        private void frmMain_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void manageCountries_Click(object sender, EventArgs e)
+        private void manageCountries_Click(object sender, EventArgs e) // Button for acceding the countries management
         {
             frmCountries frmC = new frmCountries();
             frmC.ShowDialog();
         }
 
-        private void managePlayers_Click(object sender, EventArgs e)
+        private void managePlayers_Click(object sender, EventArgs e) // For managing players
         {
             frmPlayers frmP = new frmPlayers();
             frmP.ShowDialog();
         }
 
-        private void manageTournaments_Click(object sender, EventArgs e)
+        private void manageTournaments_Click(object sender, EventArgs e) // For managing tournaments
         {
             frmTournaments frmT = new frmTournaments();
             frmT.ShowDialog();
         }
 
-        private void txtAction_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void manageSeasons_Click(object sender, EventArgs e)
+        private void manageSeasons_Click(object sender, EventArgs e) // For managing Seasons
         {
             frmSeasons frmS = new frmSeasons();
             frmS.ShowDialog();

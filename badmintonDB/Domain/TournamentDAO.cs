@@ -4,11 +4,9 @@ namespace badmintonDB.Domain
 {
     public class TournamentDAO
     {
-
         public TournamentDAO()
         {
-
-
+            // Empty constructor: used for instantiation from tournament class
         }
 
         public List<Tournament> ReadAll()
@@ -21,13 +19,12 @@ namespace badmintonDB.Domain
                 Tournament t = new Tournament(Convert.ToInt32(row[0]));
                 t.TournamentName = row[1];
                 t.TournamentCity = row[2];
-                t.TournamentCountry = new Country(row[3]);
-                t.TournamentCountry.ReadCountryById(); 
+                t.TournamentCountry = new Country(row[3]); // Assign country by ID
+                t.TournamentCountry.ReadCountryById(); // And then load full country info
                 result.Add(t);
             }
             return result;
         }
-
 
         public void ReadById(Tournament t)
         {
@@ -40,17 +37,16 @@ namespace badmintonDB.Domain
                 t.TournamentName = row[1];
                 t.TournamentCity = row[2];
                 t.TournamentCountry = new Country(row[3]);
-                t.TournamentCountry.ReadCountryById();
+                t.TournamentCountry.ReadCountryById(); // Load country details
             }
             else // if the id is not found
             {
                 // Handle the case where no results are found
-                t.TournamentName =null;
-                t.TournamentCity =null;
-                t.TournamentCountry =null;
+                t.TournamentName = null;
+                t.TournamentCity = null;
+                t.TournamentCountry = null;
             }
         }
-
 
         public void ReadByName(Tournament t)
         {
@@ -63,7 +59,7 @@ namespace badmintonDB.Domain
                 t.IdTournament = Convert.ToInt32(row[0]);
                 t.TournamentCity = row[2];
                 t.TournamentCountry = new Country(row[3]);
-                t.TournamentCountry.ReadCountryById(); 
+                t.TournamentCountry.ReadCountryById(); // Load country info
             }
             else
             {
@@ -73,18 +69,23 @@ namespace badmintonDB.Domain
                 t.TournamentCountry = null;
                 t.TournamentCity = null;
             }
-
         }
 
         public int Insert(Tournament t)
         {
-            string sql = "INSERT INTO Tournaments(touName, touCity, touCountry) VALUES ('" + t.TournamentName + "', '" + t.TournamentCity + "', '" +t.TournamentCountry.idCountry + "');";
+            string sql = "INSERT INTO Tournaments(touName, touCity, touCountry) VALUES ('" +
+                         t.TournamentName + "', '" +
+                         t.TournamentCity + "', '" +
+                         t.TournamentCountry.idCountry + "');";
             return DBBroker.GetInstance().Change(sql);
         }
 
         public int Update(Tournament t)
         {
-            string sql = "UPDATE Tournaments SET touName = '" + t.TournamentName + "', touCity = '" + t.TournamentCity + "', touCountry = '" + t.TournamentCountry.idCountry + "' WHERE idTournament = " + t.IdTournament + ";";
+            string sql = "UPDATE Tournaments SET touName = '" + t.TournamentName +
+                         "', touCity = '" + t.TournamentCity +
+                         "', touCountry = '" + t.TournamentCountry.idCountry +
+                         "' WHERE idTournament = " + t.IdTournament + ";";
             return DBBroker.GetInstance().Change(sql);
         }
 
@@ -94,7 +95,7 @@ namespace badmintonDB.Domain
             return DBBroker.GetInstance().Change(sql);
         }
 
-        public List<Edition> ReadEditionsByPlayer(Tournament tournament, Player player)
+        public List<Edition> ReadTouEditionsByPlayer(Tournament tournament, Player player)
         {
             List<Edition> result = new List<Edition>();
 
@@ -110,8 +111,8 @@ namespace badmintonDB.Domain
             foreach (string[] row in table)
             {
                 Edition e = new Edition();
-                e.SeasonEdition = new Season(Convert.ToInt32(row[0]));
-                e.TournamentEdition = tournament;
+                e.SeasonEdition = new Season(Convert.ToInt32(row[0])); // Set season from DB
+                e.TournamentEdition = tournament; 
                 e.OrderInSeason = Convert.ToInt32(row[2]);
                 result.Add(e);
             }
@@ -120,4 +121,5 @@ namespace badmintonDB.Domain
         }
     }
 }
+
 

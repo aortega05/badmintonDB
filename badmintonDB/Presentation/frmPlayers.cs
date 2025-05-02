@@ -26,7 +26,7 @@ namespace badmintonDB.Presentation
 
                 foreach (Player pAux in list_pla)
                 {
-                    lstPlayers.Items.Add(pAux.PlayerName);
+                    lstPlayers.Items.Add(pAux.PlayerName); // Adding all the players to the list o players
                 }
 
                 cou = new Country();
@@ -34,11 +34,11 @@ namespace badmintonDB.Presentation
 
                 foreach (Country cAux in list_cou)
                 {
-                    cbxPlaCountry.Items.Add(cAux);
+                    cbxPlaCountry.Items.Add(cAux); // Adding all the countries to the combobox
                 }
 
-                cbxPlaCountry.DisplayMember = "countryName";  // This will show the name of the country
-                lstPlayerTournaments.DisplayMember = "TournamentName";
+                cbxPlaCountry.DisplayMember = "countryName";  // For showing the name of the country
+                lstPlayerTournaments.DisplayMember = "TournamentName"; // For showing the name of the tournament
             }
             catch (Exception ex)
             {
@@ -48,17 +48,13 @@ namespace badmintonDB.Presentation
             }
         }
 
-
-
-
-
         private void lstPlayers_SelectedIndexChanged(object sender, EventArgs e)
         {
-            deletePlayer.Enabled = true;
+            deletePlayer.Enabled = true; // If no player is selected, you cannot delete nor update
             updatePlayer.Enabled = true;
 
             List<Tournament> tournamentsPlayed;
-            HashSet<int> seasonIds = new HashSet<int>();
+            List<int> seasonIds = new List<int>(); // Use of a list to avoid repeating a season
             List<Edition> editions;
             int seasonId;
 
@@ -78,7 +74,6 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-
             // Pull the player data 
             textPlaName.Text = pla.PlayerName;
             cbxPlaCountry.Text = pla.PlayerCountry.countryName;
@@ -90,7 +85,6 @@ namespace badmintonDB.Presentation
             comboBox1.Items.Clear();
             playerSeasons.Clear();
 
-
             try
             {
                 tournamentsPlayed = pla.ReadTournamentsPlayed();
@@ -101,20 +95,19 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            
-
             foreach (Tournament t in tournamentsPlayed)
             {
                 lstPlayerTournaments.Items.Add(t);
 
                 try
                 {
-                    editions = t.ReadEditionsPlayedByPlayer(pla);
+                    editions = t.ReadTournamentEditionsPlayedByPlayer(pla);
 
                     foreach (Edition ed in editions)
                     {
-                         seasonId = ed.SeasonEdition.IdSeason;
+                        seasonId = ed.SeasonEdition.IdSeason;
 
+                        // Prevent duplicate season IDs
                         if (!seasonIds.Contains(seasonId))
                         {
                             seasonIds.Add(seasonId);
@@ -127,39 +120,13 @@ namespace badmintonDB.Presentation
                     MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     return;
                 }
-
             }
 
-           
             foreach (Season s in playerSeasons)
             {
-                comboBox1.Items.Add(s.IdSeason); 
+                comboBox1.Items.Add(s.IdSeason);
             }
         }
-
-
-        private void txtPlayerId_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtPlayerName_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-
-
-        private void txtPlayerBirthday_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtPlayerCountry_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
 
         private void InsertPlayer_Click(object sender, EventArgs e)
         {
@@ -204,12 +171,10 @@ namespace badmintonDB.Presentation
                 MessageBox.Show("Please select a player to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            
+           
             pla = new Player();
             int rowsAffected;
             List<Player> list_pla;
-
 
             pla.PlayerName = lstPlayers.SelectedItem.ToString();
 
@@ -248,7 +213,7 @@ namespace badmintonDB.Presentation
                         MessageBox.Show("Player deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         lstPlayers.Items.Clear();
-                         list_pla = pla.ReadAllPlayers();
+                        list_pla = pla.ReadAllPlayers();
                         foreach (Player pAux in list_pla)
                         {
                             lstPlayers.Items.Add(pAux.PlayerName);
@@ -301,11 +266,8 @@ namespace badmintonDB.Presentation
 
         }
 
-
         private void UpdatePlayer_Click(object sender, EventArgs e)
         {
-
-
 
             if (string.IsNullOrEmpty(textPlaName.Text) || cbxPlaCountry.SelectedIndex==-1)
             {
@@ -313,9 +275,7 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-
             string selectedPlayerName = lstPlayers.SelectedItem.ToString();
-
 
             pla = new Player();
             pla.PlayerName = selectedPlayerName;
@@ -329,8 +289,6 @@ namespace badmintonDB.Presentation
                 MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
-
 
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to update the player: " + lstPlayers.SelectedItem.ToString() + "?",
@@ -353,15 +311,12 @@ namespace badmintonDB.Presentation
                     {
                         MessageBox.Show("Player updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
                         lstPlayers.Items.Clear();
                         List<Player> list_pla = pla.ReadAllPlayers();
                         foreach (Player pAux in list_pla)
                         {
                             lstPlayers.Items.Add(pAux.PlayerName);
                         }
-
-
 
                         textPlaName.Text = "";
                         cbxPlaCountry.SelectedItem = null;
@@ -379,16 +334,6 @@ namespace badmintonDB.Presentation
                     MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -414,20 +359,7 @@ namespace badmintonDB.Presentation
                                 ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 this.Close(); 
 
-            }
-           
-
-            
-        }
-
-        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
+            }           
         }
 
         private void lstPlayerTournaments_SelectedIndexChanged(object sender, EventArgs e)
@@ -436,7 +368,6 @@ namespace badmintonDB.Presentation
                 return;
 
             Tournament selectedTournament = (Tournament)lstPlayerTournaments.SelectedItem;
-
             
             Player selectedPlayer = new Player();
             selectedPlayer.PlayerName = lstPlayers.SelectedItem.ToString();
@@ -451,9 +382,10 @@ namespace badmintonDB.Presentation
             }
 
             try { 
-                List<Edition> editions = selectedTournament.ReadEditionsPlayedByPlayer(selectedPlayer);
+                List<Edition> editions = selectedTournament.ReadTournamentEditionsPlayedByPlayer(selectedPlayer);
 
                 lstPlayerEditions.Items.Clear();
+               
                 foreach (Edition ed in editions)
                 {
                     lstPlayerEditions.Items.Add(ed.SeasonEdition.IdSeason.ToString());
@@ -464,13 +396,8 @@ namespace badmintonDB.Presentation
             {
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
-            }
-           
-
-            
-            
+            }           
         }
-
 
         private void lstPlayerEditions_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -495,7 +422,6 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-            
 
             Tournament selectedTournament = (Tournament)lstPlayerTournaments.SelectedItem;
             int selectedSeasonId = int.Parse(lstPlayerEditions.SelectedItem.ToString());
@@ -503,7 +429,8 @@ namespace badmintonDB.Presentation
             Season selectedSeason = new Season(selectedSeasonId);
             Match mat = new Match();
             List<Match> seasonMatches;
-            try {
+            try
+            {
                 seasonMatches = mat.ReadMatchesByPlayer(selectedPlayer, selectedSeasonId);
             }
             catch (Exception ex)
@@ -511,7 +438,6 @@ namespace badmintonDB.Presentation
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-
 
             Player opponent = new Player();
 
@@ -521,15 +447,15 @@ namespace badmintonDB.Presentation
                 {
                     bool isWinner = match.winner.IdPlayer == selectedPlayer.IdPlayer;
 
-                    try {
-                         opponent = mat.GetOpponentInMatch(match.idMatch, selectedPlayer.IdPlayer);
+                    try
+                    {
+                        opponent = mat.GetOpponentInMatch(match.idMatch, selectedPlayer.IdPlayer);
                     }
                     catch (Exception ex)
                     {
                         MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                         return;
                     }
-
 
                     if (opponent == null)
                     {
@@ -556,7 +482,6 @@ namespace badmintonDB.Presentation
             seasonResult.Text = "Did not participate";
             seasonResult.Visible = true;
         }
-
 
         private string GetRoundName(char round)
         {
@@ -586,7 +511,6 @@ namespace badmintonDB.Presentation
                 Player selectedPlayer = new Player();
                 selectedPlayer.PlayerName = lstPlayers.SelectedItem.ToString();
 
-
                 try
                 {
                     selectedPlayer.ReadPlayerByName(selectedPlayer.PlayerName);
@@ -597,7 +521,6 @@ namespace badmintonDB.Presentation
                     return;
                 }
                 
-
                 int selectedSeasonId = (int)comboBox1.SelectedItem;
 
                 frmResultPlayers resultForm = new frmResultPlayers(selectedPlayer, selectedSeasonId);
@@ -605,11 +528,6 @@ namespace badmintonDB.Presentation
                 comboBox1.SelectedIndex = -1;
 
             }
-        }
-
-        private void comboBox1_SelectedIndexChanged_1(object sender, EventArgs e)
-        {
-
         }
     }
 }

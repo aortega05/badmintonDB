@@ -31,36 +31,46 @@ namespace badmintonDB.Domain
             }
             else
             {
-                // Handle the case where no results are found
-                c.countryName = null;
+                c.countryName = null; // The case in which no results were found
             }
         }
-
 
         public void ReadByName(Country c)
         {
             string sql = "SELECT * FROM Countries WHERE couName='" + c.countryName + "';";
             List<string[]> table = DBBroker.GetInstance().Read(sql);
-            string[] row = table[0];
-            c.idCountry = row[0];
+
+            if (table.Count > 0)
+            {
+                string[] row = table[0];
+                c.idCountry = row[0];
+            }
+            else
+            {
+                c.idCountry = null; // No id found for the provided country name
+            }
         }
 
         public int Insert(Country c)
         {
+            // Inserts a new country using its ID and name
             string sql = "INSERT INTO Countries VALUES ('" + c.idCountry + "', '" + c.countryName + "');";
             return DBBroker.GetInstance().Change(sql);
         }
 
         public int Update(Country c)
         {
+            // Updates the name of an existing country based on its ID
             string sql = "UPDATE Countries SET couName = '" + c.countryName + "' WHERE idCountry = '" + c.idCountry + "';";
             return DBBroker.GetInstance().Change(sql);
         }
 
         public int Delete(Country c)
         {
+            // Deletes the country record with the given ID
             string sql = "DELETE FROM Countries WHERE idCountry = '" + c.idCountry + "';";
             return DBBroker.GetInstance().Change(sql);
         }
     }
 }
+

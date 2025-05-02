@@ -5,20 +5,11 @@ namespace badmintonDB.Presentation
     public partial class frmSeasonRanking : Form
     {
         int selectedSeason;
+
         public frmSeasonRanking(int seasonId)
         {
-            InitializeComponent();
-            selectedSeason = seasonId;
-        }
-        
-
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-
-
-
+            InitializeComponent(); 
+            selectedSeason = seasonId; // Store the selected season passed from the other form
         }
 
         private void frmSeasonRanking_Load(object sender, EventArgs e)
@@ -27,32 +18,33 @@ namespace badmintonDB.Presentation
             {
                 Season season = new Season(selectedSeason);
                 Match mat = new Match();
-                List<Match> matches = season.ReadAllMatchesFilterBySeason();
-                List<Player> allPlayers = new Player().ReadAllPlayers();
 
-               
+                List<Match> matches = season.ReadAllMatchesFilterBySeason(); // Get all matches of the selected season
+
+                List<Player> allPlayers = new Player().ReadAllPlayers(); // Load all players from the database
+
                 List<Player> rankingPlayers = new List<Player>();
                 List<int> points = new List<int>();
                 List<int> finalsPlayed = new List<int>();
                 List<int> tournamentsWon = new List<int>();
 
-                foreach (Player p in allPlayers)
+                foreach (Player p in allPlayers) // Loop through every player in the database
                 {
+                    // Initialize the player stats
                     int playerPoints = 0;
                     int playerFinals = 0;
                     int playerWins = 0;
 
-                    List<int> processedTournaments = new List<int>();
+                    List<int> processedTournaments = new List<int>(); // Store processed tournaments for this player to avoid double counting
 
                     foreach (Match match in matches)
                     {
                         int tournamentId = match.tournamentMatch.IdTournament;
 
-                        
-                        if (processedTournaments.Contains(tournamentId))
+                        if (processedTournaments.Contains(tournamentId)) // Skip the tournament if it has been processed
                             continue;
 
-                        List<Match> tournamentMatches = new List<Match>();
+                        List<Match> tournamentMatches = new List<Match>(); // Get all matches from this tournament
                         for (int i = 0; i < matches.Count; i++)
                         {
                             if (matches[i].tournamentMatch.IdTournament == tournamentId)
@@ -61,16 +53,18 @@ namespace badmintonDB.Presentation
                             }
                         }
 
-                        char highestRound = '\0';
+                        // Initialize values to track this player's best performance in this tournament
+                        char highestRound = '\0'; 
                         bool playerWonFinal = false;
 
-                        for (int i = 0; i < tournamentMatches.Count; i++)
+                        for (int i = 0; i < tournamentMatches.Count; i++) // Go through every match in this tournament
                         {
                             Match m = tournamentMatches[i];
-                            List<Player> participants = mat.GetPlayersByMatch(m.idMatch);
+
+                            List<Player> participants = mat.GetPlayersByMatch(m.idMatch); // Get the players who played in this match
                             bool participated = false;
 
-                            for (int j = 0; j < participants.Count; j++)
+                            for (int j = 0; j < participants.Count; j++) // Check if the current player was in the match
                             {
                                 if (participants[j].IdPlayer == p.IdPlayer)
                                 {
@@ -79,10 +73,9 @@ namespace badmintonDB.Presentation
                                 }
                             }
 
-                            if (participated)
+                            if (participated) // If the player participated, update the best round reached
                             {
-                                
-                                if (m.round == 'F')
+                                if (m.round == 'F') // Final
                                 {
                                     highestRound = 'F';
                                     if (m.winner.IdPlayer == p.IdPlayer)
@@ -90,45 +83,46 @@ namespace badmintonDB.Presentation
                                         playerWonFinal = true;
                                     }
                                 }
-                                else if (m.round == 'S' && highestRound != 'F')
+                                else if (m.round == 'S' && highestRound != 'F') // Semifinal
                                 {
                                     highestRound = 'S';
                                 }
-                                else if (m.round == 'Q' && highestRound != 'F' && highestRound != 'S')
+                                else if (m.round == 'Q' && highestRound != 'F' && highestRound != 'S') // Quarterfinal
                                 {
                                     highestRound = 'Q';
                                 }
                             }
                         }
 
-                        
-                        if (highestRound != '\0')
+                        if (highestRound != '\0') // Only proceed if the player reached any round
                         {
                             switch (highestRound)
                             {
                                 case 'F':
-                                    playerFinals++;
+                                    playerFinals++; /
                                     if (playerWonFinal)
                                     {
-                                        playerPoints += 100;
-                                        playerWins++;
+                                        playerPoints += 100; 
+                                        playerWins++;         
                                     }
                                     else
                                     {
-                                        playerPoints += 50;
+                                        playerPoints += 50; 
                                     }
                                     break;
                                 case 'S':
-                                    playerPoints += 25;
+                                    playerPoints += 25; 
                                     break;
                                 case 'Q':
-                                    playerPoints += 10;
+                                    playerPoints += 10; 
                                     break;
                             }
-                            processedTournaments.Add(tournamentId); 
+
+                            processedTournaments.Add(tournamentId); // Marking the tournament as processed for this player
                         }
                     }
 
+                    // If the player had any result worth showing, add them to the ranking
                     if (playerPoints > 0 || playerFinals > 0 || playerWins > 0)
                     {
                         rankingPlayers.Add(p);
@@ -138,8 +132,7 @@ namespace badmintonDB.Presentation
                     }
                 }
 
-                
-                for (int i = 0; i < rankingPlayers.Count; i++)
+                for (int i = 0; i < rankingPlayers.Count; i++) // Fill the DataGridView with all the ranking data
                 {
                     dataGridView1.Rows.Add(
                         rankingPlayers[i].PlayerName,
@@ -154,9 +147,6 @@ namespace badmintonDB.Presentation
                 MessageBox.Show("Error loading ranking: " + ex.Message);
             }
         }
-
-
-
-
     }
 }
+

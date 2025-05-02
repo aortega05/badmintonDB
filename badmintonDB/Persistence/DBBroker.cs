@@ -11,7 +11,7 @@ namespace badmintonDB.Persistence
 
         private DBBroker()
         {
-            DBBroker._connectionString = "server=localhost;database=badminton;uid=root;pwd=1+martin+1;charset=utf8;";
+            DBBroker._connectionString = "server=localhost;database=badminton;uid=root;pwd=Escarabajo1.;charset=utf8;";
             DBBroker._connection = new MySqlConnection(DBBroker._connectionString);
         }
         public static DBBroker GetInstance()
@@ -29,9 +29,9 @@ namespace badmintonDB.Persistence
             MySqlCommand com = new MySqlCommand(sql, DBBroker._connection);
             this.connect();
             MySqlDataReader reader = com.ExecuteReader();
-            while (reader.Read()) // para que vaya leyendo las consultas  de la lista de arrays
+            while (reader.Read()) 
             {
-                string[] row = new string[reader.FieldCount]; // tendrá las columnas que haya leido el Reader
+                string[] row = new string[reader.FieldCount]; 
                 for (int i =0;i< reader.FieldCount;i++)
                 {
                     row[i] = reader[i].ToString();
@@ -40,7 +40,7 @@ namespace badmintonDB.Persistence
                 result.Add(row);
                     
             }
-            reader.Close(); //desconectar de la BD
+            reader.Close();
             this.disconnect();
             return result;
 
@@ -60,7 +60,7 @@ namespace badmintonDB.Persistence
         {
             if(DBBroker._connection != null && DBBroker._connection.State == ConnectionState.Closed)
             {
-                DBBroker._connection.Open(); //si tengo una instancia y esta cerrada se abrirá
+                DBBroker._connection.Open();
             }
         }
         public void disconnect()

@@ -95,7 +95,6 @@
             label2.Size = new Size(107, 20);
             label2.TabIndex = 5;
             label2.Text = "Country Name:";
-            label2.Click += label2_Click;
             // 
             // insertCountry
             // 

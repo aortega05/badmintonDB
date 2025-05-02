@@ -44,7 +44,6 @@
             txtAction.Size = new Size(523, 36);
             txtAction.TabIndex = 0;
             txtAction.Text = "Which action do you want to perform?";
-            txtAction.Click += txtAction_Click;
             // 
             // manageCountries
             // 
@@ -106,7 +105,6 @@
             Controls.Add(txtAction);
             Name = "frmMain";
             Text = "frmMain";
-            Load += frmMain_Load;
             ResumeLayout(false);
             PerformLayout();
         }

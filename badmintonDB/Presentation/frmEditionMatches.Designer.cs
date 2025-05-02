@@ -32,19 +32,20 @@
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
-            label5 = new Label();
-            lstQuarterfinals = new ListBox();
-            lstSemifinals = new ListBox();
-            lstFinal = new ListBox();
+            lblChampions = new Label();
+            lblQuarterfinals = new ListBox();
+            lblSemifinals = new ListBox();
+            lblFinal = new ListBox();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 10F);
-            label1.Location = new Point(28, 36);
+            label1.Location = new Point(22, 29);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(125, 24);
+            label1.Size = new Size(106, 21);
             label1.TabIndex = 0;
             label1.Text = "Quarterfinals";
             // 
@@ -52,9 +53,10 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Tahoma", 10F);
-            label2.Location = new Point(28, 194);
+            label2.Location = new Point(22, 155);
+            label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(101, 24);
+            label2.Size = new Size(85, 21);
             label2.TabIndex = 1;
             label2.Text = "Semifinals";
             // 
@@ -62,9 +64,10 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Tahoma", 10F);
-            label3.Location = new Point(28, 300);
+            label3.Location = new Point(22, 240);
+            label3.Margin = new Padding(2, 0, 2, 0);
             label3.Name = "label3";
-            label3.Size = new Size(52, 24);
+            label3.Size = new Size(45, 21);
             label3.TabIndex = 2;
             label3.Text = "Final";
             // 
@@ -72,75 +75,73 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Tahoma", 10F);
-            label4.Location = new Point(28, 386);
+            label4.Location = new Point(22, 309);
+            label4.Margin = new Padding(2, 0, 2, 0);
             label4.Name = "label4";
-            label4.Size = new Size(106, 24);
+            label4.Size = new Size(89, 21);
             label4.TabIndex = 3;
             label4.Text = "Champion:";
-            label4.Click += label4_Click;
             // 
-            // label5
+            // lblChampions
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(140, 386);
-            label5.Name = "label5";
-            label5.Size = new Size(59, 25);
-            label5.TabIndex = 4;
-            label5.Text = "label5";
-            label5.Click += label5_Click;
+            lblChampions.AutoSize = true;
+            lblChampions.Location = new Point(112, 309);
+            lblChampions.Margin = new Padding(2, 0, 2, 0);
+            lblChampions.Name = "lblChampions";
+            lblChampions.Size = new Size(50, 20);
+            lblChampions.TabIndex = 4;
+            lblChampions.Text = "label5";
             // 
-            // lstQuarterfinals
+            // lblQuarterfinals
             // 
-            lstQuarterfinals.BackColor = SystemColors.MenuBar;
-            lstQuarterfinals.BorderStyle = BorderStyle.None;
-            lstQuarterfinals.FormattingEnabled = true;
-            lstQuarterfinals.ItemHeight = 25;
-            lstQuarterfinals.Location = new Point(28, 62);
-            lstQuarterfinals.Name = "lstQuarterfinals";
-            lstQuarterfinals.Size = new Size(1005, 125);
-            lstQuarterfinals.TabIndex = 5;
-            lstQuarterfinals.SelectedIndexChanged += listBox1_SelectedIndexChanged;
+            lblQuarterfinals.BackColor = SystemColors.MenuBar;
+            lblQuarterfinals.BorderStyle = BorderStyle.None;
+            lblQuarterfinals.FormattingEnabled = true;
+            lblQuarterfinals.Location = new Point(22, 50);
+            lblQuarterfinals.Margin = new Padding(2);
+            lblQuarterfinals.Name = "lblQuarterfinals";
+            lblQuarterfinals.Size = new Size(804, 100);
+            lblQuarterfinals.TabIndex = 5;
             // 
-            // lstSemifinals
+            // lblSemifinals
             // 
-            lstSemifinals.BackColor = SystemColors.MenuBar;
-            lstSemifinals.BorderStyle = BorderStyle.None;
-            lstSemifinals.FormattingEnabled = true;
-            lstSemifinals.ItemHeight = 25;
-            lstSemifinals.Location = new Point(28, 222);
-            lstSemifinals.Name = "lstSemifinals";
-            lstSemifinals.Size = new Size(1005, 75);
-            lstSemifinals.TabIndex = 6;
-            lstSemifinals.SelectedIndexChanged += lstSemifinals_SelectedIndexChanged;
+            lblSemifinals.BackColor = SystemColors.MenuBar;
+            lblSemifinals.BorderStyle = BorderStyle.None;
+            lblSemifinals.FormattingEnabled = true;
+            lblSemifinals.Location = new Point(22, 178);
+            lblSemifinals.Margin = new Padding(2);
+            lblSemifinals.Name = "lblSemifinals";
+            lblSemifinals.Size = new Size(804, 60);
+            lblSemifinals.TabIndex = 6;
             // 
-            // lstFinal
+            // lblFinal
             // 
-            lstFinal.BackColor = SystemColors.MenuBar;
-            lstFinal.BorderStyle = BorderStyle.None;
-            lstFinal.FormattingEnabled = true;
-            lstFinal.ItemHeight = 25;
-            lstFinal.Location = new Point(28, 328);
-            lstFinal.Name = "lstFinal";
-            lstFinal.Size = new Size(1005, 25);
-            lstFinal.TabIndex = 7;
-            lstFinal.SelectedIndexChanged += lstFinal_SelectedIndexChanged;
+            lblFinal.BackColor = SystemColors.MenuBar;
+            lblFinal.BorderStyle = BorderStyle.None;
+            lblFinal.FormattingEnabled = true;
+            lblFinal.Location = new Point(22, 262);
+            lblFinal.Margin = new Padding(2);
+            lblFinal.Name = "lblFinal";
+            lblFinal.Size = new Size(804, 20);
+            lblFinal.TabIndex = 7;
             // 
             // frmEditionMatches
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1074, 466);
-            Controls.Add(lstFinal);
-            Controls.Add(lstSemifinals);
-            Controls.Add(lstQuarterfinals);
-            Controls.Add(label5);
+            ClientSize = new Size(859, 373);
+            Controls.Add(lblFinal);
+            Controls.Add(lblSemifinals);
+            Controls.Add(lblQuarterfinals);
+            Controls.Add(lblChampions);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            Margin = new Padding(2);
             Name = "frmEditionMatches";
             Text = "frmEditionMatches";
-            Load += frmEditionMatches_Load_1;
+            Load += frmEditionMatches_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -151,9 +152,9 @@
         private Label label2;
         private Label label3;
         private Label label4;
-        private Label label5;
-        private ListBox lstQuarterfinals;
-        private ListBox lstSemifinals;
-        private ListBox lstFinal;
+        private Label lblChampions;
+        private ListBox lblQuarterfinals;
+        private ListBox lblSemifinals;
+        private ListBox lblFinal;
     }
 }

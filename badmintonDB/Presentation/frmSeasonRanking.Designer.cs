@@ -41,12 +41,11 @@
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Player, PointsWon, TournamentsWon, FinalsPlayed });
             dataGridView1.Location = new Point(34, 61);
-            dataGridView1.Margin = new Padding(2, 2, 2, 2);
+            dataGridView1.Margin = new Padding(2);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 62;
             dataGridView1.Size = new Size(664, 226);
             dataGridView1.TabIndex = 0;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // Player
             // 
@@ -82,7 +81,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(725, 360);
             Controls.Add(dataGridView1);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "frmSeasonRanking";
             Text = "frmSeasonRanking";
             Load += frmSeasonRanking_Load;

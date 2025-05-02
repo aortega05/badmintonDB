@@ -54,73 +54,64 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 14F);
-            label1.Location = new Point(130, 44);
-            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Location = new Point(104, 35);
             label1.Name = "label1";
-            label1.Size = new Size(192, 34);
+            label1.Size = new Size(166, 29);
             label1.TabIndex = 17;
             label1.Text = "List Of Players";
-            label1.Click += label1_Click;
             // 
             // lstPlayers
             // 
             lstPlayers.FormattingEnabled = true;
-            lstPlayers.ItemHeight = 25;
-            lstPlayers.Location = new Point(40, 98);
-            lstPlayers.Margin = new Padding(4, 5, 4, 5);
+            lstPlayers.Location = new Point(32, 78);
+            lstPlayers.Margin = new Padding(3, 4, 3, 4);
             lstPlayers.Name = "lstPlayers";
-            lstPlayers.Size = new Size(386, 729);
+            lstPlayers.Size = new Size(310, 584);
             lstPlayers.TabIndex = 0;
             lstPlayers.SelectedIndexChanged += lstPlayers_SelectedIndexChanged;
             // 
             // textPlaName
             // 
-            textPlaName.Location = new Point(621, 104);
-            textPlaName.Margin = new Padding(4, 5, 4, 5);
+            textPlaName.Location = new Point(497, 83);
+            textPlaName.Margin = new Padding(3, 4, 3, 4);
             textPlaName.Name = "textPlaName";
-            textPlaName.Size = new Size(366, 31);
+            textPlaName.Size = new Size(294, 27);
             textPlaName.TabIndex = 2;
-            textPlaName.TextChanged += txtPlayerName_TextChanged;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(476, 110);
-            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Location = new Point(381, 88);
             label2.Name = "label2";
-            label2.Size = new Size(112, 25);
+            label2.Size = new Size(93, 20);
             label2.TabIndex = 6;
             label2.Text = "Player name:";
-            label2.Click += label2_Click;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(474, 178);
-            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Location = new Point(379, 142);
             label3.Name = "label3";
-            label3.Size = new Size(139, 25);
+            label3.Size = new Size(117, 20);
             label3.TabIndex = 7;
             label3.Text = "Player Birthdate:";
-            label3.Click += label3_Click;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(474, 252);
-            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Location = new Point(379, 202);
             label4.Name = "label4";
-            label4.Size = new Size(131, 25);
+            label4.Size = new Size(107, 20);
             label4.TabIndex = 8;
             label4.Text = "Player Country:";
             // 
             // insertPlayer
             // 
             insertPlayer.Cursor = Cursors.Hand;
-            insertPlayer.Location = new Point(470, 346);
-            insertPlayer.Margin = new Padding(4, 5, 4, 5);
+            insertPlayer.Location = new Point(376, 277);
+            insertPlayer.Margin = new Padding(3, 4, 3, 4);
             insertPlayer.Name = "insertPlayer";
-            insertPlayer.Size = new Size(108, 38);
+            insertPlayer.Size = new Size(86, 30);
             insertPlayer.TabIndex = 9;
             insertPlayer.Text = "Insert";
             insertPlayer.UseVisualStyleBackColor = true;
@@ -130,10 +121,10 @@
             // 
             deletePlayer.Cursor = Cursors.Hand;
             deletePlayer.Enabled = false;
-            deletePlayer.Location = new Point(751, 346);
-            deletePlayer.Margin = new Padding(4, 5, 4, 5);
+            deletePlayer.Location = new Point(601, 277);
+            deletePlayer.Margin = new Padding(3, 4, 3, 4);
             deletePlayer.Name = "deletePlayer";
-            deletePlayer.Size = new Size(108, 38);
+            deletePlayer.Size = new Size(86, 30);
             deletePlayer.TabIndex = 10;
             deletePlayer.Text = "Delete";
             deletePlayer.UseVisualStyleBackColor = true;
@@ -142,10 +133,10 @@
             // clearplayer
             // 
             clearplayer.Cursor = Cursors.Hand;
-            clearplayer.Location = new Point(891, 346);
-            clearplayer.Margin = new Padding(4, 5, 4, 5);
+            clearplayer.Location = new Point(713, 277);
+            clearplayer.Margin = new Padding(3, 4, 3, 4);
             clearplayer.Name = "clearplayer";
-            clearplayer.Size = new Size(108, 38);
+            clearplayer.Size = new Size(86, 30);
             clearplayer.TabIndex = 11;
             clearplayer.Text = "Clear";
             clearplayer.UseVisualStyleBackColor = true;
@@ -155,10 +146,10 @@
             // 
             updatePlayer.Cursor = Cursors.Hand;
             updatePlayer.Enabled = false;
-            updatePlayer.Location = new Point(610, 346);
-            updatePlayer.Margin = new Padding(4, 5, 4, 5);
+            updatePlayer.Location = new Point(488, 277);
+            updatePlayer.Margin = new Padding(3, 4, 3, 4);
             updatePlayer.Name = "updatePlayer";
-            updatePlayer.Size = new Size(108, 38);
+            updatePlayer.Size = new Size(86, 30);
             updatePlayer.TabIndex = 12;
             updatePlayer.Text = "Update";
             updatePlayer.UseVisualStyleBackColor = true;
@@ -169,10 +160,10 @@
             cbxPlaCountry.Cursor = Cursors.Hand;
             cbxPlaCountry.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxPlaCountry.FormattingEnabled = true;
-            cbxPlaCountry.Location = new Point(621, 248);
+            cbxPlaCountry.Location = new Point(497, 198);
             cbxPlaCountry.Margin = new Padding(2);
             cbxPlaCountry.Name = "cbxPlaCountry";
-            cbxPlaCountry.Size = new Size(366, 33);
+            cbxPlaCountry.Size = new Size(294, 28);
             cbxPlaCountry.TabIndex = 15;
             cbxPlaCountry.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
@@ -182,41 +173,35 @@
             dateTimePicker1.CalendarTitleForeColor = Color.Black;
             dateTimePicker1.CalendarTrailingForeColor = Color.GreenYellow;
             dateTimePicker1.Cursor = Cursors.Hand;
-            dateTimePicker1.Location = new Point(621, 178);
+            dateTimePicker1.Location = new Point(497, 142);
             dateTimePicker1.Margin = new Padding(2);
             dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(366, 31);
+            dateTimePicker1.Size = new Size(294, 27);
             dateTimePicker1.TabIndex = 16;
-            dateTimePicker1.ValueChanged += dateTimePicker1_ValueChanged;
             // 
             // lstPlayerTournaments
             // 
             lstPlayerTournaments.FormattingEnabled = true;
-            lstPlayerTournaments.ItemHeight = 25;
-            lstPlayerTournaments.Location = new Point(479, 472);
-            lstPlayerTournaments.Margin = new Padding(4);
+            lstPlayerTournaments.Location = new Point(383, 378);
             lstPlayerTournaments.Name = "lstPlayerTournaments";
-            lstPlayerTournaments.Size = new Size(238, 354);
+            lstPlayerTournaments.Size = new Size(191, 284);
             lstPlayerTournaments.TabIndex = 18;
             lstPlayerTournaments.SelectedIndexChanged += lstPlayerTournaments_SelectedIndexChanged;
             // 
             // lstPlayerEditions
             // 
             lstPlayerEditions.FormattingEnabled = true;
-            lstPlayerEditions.ItemHeight = 25;
-            lstPlayerEditions.Location = new Point(760, 472);
-            lstPlayerEditions.Margin = new Padding(4);
+            lstPlayerEditions.Location = new Point(608, 378);
             lstPlayerEditions.Name = "lstPlayerEditions";
-            lstPlayerEditions.Size = new Size(238, 354);
+            lstPlayerEditions.Size = new Size(191, 284);
             lstPlayerEditions.TabIndex = 19;
             lstPlayerEditions.SelectedIndexChanged += lstPlayerEditions_SelectedIndexChanged;
             // 
             // btnShowResults
             // 
-            btnShowResults.Location = new Point(1041, 652);
-            btnShowResults.Margin = new Padding(4);
+            btnShowResults.Location = new Point(833, 522);
             btnShowResults.Name = "btnShowResults";
-            btnShowResults.Size = new Size(151, 36);
+            btnShowResults.Size = new Size(121, 29);
             btnShowResults.TabIndex = 20;
             btnShowResults.Text = "Show Results";
             btnShowResults.UseVisualStyleBackColor = true;
@@ -226,10 +211,9 @@
             // 
             lblPlayerTournaments.AutoSize = true;
             lblPlayerTournaments.Font = new Font("Tahoma", 8F);
-            lblPlayerTournaments.Location = new Point(534, 444);
-            lblPlayerTournaments.Margin = new Padding(4, 0, 4, 0);
+            lblPlayerTournaments.Location = new Point(427, 355);
             lblPlayerTournaments.Name = "lblPlayerTournaments";
-            lblPlayerTournaments.Size = new Size(103, 19);
+            lblPlayerTournaments.Size = new Size(90, 17);
             lblPlayerTournaments.TabIndex = 21;
             lblPlayerTournaments.Text = "Tournaments";
             // 
@@ -237,20 +221,18 @@
             // 
             lblPlayerEditions.AutoSize = true;
             lblPlayerEditions.Font = new Font("Tahoma", 8F);
-            lblPlayerEditions.Location = new Point(840, 444);
-            lblPlayerEditions.Margin = new Padding(4, 0, 4, 0);
+            lblPlayerEditions.Location = new Point(672, 355);
             lblPlayerEditions.Name = "lblPlayerEditions";
-            lblPlayerEditions.Size = new Size(65, 19);
+            lblPlayerEditions.Size = new Size(55, 17);
             lblPlayerEditions.TabIndex = 22;
             lblPlayerEditions.Text = "Editions";
             // 
             // seasonResult
             // 
             seasonResult.AutoSize = true;
-            seasonResult.Location = new Point(840, 854);
-            seasonResult.Margin = new Padding(4, 0, 4, 0);
+            seasonResult.Location = new Point(672, 683);
             seasonResult.Name = "seasonResult";
-            seasonResult.Size = new Size(59, 25);
+            seasonResult.Size = new Size(50, 20);
             seasonResult.TabIndex = 23;
             seasonResult.Text = "label5";
             // 
@@ -258,18 +240,17 @@
             // 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(1022, 582);
-            comboBox1.Margin = new Padding(4);
+            comboBox1.Location = new Point(818, 466);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(188, 33);
+            comboBox1.Size = new Size(151, 28);
             comboBox1.TabIndex = 24;
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged_1;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // frmPlayers
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1300, 910);
+            ClientSize = new Size(1040, 728);
             Controls.Add(comboBox1);
             Controls.Add(seasonResult);
             Controls.Add(lblPlayerEditions);
@@ -289,7 +270,7 @@
             Controls.Add(label2);
             Controls.Add(textPlaName);
             Controls.Add(lstPlayers);
-            Margin = new Padding(4, 5, 4, 5);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "frmPlayers";
             Text = "frmPlayers";
             Load += frmPlayers_Load;

@@ -4,7 +4,10 @@ namespace badmintonDB.Domain
 {
     public class SeasonDAO
     {
-        public SeasonDAO() { }
+        public SeasonDAO()
+        {
+            // Empty constructor, needed for instantiation from other classes
+        }
 
         public List<Match> ReadAllMatches()
         {
@@ -18,7 +21,7 @@ namespace badmintonDB.Domain
                 m.seasonMatch = new Season(Convert.ToInt32(row[1]));
                 m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
                 Player winner = new Player(Convert.ToInt32(row[3]));
-                winner.ReadPlayerById(winner.IdPlayer);  
+                winner.ReadPlayerById(winner.IdPlayer); // Load full player data
                 m.winner = winner;
 
                 m.round = Convert.ToChar(row[4]);
@@ -27,6 +30,7 @@ namespace badmintonDB.Domain
             }
             return result;
         }
+
         public int GetLastInsertedMatchId()
         {
             string sql = "SELECT MAX(idMatch) FROM Matches;";
@@ -34,32 +38,10 @@ namespace badmintonDB.Domain
 
             if (result.Count > 0 && result[0][0] != "")
             {
-                return Convert.ToInt32(result[0][0]);
+                return Convert.ToInt32(result[0][0]); // Return the highest match ID
             }
 
-            return 0;
-        }
-
-        public void ReadMatchById(Match m)
-        {
-            string sql = "SELECT * FROM Matches WHERE idMatch = " + m.idMatch + ";";
-            List<string[]> table = DBBroker.GetInstance().Read(sql);
-
-            if (table.Count > 0)
-            {
-                string[] row = table[0];
-                m.seasonMatch = new Season(Convert.ToInt32(row[1]));
-                m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
-                m.winner = new Player(Convert.ToInt32(row[3]));
-                m.round = Convert.ToChar(row[4]);
-            }
-            else
-            {
-                m.seasonMatch = null;
-                m.tournamentMatch = null;
-                m.winner = null;
-                m.round = '\0';
-            }
+            return 0; // If no rows exist
         }
 
         public List<Edition> ReadEditionsByTournamentId(int tournamentId)
@@ -74,7 +56,7 @@ namespace badmintonDB.Domain
                 e.SeasonEdition = new Season(Convert.ToInt32(row[0]));
 
                 Tournament t = new Tournament(Convert.ToInt32(row[1]));
-                t.ReadTournamentById(t.IdTournament);
+                t.ReadTournamentById(t.IdTournament); // Load tournament name/city/country
                 e.TournamentEdition = t;
 
                 e.OrderInSeason = Convert.ToInt32(row[2]);
@@ -98,7 +80,7 @@ namespace badmintonDB.Domain
                 e.SeasonEdition = new Season(Convert.ToInt32(row[0]));
 
                 Tournament t = new Tournament(Convert.ToInt32(row[1]));
-                t.ReadTournamentById(t.IdTournament);
+                t.ReadTournamentById(t.IdTournament); // Load tournament info
                 e.TournamentEdition = t;
 
                 e.OrderInSeason = Convert.ToInt32(row[2]);
@@ -112,9 +94,8 @@ namespace badmintonDB.Domain
         public List<string[]> GetRawPlaysByMatchId(int matchId)
         {
             string sql = "SELECT * FROM Plays WHERE idMatch = " + matchId + ";";
-            return DBBroker.GetInstance().Read(sql);
+            return DBBroker.GetInstance().Read(sql); // Raw string data for flexibility
         }
-
 
         public int InsertMatch(Match m)
         {
@@ -125,6 +106,7 @@ namespace badmintonDB.Domain
                 m.round + "');";
             return DBBroker.GetInstance().Change(sql);
         }
+
         public int DeleteMatchesBySeason(int seasonId)
         {
             string sql = "DELETE FROM Matches WHERE season = " + seasonId + ";";
@@ -150,7 +132,7 @@ namespace badmintonDB.Domain
         {
             string sql = "DELETE FROM Plays WHERE idMatch IN (" +
                          "SELECT idMatch FROM Matches WHERE season = " + seasonId + ");";
-            return DBBroker.GetInstance().Change(sql);
+            return DBBroker.GetInstance().Change(sql); // Cascading delete of related plays
         }
 
         public List<int> ReadAllSeasonYears()
@@ -161,7 +143,7 @@ namespace badmintonDB.Domain
 
             foreach (string[] row in table)
             {
-                years.Add(Convert.ToInt32(row[0]));
+                years.Add(Convert.ToInt32(row[0])); // Extract season IDs (years)
             }
 
             return years;
@@ -178,7 +160,7 @@ namespace badmintonDB.Domain
                       matchId + ", " +
                       set1 + ", " +
                       set2 + ", " +
-                      set3.Value + ");";
+                      set3.Value + ");"; // As set3 is typed "int?" we have to concat with .Value
             }
             else
             {
@@ -191,6 +173,7 @@ namespace badmintonDB.Domain
 
             return DBBroker.GetInstance().Change(sql);
         }
+
         public List<Player> ReadPlayersByMatch(int idMatch)
         {
             List<Player> players = new List<Player>();
@@ -200,8 +183,8 @@ namespace badmintonDB.Domain
             foreach (string[] row in rows)
             {
                 int idPlayer = Convert.ToInt32(row[0]);
-                Player p = new Player(idPlayer);  
-                p.ReadPlayerById(idPlayer);       
+                Player p = new Player(idPlayer);
+                p.ReadPlayerById(idPlayer); // Load full player details
                 players.Add(p);
             }
 
@@ -228,12 +211,10 @@ namespace badmintonDB.Domain
 
                 m.seasonMatch = new Season(Convert.ToInt32(row[1]));
                 m.tournamentMatch = new Tournament(Convert.ToInt32(row[2]));
-                m.tournamentMatch.ReadTournamentById(m.tournamentMatch.IdTournament);
+                m.tournamentMatch.ReadTournamentById(m.tournamentMatch.IdTournament); // Load tournament details
 
                 Player winner = new Player(Convert.ToInt32(row[3]));
-               
-                winner.ReadPlayerById(winner.IdPlayer);
-
+                winner.ReadPlayerById(winner.IdPlayer); // Load winner data
                 m.winner = winner;
 
                 m.round = Convert.ToChar(row[4]);
@@ -246,9 +227,9 @@ namespace badmintonDB.Domain
 
         public Player GetOpponent(int matchId, int playerId)
         {
-            string sql = "SELECT player FROM  Plays " +
-                         "WHERE idMatch = "+ matchId+ 
-                         " AND player != "+playerId+";";
+            string sql = "SELECT player FROM Plays " +
+                         "WHERE idMatch = " + matchId +
+                         " AND player != " + playerId + ";";
 
             List<string[]> table = DBBroker.GetInstance().Read(sql);
 
@@ -256,12 +237,13 @@ namespace badmintonDB.Domain
             {
                 int rivalId = Convert.ToInt32(table[0][0]);
                 Player rival = new Player(rivalId);
-                rival.ReadPlayerById(rivalId);
+                rival.ReadPlayerById(rivalId); // Load opponent data
                 return rival;
             }
 
-            return null; 
+            return null;
         }
+
         public Player GetFinalWinner(int seasonId, int tournamentId)
         {
             string sql = "SELECT m.winner " +
@@ -277,7 +259,7 @@ namespace badmintonDB.Domain
             {
                 int winnerId = Convert.ToInt32(table[0][0]);
                 Player winner = new Player(winnerId);
-                winner.ReadPlayerById(winnerId);  // cargar datos completos
+                winner.ReadPlayerById(winnerId);  // Loading complete data
                 return winner;
             }
 
@@ -304,6 +286,6 @@ namespace badmintonDB.Domain
 
             return result;
         }
-
     }
 }
+

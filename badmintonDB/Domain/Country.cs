@@ -2,10 +2,10 @@
 {
     public class Country
     {
-        private string _idCountry; //(_) used for private variables
+        private string _idCountry; // (_) used for private variables
         private string _countryName;
 
-        private CountryDAO _couDao;
+        private CountryDAO _couDao; // to manage the access to the database
 
         public string idCountry
         {
@@ -18,26 +18,28 @@
             get { return this._countryName; }
             set { this._countryName = value; }
         }
-
+        
         public CountryDAO couDAO
         {
             get { return this._couDao; }
-            set { this.couDAO = value; }
+            set { this._couDao = value; }
         }
-
+        
         public Country()
         {
             this._idCountry = "";
             this._countryName = "";
-            this._couDao = new CountryDAO(); //an object has to be instantiated
+            this._couDao = new CountryDAO(); // an object has to be instantiated
         }
+
         public Country(string idCou)
         {
             this._idCountry = idCou;
             this._countryName = "";
             this._couDao = new CountryDAO();
         }
-        //methods for matching the persistence
+
+        // Methods for matching the persistence
         public List<Country> ReadAllCountries()
         {
             return this.couDAO.ReadAll();
@@ -67,6 +69,7 @@
         {
             return this.couDAO.Delete(this);
         }
+
         public void GenerateCountryCode()
         {
             if (string.IsNullOrEmpty(_countryName) || _countryName.Length < 3)
@@ -90,10 +93,12 @@
                 }
             }
 
-            // if it exists, it generated a new one
+            // If code already exists, attempt to generate an alternative one
             if (exists)
             {
                 bool codeFound = false;
+
+                // Try all unique combinations from the name
                 for (int i = 0; i < _countryName.Length && !codeFound; i++)
                 {
                     for (int j = 0; j < _countryName.Length && !codeFound; j++)
@@ -104,7 +109,7 @@
                             {
                                 newCode = ("" + _countryName[i] + _countryName[j] + _countryName[k]).ToUpper();
 
-                                // Verify if the new one is in the list
+                                // Check if generated code is already used
                                 exists = false;
                                 foreach (var country in allCountries)
                                 {
@@ -117,7 +122,7 @@
 
                                 if (!exists)
                                 {
-                                    codeFound = true;
+                                    codeFound = true; // found a unique code
                                     break;
                                 }
                             }
@@ -131,14 +136,8 @@
                 }
             }
 
-            // Assing the new code to the country
-            _idCountry = newCode;
+            _idCountry = newCode; //Asigning the new code that is unique
         }
-
-
-
-
-
     }
 }
 
