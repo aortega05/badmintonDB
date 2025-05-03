@@ -99,7 +99,7 @@ namespace badmintonDB.Presentation
                             switch (highestRound)
                             {
                                 case 'F':
-                                    playerFinals++; /
+                                    playerFinals++; 
                                     if (playerWonFinal)
                                     {
                                         playerPoints += 100; 

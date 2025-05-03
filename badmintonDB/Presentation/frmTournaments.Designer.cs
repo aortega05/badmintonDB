@@ -44,77 +44,69 @@
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
-            button1 = new Button();
+            btnEditionMatches = new Button();
             SuspendLayout();
             // 
             // lstTournaments
             // 
             lstTournaments.FormattingEnabled = true;
-            lstTournaments.ItemHeight = 25;
-            lstTournaments.Location = new Point(40, 102);
-            lstTournaments.Margin = new Padding(4, 5, 4, 5);
+            lstTournaments.Location = new Point(32, 82);
+            lstTournaments.Margin = new Padding(3, 4, 3, 4);
             lstTournaments.Name = "lstTournaments";
-            lstTournaments.Size = new Size(380, 504);
+            lstTournaments.Size = new Size(305, 404);
             lstTournaments.TabIndex = 8;
             lstTournaments.SelectedIndexChanged += lstTournaments_SelectedIndexChanged;
             // 
             // txtTourName
             // 
-            txtTourName.Location = new Point(618, 54);
-            txtTourName.Margin = new Padding(4, 5, 4, 5);
+            txtTourName.Location = new Point(494, 43);
+            txtTourName.Margin = new Padding(3, 4, 3, 4);
             txtTourName.Name = "txtTourName";
-            txtTourName.Size = new Size(314, 31);
+            txtTourName.Size = new Size(252, 27);
             txtTourName.TabIndex = 2;
-            txtTourName.TextChanged += txtTourName_TextChanged;
             // 
             // txtTourCity
             // 
-            txtTourCity.Location = new Point(618, 115);
-            txtTourCity.Margin = new Padding(4, 5, 4, 5);
+            txtTourCity.Location = new Point(494, 92);
+            txtTourCity.Margin = new Padding(3, 4, 3, 4);
             txtTourCity.Name = "txtTourCity";
-            txtTourCity.Size = new Size(314, 31);
+            txtTourCity.Size = new Size(252, 27);
             txtTourCity.TabIndex = 3;
-            txtTourCity.TextChanged += txtTournamentCity_TextChanged;
             // 
             // lblTouName
             // 
             lblTouName.AutoSize = true;
-            lblTouName.Location = new Point(433, 58);
-            lblTouName.Margin = new Padding(4, 0, 4, 0);
+            lblTouName.Location = new Point(346, 46);
             lblTouName.Name = "lblTouName";
-            lblTouName.Size = new Size(158, 25);
+            lblTouName.Size = new Size(132, 20);
             lblTouName.TabIndex = 6;
             lblTouName.Text = "Tournament Name";
-            lblTouName.Click += label2_Click;
             // 
             // lblTouCity
             // 
             lblTouCity.AutoSize = true;
-            lblTouCity.Location = new Point(433, 124);
-            lblTouCity.Margin = new Padding(4, 0, 4, 0);
+            lblTouCity.Location = new Point(346, 99);
             lblTouCity.Name = "lblTouCity";
-            lblTouCity.Size = new Size(141, 25);
+            lblTouCity.Size = new Size(117, 20);
             lblTouCity.TabIndex = 7;
             lblTouCity.Text = "Tournament City";
-            lblTouCity.Click += label3_Click;
             // 
             // lblTouCountry
             // 
             lblTouCountry.AutoSize = true;
-            lblTouCountry.Location = new Point(433, 195);
-            lblTouCountry.Margin = new Padding(4, 0, 4, 0);
+            lblTouCountry.Location = new Point(346, 156);
             lblTouCountry.Name = "lblTouCountry";
-            lblTouCountry.Size = new Size(174, 25);
+            lblTouCountry.Size = new Size(143, 20);
             lblTouCountry.TabIndex = 8;
             lblTouCountry.Text = "Tournament Country";
             // 
             // insertTournament
             // 
             insertTournament.Cursor = Cursors.Hand;
-            insertTournament.Location = new Point(449, 285);
-            insertTournament.Margin = new Padding(4, 5, 4, 5);
+            insertTournament.Location = new Point(359, 228);
+            insertTournament.Margin = new Padding(3, 4, 3, 4);
             insertTournament.Name = "insertTournament";
-            insertTournament.Size = new Size(108, 38);
+            insertTournament.Size = new Size(86, 30);
             insertTournament.TabIndex = 9;
             insertTournament.Text = "Insert";
             insertTournament.UseVisualStyleBackColor = true;
@@ -124,10 +116,10 @@
             // 
             deleteTournament.Cursor = Cursors.Hand;
             deleteTournament.Enabled = false;
-            deleteTournament.Location = new Point(726, 285);
-            deleteTournament.Margin = new Padding(4, 5, 4, 5);
+            deleteTournament.Location = new Point(581, 228);
+            deleteTournament.Margin = new Padding(3, 4, 3, 4);
             deleteTournament.Name = "deleteTournament";
-            deleteTournament.Size = new Size(108, 38);
+            deleteTournament.Size = new Size(86, 30);
             deleteTournament.TabIndex = 10;
             deleteTournament.Text = "Delete";
             deleteTournament.UseVisualStyleBackColor = true;
@@ -136,10 +128,10 @@
             // clearTournament
             // 
             clearTournament.Cursor = Cursors.Hand;
-            clearTournament.Location = new Point(862, 285);
-            clearTournament.Margin = new Padding(4, 5, 4, 5);
+            clearTournament.Location = new Point(690, 228);
+            clearTournament.Margin = new Padding(3, 4, 3, 4);
             clearTournament.Name = "clearTournament";
-            clearTournament.Size = new Size(108, 38);
+            clearTournament.Size = new Size(86, 30);
             clearTournament.TabIndex = 11;
             clearTournament.Text = "Clear";
             clearTournament.UseVisualStyleBackColor = true;
@@ -149,10 +141,10 @@
             // 
             updateTournament.Cursor = Cursors.Hand;
             updateTournament.Enabled = false;
-            updateTournament.Location = new Point(586, 285);
-            updateTournament.Margin = new Padding(4, 5, 4, 5);
+            updateTournament.Location = new Point(469, 228);
+            updateTournament.Margin = new Padding(3, 4, 3, 4);
             updateTournament.Name = "updateTournament";
-            updateTournament.Size = new Size(108, 38);
+            updateTournament.Size = new Size(86, 30);
             updateTournament.TabIndex = 12;
             updateTournament.Text = "Update";
             updateTournament.UseVisualStyleBackColor = true;
@@ -163,32 +155,30 @@
             cbxTourCountry.Cursor = Cursors.Hand;
             cbxTourCountry.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxTourCountry.FormattingEnabled = true;
-            cbxTourCountry.Location = new Point(618, 195);
+            cbxTourCountry.Location = new Point(494, 156);
             cbxTourCountry.Margin = new Padding(2);
             cbxTourCountry.Name = "cbxTourCountry";
-            cbxTourCountry.Size = new Size(314, 33);
+            cbxTourCountry.Size = new Size(252, 28);
             cbxTourCountry.TabIndex = 13;
-            cbxTourCountry.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            cbxTourCountry.SelectedIndexChanged += cboxTourCountry_SelectedIndexChanged;
             // 
             // lblListTou
             // 
             lblListTou.AutoSize = true;
             lblListTou.Font = new Font("Tahoma", 14F);
-            lblListTou.Location = new Point(80, 50);
-            lblListTou.Margin = new Padding(4, 0, 4, 0);
+            lblListTou.Location = new Point(64, 40);
             lblListTou.Name = "lblListTou";
-            lblListTou.Size = new Size(269, 34);
+            lblListTou.Size = new Size(230, 29);
             lblListTou.TabIndex = 14;
             lblListTou.Text = "List Of Tournaments";
-            lblListTou.Click += label1_Click;
             // 
             // lstEditions
             // 
             lstEditions.FormattingEnabled = true;
-            lstEditions.ItemHeight = 25;
-            lstEditions.Location = new Point(467, 387);
+            lstEditions.Location = new Point(374, 310);
+            lstEditions.Margin = new Padding(2);
             lstEditions.Name = "lstEditions";
-            lstEditions.Size = new Size(237, 279);
+            lstEditions.Size = new Size(190, 224);
             lstEditions.TabIndex = 15;
             lstEditions.SelectedIndexChanged += Editions_SelectedIndexChanged;
             // 
@@ -196,49 +186,51 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 10F);
-            label1.Location = new Point(490, 348);
+            label1.Location = new Point(392, 278);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(195, 24);
+            label1.Size = new Size(164, 21);
             label1.TabIndex = 16;
             label1.Text = "Tournament Editions";
-            label1.Click += label1_Click_2;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Tahoma", 10F);
-            label2.Location = new Point(780, 462);
+            label2.Location = new Point(624, 370);
+            label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(99, 24);
+            label2.Size = new Size(83, 21);
             label2.TabIndex = 17;
             label2.Text = "Champion";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(780, 495);
+            label3.Location = new Point(624, 396);
+            label3.Margin = new Padding(2, 0, 2, 0);
             label3.Name = "label3";
-            label3.Size = new Size(59, 25);
+            label3.Size = new Size(50, 20);
             label3.TabIndex = 18;
             label3.Text = "label3";
-            label3.Click += label3_Click_1;
             // 
-            // button1
+            // btnEditionMatches
             // 
-            button1.Location = new Point(780, 586);
-            button1.Name = "button1";
-            button1.Size = new Size(202, 38);
-            button1.TabIndex = 19;
-            button1.Text = "View Edition Matches";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            btnEditionMatches.Location = new Point(624, 469);
+            btnEditionMatches.Margin = new Padding(2);
+            btnEditionMatches.Name = "btnEditionMatches";
+            btnEditionMatches.Size = new Size(162, 30);
+            btnEditionMatches.TabIndex = 19;
+            btnEditionMatches.Text = "View Edition Matches";
+            btnEditionMatches.UseVisualStyleBackColor = true;
+            btnEditionMatches.Click += btnEditionMatches_Click;
             // 
             // frmTournaments
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1068, 678);
-            Controls.Add(button1);
+            ClientSize = new Size(854, 542);
+            Controls.Add(btnEditionMatches);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -255,7 +247,7 @@
             Controls.Add(txtTourCity);
             Controls.Add(txtTourName);
             Controls.Add(lstTournaments);
-            Margin = new Padding(4, 5, 4, 5);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "frmTournaments";
             Text = "frmTournaments";
             Load += frmTournaments_Load;
@@ -281,6 +273,6 @@
         private Label label1;
         private Label label2;
         private Label label3;
-        private Button button1;
+        private Button btnEditionMatches;
     }
 }

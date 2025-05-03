@@ -14,69 +14,67 @@ namespace badmintonDB.Presentation
 
         private void frmTournaments_Load(object sender, EventArgs e)
         {
-            tour = new Tournament();
-            cou = new Country();
-            List<Tournament> list_tour;
-            List<Country> list_cou;
-            try {
-                list_tour = tour.ReadAllTournaments();
+            tour = new Tournament(); // Create a Tournament object to use later
+            cou = new Country();     // Create a Country object to use for loading countries
+
+            List<Tournament> list_tour; // List to hold all tournaments from the database
+            List<Country> list_cou;     // List to hold all countries from the database
+
+            try
+            {
+                list_tour = tour.ReadAllTournaments(); // Load all tournament data from DB
             }
             catch (Exception ex)
             {
+                // If there's an error while reading tournaments, show the message and exit
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
-
             foreach (Tournament tAux in list_tour)
             {
-                lstTournaments.Items.Add(tAux.TournamentName);
+                lstTournaments.Items.Add(tAux.TournamentName); // Add only the tournament name to the ListBox
             }
 
             try
             {
-                list_cou = cou.ReadAllCountries();
+                list_cou = cou.ReadAllCountries(); // Load all countries from DB
             }
             catch (Exception ex)
             {
+                // If there's an error while reading countries, show the message and exit
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
             foreach (Country cAux in list_cou)
             {
-                cbxTourCountry.Items.Add(cAux);
+                cbxTourCountry.Items.Add(cAux); // Add the full Country object to the ComboBox
             }
 
-            cbxTourCountry.DisplayMember = "countryName";
+            cbxTourCountry.DisplayMember = "countryName"; // Show the country name in the ComboBox
 
-            deleteTournament.Enabled = false;
+            deleteTournament.Enabled = false; // Disable Delete and Update buttons initially
             updateTournament.Enabled = false;
-            label3.Text = "";
-
-
-
-
+            label3.Text = ""; // Clear label that might display results
         }
 
         private void lstTournaments_SelectedIndexChanged(object sender, EventArgs e)
         {
-
-            deleteTournament.Enabled = true;
-            updateTournament.Enabled = true;
+            deleteTournament.Enabled = true; // Enable the Delete button when a tournament is selected
+            updateTournament.Enabled = true; // Enable the Update button
 
             if (lstTournaments.SelectedItem == null)
             {
-                return;
+                return; // Exit if no tournament is selected
             }
 
-
-            tour = new Tournament();
-            tour.TournamentName = lstTournaments.SelectedItem.ToString();
+            tour = new Tournament(); // Create a new Tournament instance
+            tour.TournamentName = lstTournaments.SelectedItem.ToString(); // Get the name
 
             try
             {
-                tour.ReadTournamentByName(tour.TournamentName);
+                tour.ReadTournamentByName(tour.TournamentName); // Fill full Tournament object using the name
             }
             catch (Exception ex)
             {
@@ -84,22 +82,20 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            
+            // Populate the text fields with the tournament's data
             txtTourName.Text = tour.TournamentName;
             txtTourCity.Text = tour.TournamentCity;
             cbxTourCountry.Text = tour.TournamentCountry.countryName;
 
+            lstEditions.Items.Clear(); // Clear previous editions shown
+            label3.Text = ""; // Clear possible previous winner label
 
-            lstEditions.Items.Clear();
-            label3.Text = "";
-
-            
-            Edition edi = new Edition();
+            Edition edi = new Edition(); // Edition used to load data
             List<Edition> editions;
 
             try
             {
-                editions = edi.ReadEditionsByTournament(tour); 
+                editions = edi.ReadEditionsByTournament(tour); // Read all editions of the selected tournament
             }
             catch (Exception ex)
             {
@@ -109,81 +105,59 @@ namespace badmintonDB.Presentation
 
             foreach (Edition ed in editions)
             {
-               
-                    lstEditions.Items.Add(ed.SeasonEdition.IdSeason.ToString()); 
-                
+                lstEditions.Items.Add(ed.SeasonEdition.IdSeason.ToString()); // Add the season year of each edition
             }
         }
 
 
-
-
-        private void label1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void InsertTournament_Click(object sender, EventArgs e)
         {
+            // Check if all fields are filled
             if (string.IsNullOrEmpty(txtTourName.Text) || string.IsNullOrEmpty(txtTourCity.Text) || cbxTourCountry.SelectedItem == null)
             {
                 MessageBox.Show("Please fill in all fields before inserting a tournament.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-
-
+            // Create a new Tournament object with data from form inputs
             tour = new Tournament();
             tour.TournamentName = txtTourName.Text;
             tour.TournamentCity = txtTourCity.Text;
             tour.TournamentCountry = (Country)cbxTourCountry.SelectedItem;
 
-
             try
             {
+                // Attempt to insert tournament into DB
                 if (tour.InsertTournament() == 1)
                 {
-                    lstTournaments.Items.Add(tour.TournamentName);
+                    lstTournaments.Items.Add(tour.TournamentName); // Add the name
 
+                    // Clear form fields
                     txtTourName.Text = "";
                     txtTourCity.Text = "";
                     cbxTourCountry.SelectedItem = null;
                 }
                 else
                 {
-                    MessageBox.Show("An error happened while inserting a torunament, please check", "Eror on INSERT", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    MessageBox.Show("An error happened while inserting a tournament, please check", "Error on INSERT", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-
         }
 
         private void DeleteTournament_Click(object sender, EventArgs e)
         {
-
             string selectedTournamentName = lstTournaments.SelectedItem.ToString();
-
 
             tour = new Tournament();
             tour.TournamentName = selectedTournamentName;
             try
             {
-                tour.ReadTournamentByName(tour.TournamentName);
+                tour.ReadTournamentByName(tour.TournamentName); // Re-constructs the object from DB using only the name
                 if (tour.IdTournament == 0)
                 {
                     MessageBox.Show("Tournament not found.");
@@ -196,7 +170,7 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-
+            // Confirm deletion with user
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to delete the tournament: " + selectedTournamentName + "?",
                 "Confirm Delete",
@@ -207,21 +181,20 @@ namespace badmintonDB.Presentation
             {
                 try
                 {
-
                     int rowsAffected = tour.DeleteTournament();
                     if (rowsAffected == 1)
                     {
                         MessageBox.Show("Tournament deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
+                        // Refresh tournament list
                         lstTournaments.Items.Clear();
                         List<Tournament> list_tour = tour.ReadAllTournaments();
                         foreach (Tournament tAux in list_tour)
                         {
-                            lstTournaments.Items.Add(tAux.TournamentName);
+                            lstTournaments.Items.Add(tAux.TournamentName); // Adding the name
                         }
 
-
+                        // Clear UI fields
                         txtTourName.Text = "";
                         txtTourCity.Text = "";
                         cbxTourCountry.SelectedItem = null;
@@ -240,48 +213,38 @@ namespace badmintonDB.Presentation
 
         private void ClearTournament_Click(object sender, EventArgs e)
         {
+            txtTourName.Text = ""; // Clear tournament name textbox
+            txtTourCity.Text = ""; // Clear city textbox
+            cbxTourCountry.SelectedIndex = -1; // Deselect country in combobox
+
+            tour = null; // Remove current tournament reference
+
+            if (lstTournaments.SelectedItem != null)
             {
-
-
-                txtTourName.Text = "";
-                txtTourCity.Text = "";
-                cbxTourCountry.SelectedIndex = -1;
-
-
-                tour = null;
-
-
-                if (lstTournaments.SelectedItem != null)
-                {
-                    lstTournaments.ClearSelected();
-                }
-
-                updateTournament.Enabled = false;
-                deleteTournament.Enabled = false;
-                lstEditions.Items.Clear();
+                lstTournaments.ClearSelected(); // Deselect current tournament
             }
+
+            updateTournament.Enabled = false; // Disable update button
+            deleteTournament.Enabled = false; // Disable delete button
+            lstEditions.Items.Clear(); // Clear editions list
         }
 
         private void UpdateTournament_Click(object sender, EventArgs e)
         {
-
-
             if (string.IsNullOrEmpty(txtTourName.Text) || string.IsNullOrEmpty(txtTourCity.Text) || cbxTourCountry.SelectedItem == null)
             {
                 MessageBox.Show("Please fill in all fields before updating a tournament.", "Empty Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            string selectedTourName = lstTournaments.SelectedItem.ToString(); // Get selected tournament name from list
 
-            string selectedTourName = lstTournaments.SelectedItem.ToString();
-
-
-            tour = new Tournament();
-            tour.TournamentName = selectedTourName;
+            tour = new Tournament(); // Create tournament instance
+            tour.TournamentName = selectedTourName; // Set tournament name to retrieve full object
 
             try
             {
-                tour.ReadTournamentByName(tour.TournamentName);
+                tour.ReadTournamentByName(tour.TournamentName); // Load tournament data from DB
             }
             catch (Exception ex)
             {
@@ -297,31 +260,25 @@ namespace badmintonDB.Presentation
 
             if (result == DialogResult.Yes)
             {
-
-                tour.TournamentName = txtTourName.Text;
-                tour.TournamentCity = txtTourCity.Text;
-                tour.TournamentCountry = (Country)cbxTourCountry.SelectedItem;
+                tour.TournamentName = txtTourName.Text; // Update name
+                tour.TournamentCity = txtTourCity.Text; // Update city
+                tour.TournamentCountry = (Country)cbxTourCountry.SelectedItem; // Update country
 
                 try
                 {
-
-                    int rowsAffected = tour.UpdateTournament();
+                    int rowsAffected = tour.UpdateTournament(); // Save changes to DB
                     if (rowsAffected == 1)
                     {
                         MessageBox.Show("Tournament updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
-                        lstTournaments.Items.Clear();
+                        lstTournaments.Items.Clear(); // Refresh tournament list
                         List<Tournament> list_tour = tour.ReadAllTournaments();
                         foreach (Tournament tAux in list_tour)
                         {
-                            lstTournaments.Items.Add(tAux.TournamentName);
+                            lstTournaments.Items.Add(tAux.TournamentName); // Add names back to the list
                         }
 
-
-
-
-                        txtTourName.Text = "";
+                        txtTourName.Text = ""; // Clear form
                         txtTourCity.Text = "";
                         cbxTourCountry.SelectedItem = null;
                         updateTournament.Enabled = false;
@@ -339,32 +296,11 @@ namespace badmintonDB.Presentation
             }
         }
 
-
-        private void txtTourId_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtTourName_TextChanged(object sender, EventArgs e)
-        {
-
-
-        }
-
-        private void txtTournamentCity_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-        private void txtTourCountry_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void cboxTourCountry_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbxTourCountry.Items.Count > 0)
             {
-                return; 
+                return; // Countries already loaded
             }
 
             Country c = new Country();
@@ -372,7 +308,7 @@ namespace badmintonDB.Presentation
 
             try
             {
-                list_cou = c.ReadAllCountries();
+                list_cou = c.ReadAllCountries(); // Get countries from DB
             }
             catch (Exception ex)
             {
@@ -382,13 +318,8 @@ namespace badmintonDB.Presentation
 
             foreach (Country cAux in list_cou)
             {
-                cbxTourCountry.Items.Add(cAux);
+                cbxTourCountry.Items.Add(cAux); // Load countries into combobox
             }
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void Editions_SelectedIndexChanged(object sender, EventArgs e)
@@ -396,16 +327,15 @@ namespace badmintonDB.Presentation
             if (lstEditions.SelectedItem == null || lstTournaments.SelectedItem == null)
                 return;
 
-            
             Season selectedSeasonObj = new Season();
-            selectedSeasonObj.IdSeason = Convert.ToInt32(lstEditions.SelectedItem.ToString());
+            selectedSeasonObj.IdSeason = Convert.ToInt32(lstEditions.SelectedItem.ToString()); // Create season from selected year
 
             Tournament selectedTournament = new Tournament();
             selectedTournament.TournamentName = lstTournaments.SelectedItem.ToString();
 
             try
             {
-                selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
+                selectedTournament.ReadTournamentByName(selectedTournament.TournamentName); // Get full tournament data
             }
             catch (Exception ex)
             {
@@ -413,11 +343,10 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            
             Player winner;
             try
             {
-                winner = selectedSeasonObj.GetFinalWinnerOptimized(selectedTournament);
+                winner = selectedSeasonObj.GetFinalWinnerOptimized(selectedTournament); // Get winner of final match
             }
             catch (Exception ex)
             {
@@ -425,25 +354,17 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            
             if (winner != null)
             {
-                label3.Text = " " + winner.PlayerName;
+                label3.Text = " " + winner.PlayerName; // Show winner name
             }
             else
             {
-                label3.Text = "No final found.";
+                label3.Text = "No final found."; // No final played
             }
         }
 
-
-
-        private void label3_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
+        private void btnEditionMatches_Click(object sender, EventArgs e)
         {
             if (lstTournaments.SelectedItem == null || lstEditions.SelectedItem == null)
             {
@@ -451,28 +372,23 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            int selectedSeasonId = Convert.ToInt32(lstEditions.SelectedItem.ToString());
+            int selectedSeasonId = Convert.ToInt32(lstEditions.SelectedItem.ToString()); // Get season year
 
             Tournament selectedTournament = new Tournament();
-            selectedTournament.TournamentName = lstTournaments.SelectedItem.ToString();
+            selectedTournament.TournamentName = lstTournaments.SelectedItem.ToString(); // Set tournament name
+
             try
             {
-                selectedTournament.ReadTournamentByName(selectedTournament.TournamentName);
+                selectedTournament.ReadTournamentByName(selectedTournament.TournamentName); // Load tournament
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
-           
 
-            frmEditionMatches frm = new frmEditionMatches(selectedSeasonId, selectedTournament.IdTournament);
+            frmEditionMatches frm = new frmEditionMatches(selectedSeasonId, selectedTournament.IdTournament); // Open match view
             frm.ShowDialog();
-        }
-
-        private void label1_Click_2(object sender, EventArgs e)
-        {
-
         }
     }
 }

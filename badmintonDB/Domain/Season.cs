@@ -41,9 +41,9 @@
             _seDAO = new SeasonDAO();
         }
 
-        public List<int> ReadAllSeasonYears()
+        public List<Season> ReadAllSeasonYears()
         {
-            return _seDAO.ReadAllSeasonYears(); // Retrieves all seasons' years from editions in DB
+            return _seDAO.ReadAllSeasonYears(); // Retrieves all seasons' years from editions in DB
         }
 
         public int DeleteSeasonData()

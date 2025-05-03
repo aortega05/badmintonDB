@@ -135,18 +135,19 @@ namespace badmintonDB.Domain
             return DBBroker.GetInstance().Change(sql); // Cascading delete of related plays
         }
 
-        public List<int> ReadAllSeasonYears()
+        public List<Season> ReadAllSeasonYears()
         {
-            List<int> years = new List<int>();
+
+            List<Season> seasons = new List<Season>();
             string sql = "SELECT DISTINCT season FROM Editions ORDER BY season;";
             List<string[]> table = DBBroker.GetInstance().Read(sql);
 
             foreach (string[] row in table)
             {
-                years.Add(Convert.ToInt32(row[0])); // Extract season IDs (years)
+                seasons.Add(new Season(Convert.ToInt32(row[0]))); // Extract season IDs (years)
             }
 
-            return years;
+            return seasons;
         }
 
         public int InsertPlay(Player p, int matchId, int set1, int set2, int? set3)
