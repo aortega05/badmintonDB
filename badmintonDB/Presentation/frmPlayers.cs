@@ -379,7 +379,7 @@ namespace badmintonDB.Presentation
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show("Data from the player cannot be accesed "+ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
@@ -396,24 +396,27 @@ namespace badmintonDB.Presentation
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show("Data from the edition cannot be accesed "+ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
         }
 
         private void lstPlayerEditions_SelectedIndexChanged(object sender, EventArgs e)
         {
+            seasonResult.Text = "";
+            seasonResult.Visible = false;
+
             if (lstPlayers.SelectedItem == null ||
                 lstPlayerTournaments.SelectedItem == null ||
                 lstPlayerEditions.SelectedItem == null)
             {
-                seasonResult.Text = "";
-                seasonResult.Visible = false;
                 return;
             }
 
-            Player selectedPlayer = new Player();
-            selectedPlayer.PlayerName = lstPlayers.SelectedItem.ToString(); // We pick the name of the player
+            Player selectedPlayer = new Player
+            {
+                PlayerName = lstPlayers.SelectedItem.ToString()
+            };
 
             try
             {
@@ -425,16 +428,16 @@ namespace badmintonDB.Presentation
                 return;
             }
 
+            // Selecting the season and the tournament
             Tournament selectedTournament = (Tournament)lstPlayerTournaments.SelectedItem;
+            Season selectedSeason = (Season)lstPlayerEditions.SelectedItem;
+            int selectedSeasonId = selectedSeason.IdSeason;
 
-            Season selectedSeason = (Season)lstPlayerEditions.SelectedItem; // We pick the object of season
-            int selectedSeasonId = selectedSeason.IdSeason; // For that selected season, we are interested in taking its id to read matches
-
+            // Read all the matches of that player in that specific season
             Match mat = new Match();
             List<Match> seasonMatches;
             try
             {
-                // Retrieve all matches for this player in the selected season (here we use that id)
                 seasonMatches = mat.ReadMatchesByPlayer(selectedPlayer, selectedSeasonId);
             }
             catch (Exception ex)
@@ -443,18 +446,30 @@ namespace badmintonDB.Presentation
                 return;
             }
 
-            Player opponent = new Player();
-
+            // Recorrer partidos buscando result definitive
             foreach (Match match in seasonMatches)
             {
-                // We only care about matches from the selected tournament
-                if (match.tournamentMatch.IdTournament == selectedTournament.IdTournament)
-                {
-                    bool isWinner = match.winner.IdPlayer == selectedPlayer.IdPlayer;
+                // We skip the matches that do not belong to that tournament
+                if (match.tournamentMatch.IdTournament != selectedTournament.IdTournament)
+                    continue;
 
+                // Check if all the data is available
+                if (match.winner == null || match.winner.IdPlayer == 0)
+                {
+                    seasonResult.Text = "Match data incomplete.";
+                    seasonResult.Visible = true;
+                    return;
+                }
+
+                bool isWinner = match.winner.IdPlayer == selectedPlayer.IdPlayer; // True if the player won the match
+                string roundName = GetRoundName(match.round); // Method that gives the round in letters 
+
+                // If the player is not the winner of the match, we end and show the lost sentence with the round
+                if (!isWinner)
+                {
+                    Player opponent;
                     try
                     {
-                        // Opponent is the player who participated in the same match but is not the selected player
                         opponent = mat.GetOpponentInMatch(match.idMatch, selectedPlayer.IdPlayer);
                     }
                     catch (Exception ex)
@@ -463,49 +478,49 @@ namespace badmintonDB.Presentation
                         return;
                     }
 
-                    if (opponent == null)
+                    seasonResult.Text = "Lost in " + roundName + " against " + opponent.PlayerName;
+                    seasonResult.Visible = true;
+                    return;
+                }
+
+                // If the player wins and the round is the final we display it
+                if (match.round == 'F')
+                {
+                    Player opponent;
+                    try
                     {
-                        MessageBox.Show("Opponent not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        seasonResult.Visible = false;
+                        opponent = mat.GetOpponentInMatch(match.idMatch, selectedPlayer.IdPlayer);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message, ex.Source, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                         return;
                     }
 
-                    string round = GetRoundName(match.round); // Translate 'Q', 'S', 'F' to full names
-
-                    // Final victory message
-                    if (isWinner && match.round == 'F')
-                    {
-                        seasonResult.Text = "Won against " + opponent.PlayerName + " in Final";
-                    }
-                    // Any match lost (Q, S, or F)
-                    else if (!isWinner)
-                    {
-                        seasonResult.Text = "Lost against " + opponent.PlayerName + " in " + round;
-                    }
-
+                    seasonResult.Text = "Won the final against " + opponent.PlayerName;
                     seasonResult.Visible = true;
-                    return; // Once we find the relevant match, we stop
+                    return;
                 }
+
             }
 
-            // If no match found for that edition
-            seasonResult.Text = "Did not participate";
+            // Case in which no data is found
+            seasonResult.Text = "Did not participate in this tournament during that season.";
             seasonResult.Visible = true;
         }
 
-        private string GetRoundName(char round) // To get the name of the round instead of the character
+        private string GetRoundName(char round) // To show the round in a representative way
         {
-            switch (round)
+            switch (char.ToUpper(round))
             {
                 case 'F':
-                    return "Final";
-                    break;
+                    return "the final";
                 case 'S':
-                    return "Semifinals";
-                    break;
+                    return "semifinals";
+                case 'Q':
+                    return "quarterfinals";
                 default:
-                    return "Quarterfinals";
-                    break;
+                    return "an unknown round";
             }
         }
 
